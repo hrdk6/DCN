@@ -51,6 +51,7 @@ export interface TopicSection {
     formulas?: FormulaItem[];
     table?: ComparisonTable;
     callout?: { kind: 'exam' | 'note' | 'warning'; title: string; text: string };
+    diagrams?: DiagramRef[];
   }[];
   diagrams?: DiagramRef[];
   numericals?: SolvedNumerical[];

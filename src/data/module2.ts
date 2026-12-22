@@ -44,6 +44,18 @@ export const module2: ModuleMeta = {
             { label: 'Minimum Bandwidth & Maximum Data Rate', latex: 'B_{\\min} = c \\times N \\times \\frac{1}{r}, \\qquad N_{\\max} = \\frac{1}{c} \\times B \\times r = 2 \\times B \\times \\log_2 L' },
             { label: 'Minimum Required Bandwidth for L-level Signal', latex: 'B_{\\min} = \\frac{N}{2 \\log_2 L}\\ \\text{Hz}' },
           ],
+          diagrams: [
+            {
+              id: 'fig-4-2-elements',
+              figureCode: 'Figures 4.2, 4.3 & 4.4',
+              title: 'Data vs Signal Elements (r), Synchronization Drift & Line Coding Taxonomy',
+              marksHint: 'Common 4M–6M Q',
+              examChecklist: [
+                'Show r=1 (1 bit/signal), r=1/2 (1 bit/2 signals), r=2 (2 bits/1 signal), r=4/3 (4 bits/3 signals)',
+                'Show 5 branches of Figure 4.4: Unipolar (NRZ), Polar (NRZ, RZ, Biphase), Bipolar (AMI, Pseudoternary), Multilevel, Multitransition',
+              ],
+            },
+          ],
         },
         {
           heading: 'Six Desirable Characteristics of a Line Coding Scheme (Slides 4.13–4.16, 4.99–4.103)',
@@ -54,18 +66,6 @@ export const module2: ModuleMeta = {
             '**Built-in Error Detection**: Desirable to detect some or all transmission errors directly from illegal signal sequences.',
             '**Immunity to Noise and Interference**: Ability to resist channel noise and external interference.',
             '**Low Complexity**: Fewer voltage levels and simpler hardware keep implementation cost low (e.g., 4-level signaling is harder to interpret than 2-level).',
-          ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-4-2-elements',
-          figureCode: 'Figures 4.2, 4.3 & 4.4',
-          title: 'Data vs Signal Elements (r), Synchronization Drift & Line Coding Taxonomy',
-          marksHint: 'Common 4M–6M Q',
-          examChecklist: [
-            'Show r=1 (1 bit/signal), r=1/2 (1 bit/2 signals), r=2 (2 bits/1 signal), r=4/3 (4 bits/3 signals)',
-            'Show 5 branches of Figure 4.4: Unipolar (NRZ), Polar (NRZ, RZ, Biphase), Bipolar (AMI, Pseudoternary), Multilevel, Multitransition',
           ],
         },
       ],
@@ -140,23 +140,23 @@ export const module2: ModuleMeta = {
               ['Pseudoternary', '3 (`+V, 0, -V`)', '`1→0`, `0→Alt +V/-V`', '$1$', '$N/2$', 'No', 'No (long 1s)'],
             ],
           },
-        },
-      ],
-      labId: 'modulation',
-      diagrams: [
-        {
-          id: 'fig-line-coding-master',
-          figureCode: 'Slides 4.25–4.97',
-          title: 'Exact Exam Waveform Sheet: NRZ-L, NRZ-I, RZ, Manchester, Diff Manchester, AMI & Pseudoternary for 01001101',
-          marksHint: 'Guaranteed 8M–10M Q',
-          examChecklist: [
-            'Draw dashed vertical lines for every bit slot and write the bits clearly along the top',
-            'Draw horizontal 0 V center axis with +V and −V labeled on left',
-            'Check NRZ-L (0=+V, 1=−V) vs Manchester (0=High→Low, 1=Low→High)',
-            'Check Bipolar AMI alternating +V / −V on every 1, staying flat on 0',
+          diagrams: [
+            {
+              id: 'fig-line-coding-master',
+              figureCode: 'Slides 4.25–4.97',
+              title: 'Exact Exam Waveform Sheet: NRZ-L, NRZ-I, RZ, Manchester, Diff Manchester, AMI & Pseudoternary for 01001101',
+              marksHint: 'Guaranteed 8M–10M Q',
+              examChecklist: [
+                'Draw dashed vertical lines for every bit slot and write the bits clearly along the top',
+                'Draw horizontal 0 V center axis with +V and −V labeled on left',
+                'Check NRZ-L (0=+V, 1=−V) vs Manchester (0=High→Low, 1=Low→High)',
+                'Check Bipolar AMI alternating +V / −V on every 1, staying flat on 0',
+              ],
+            },
           ],
         },
       ],
+      labId: 'modulation',
       numericals: [
         {
           id: 'm2-num-2',
@@ -200,6 +200,18 @@ export const module2: ModuleMeta = {
             '**Nyquist Sampling Theorem**: To accurately reproduce the original analog signal, (1) the signal must be **band-limited**, and (2) the sampling rate must be **at least twice the highest frequency** ($f_s \\ge 2 f_{\\max}$) — NOT twice the bandwidth (for low-pass signals $B = f_{\\max}$; for bandpass signals $f_{\\max} > B$).',
             '**Oversampling vs Undersampling** (Figures 4.24 & 4.25): $f_s = 2f$ (Nyquist rate), $f_s = 4f$ (Oversampling — clean reconstruction), $f_s = f$ (Undersampling — aliasing / clock hand appears to spin backward!).',
           ],
+          diagrams: [
+            {
+              id: 'fig-4-21-pcm-enc',
+              figureCode: 'Figures 4.21 & 4.22',
+              title: 'PCM Encoder Pipeline & Three Sampling Methods (Ideal, Natural, Flat-Top)',
+              marksHint: 'Guaranteed 8M Q',
+              examChecklist: [
+                'Encoder: Analog signal → Sampling (PAM) → Quantizing → Encoding → Digital data',
+                'Show Ideal (impulses), Natural (curved tops), Flat-top (Sample & Hold)',
+              ],
+            },
+          ],
         },
         {
           heading: 'Step 2: Quantization, Quantization Error & Companding (Figure 4.26)',
@@ -212,6 +224,19 @@ export const module2: ModuleMeta = {
           bullets: [
             '**Quantization Error**: Difference between real sample value and zone midpoint (bounded by $\\pm \\Delta/2$). Fewer levels $L$ increase quantization error and lower $\\text{SNR}_{\\text{dB}}$.',
             '**Uniform vs Nonuniform Quantization (Companding & Expanding)**: Real signals (like human voice) fluctuate more frequently at lower amplitudes. Nonuniform zones (or **companding** at sender = compressing large amplitudes + **expanding** at receiver) improve $\\text{SNR}_{\\text{dB}}$ for weak signals.',
+          ],
+          diagrams: [
+            {
+              id: 'fig-4-26-quant',
+              figureCode: 'Figure 4.26',
+              title: 'PCM Quantization & 3-Bit Encoding Example (L = 8, −20V to +20V, Δ = 5V)',
+              marksHint: 'Classic Numerical Plate',
+              examChecklist: [
+                'Show 8 zones (0 to 7) from −4D to +4D with midpoints −3.5D .. +3.5D',
+                'Include sample values −6.1, 7.5, 16.2, 19.7, 11.0, −5.5, −11.3, −9.4, −6.0',
+                'Show normalized values, quantized midpoints, normalized error, code (2,5,7,7,6,2,1,2,2), and 3-bit words',
+              ],
+            },
           ],
         },
         {
@@ -226,29 +251,16 @@ export const module2: ModuleMeta = {
             { label: 'Quantization SNR (dB)', latex: '\\text{SNR}_{\\text{dB}} = 6.02 n_b + 1.76\\text{ dB}', where: '$n_b = \\log_2 L$ bits per sample' },
             { label: 'PCM Bit Rate & Minimum Bandwidth', latex: 'N = f_s \\times n_b, \\qquad B_{\\min} = c \\cdot n_b \\cdot 2 B_{\\text{analog}} \\cdot \\frac{1}{r} \\xrightarrow{c=1/2,\\,r=1} n_b \\times B_{\\text{analog}}' },
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-4-21-pcm',
-          figureCode: 'Figures 4.21, 4.22 & 4.27',
-          title: 'PCM Encoder, Three Sampling Methods & PCM Decoder Block Diagrams',
-          marksHint: 'Guaranteed 8M–10M Q',
-          examChecklist: [
-            'Encoder: Analog signal → Sampling (PAM) → Quantizing → Encoding → Digital data',
-            'Show Ideal (impulses), Natural (curved tops), Flat-top (Sample & Hold)',
-            'Decoder: Digital data → Make & connect samples (Staircase) → Low-pass filter → Analog signal',
-          ],
-        },
-        {
-          id: 'fig-4-26-quant',
-          figureCode: 'Figure 4.26',
-          title: 'PCM Quantization & 3-Bit Encoding Example (L = 8, −20V to +20V, Δ = 5V)',
-          marksHint: 'Classic Numerical Plate',
-          examChecklist: [
-            'Show 8 zones (0 to 7) from −4D to +4D with midpoints −3.5D .. +3.5D',
-            'Include sample values −6.1, 7.5, 16.2, 19.7, 11.0, −5.5, −11.3, −9.4, −6.0',
-            'Show normalized values, quantized midpoints, normalized error, code (2,5,7,7,6,2,1,2,2), and 3-bit words',
+          diagrams: [
+            {
+              id: 'fig-4-27-pcm-dec',
+              figureCode: 'Figure 4.27',
+              title: 'PCM Decoder Block Diagram (Hold/Staircase Circuit → Low-Pass Filter)',
+              marksHint: 'Common 4M Diagram',
+              examChecklist: [
+                'Decoder: Digital data → Make & connect samples (Staircase) → Low-pass filter → Recovered Analog signal',
+              ],
+            },
           ],
         },
       ],
@@ -330,18 +342,18 @@ export const module2: ModuleMeta = {
               ],
             ],
           },
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-4-35-tx-modes',
-          figureCode: 'Slides 4.149 & 4.152',
-          title: 'Parallel, Asynchronous Serial (Start/Stop Bits) & Synchronous Serial Transmission',
-          marksHint: 'Common 6M Q',
-          examChecklist: [
-            'Parallel: n=8 wires carrying 8 bits simultaneously between Sender and Receiver',
-            'Asynchronous: Show Start bit (0) on right (first sent), 8-bit Data, Stop bit (1) on left, and labeled "Gaps between data units"',
-            'Synchronous: Continuous multi-byte Frames flowing smoothly without start/stop bits',
+          diagrams: [
+            {
+              id: 'fig-4-35-tx-modes',
+              figureCode: 'Slides 4.149 & 4.152',
+              title: 'Parallel, Asynchronous Serial (Start/Stop Bits) & Synchronous Serial Transmission',
+              marksHint: 'Common 6M Q',
+              examChecklist: [
+                'Parallel: n=8 wires carrying 8 bits simultaneously between Sender and Receiver',
+                'Asynchronous: Show Start bit (0) on right (first sent), 8-bit Data, Stop bit (1) on left, and labeled "Gaps between data units"',
+                'Synchronous: Continuous multi-byte Frames flowing smoothly without start/stop bits',
+              ],
+            },
           ],
         },
       ],
@@ -367,6 +379,18 @@ export const module2: ModuleMeta = {
             '**Implementation**: Multiply a **Unipolar NRZ** signal (`1 V` / `0 V`) by a carrier oscillator ($f_c$).',
             '**Bandwidth**: $B = (1 + d) \\times S$, where $0 \\le d \\le 1$ depends on modulation/filtering (so $B_{\\min} = S$, $B_{\\max} = 2S$), centered at carrier frequency $f_c$.',
           ],
+          diagrams: [
+            {
+              id: 'fig-5-3-ask',
+              figureCode: 'Figure 5.3',
+              title: 'Binary ASK (On-Off Keying) Waveform & Bandwidth',
+              marksHint: 'Common 4M Diagram',
+              examChecklist: [
+                'Draw bitstream 1 0 1 1 0 with carrier present for 1 and flat 0 V for 0',
+                'Label Bandwidth B = (1 + d)S centered at f_c',
+              ],
+            },
+          ],
         },
         {
           heading: '2. Frequency Shift Keying — BFSK & Multilevel FSK (Figures 5.6 & 5.7)',
@@ -375,6 +399,18 @@ export const module2: ModuleMeta = {
             '**Implementation**: **Noncoherent BFSK** treats it as two ASK modulators (phase may jump abruptly at bit boundary). **Coherent BFSK** uses a single **Voltage-Controlled Oscillator (VCO)** fed by Unipolar NRZ so phase stays continuous across boundaries.',
             '**Bandwidth**: Think of BFSK as two ASK bands spaced by $2\\Delta f$: $B = (1 + d)S + 2\\Delta f$. For **Multilevel FSK (MFSK)** with $L$ frequencies (e.g., 4 frequencies for 2 bits, 8 for 3 bits) with minimum $2\\Delta f = S$: $B = (1 + d)S + (L-1)2\\Delta f \\approx L \\times S$.',
           ],
+          diagrams: [
+            {
+              id: 'fig-5-6-bfsk',
+              figureCode: 'Figure 5.6',
+              title: 'Binary FSK (BFSK) Waveform & Bandwidth Formula',
+              marksHint: 'Common 4M Diagram',
+              examChecklist: [
+                'Show higher carrier frequency f₂ for bit 1 and lower carrier frequency f₁ for bit 0',
+                'Label Bandwidth B = (1 + d)S + 2Δf',
+              ],
+            },
+          ],
         },
         {
           heading: '3. Phase Shift Keying — BPSK & QPSK (Figures 5.9, 5.10 & 5.11)',
@@ -382,6 +418,18 @@ export const module2: ModuleMeta = {
             '**Binary PSK (BPSK)**: Two phases — **`0°` for bit `1`**, **`180°` for bit `0`**. Implemented by multiplying a **Polar NRZ** signal (`+1 V` / `−1 V`) by the carrier oscillator.',
             '**Advantages of PSK**: **Less susceptible to noise than ASK** (noise alters amplitude easily, phase much harder); **requires less bandwidth than FSK** (same $B = (1+d)S$ as ASK, no separation guard gap needed). Requires more sophisticated phase-detection hardware.',
             '**Quadrature PSK (QPSK)**: Sends **2 bits per signal element ($r = 2, L = 4$)**, halving the baud rate and bandwidth! Incoming bits go through a **serial-to-parallel (2/1) converter** feeding two separate BPSK modulators: one **In-phase (I)** and one **Quadrature (Q, shifted 90°)**. Summing both yields 4 phases: **`45°` (`11`), `135°` (`01`), `−135°` (`00`), `−45°` (`10`)** with amplitude $\\sqrt{2}$.',
+          ],
+          diagrams: [
+            {
+              id: 'fig-5-9-psk-qpsk',
+              figureCode: 'Figures 5.9 & 5.11',
+              title: 'Binary PSK (BPSK) Waveform & QPSK Modulator Architecture',
+              marksHint: 'High-Yield 6M–8M Q',
+              examChecklist: [
+                'BPSK: Show 0° phase for bit 1 and 180° inverted phase for bit 0',
+                'QPSK block diagram: Serial-to-parallel 2/1 converter → I multiplier (0°) + Q multiplier (90° phase shift) → Summer (Σ)',
+              ],
+            },
           ],
         },
         {
@@ -395,29 +443,18 @@ export const module2: ModuleMeta = {
             { label: 'ASK, BPSK, QPSK & QAM Bandwidth', latex: 'B = (1 + d) \\times S = (1 + d) \\times N \\times \\frac{1}{r}' },
             { label: 'BFSK & Multilevel FSK Bandwidth', latex: 'B_{\\text{BFSK}} = (1 + d)S + 2\\Delta f, \\qquad B_{\\text{MFSK}} = (1 + d)S + (L - 1)2\\Delta f \\to L \\times S' },
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-5-mod-waves',
-          figureCode: 'Figures 5.3, 5.6, 5.9 & 5.11',
-          title: 'Binary ASK, BFSK, BPSK Waveforms & QPSK Modulator Architecture',
-          marksHint: 'High-Yield 8M–10M Q',
-          examChecklist: [
-            'Draw bitstream 1 0 1 1 0 clearly above ASK (on/off), BFSK (fast/slow freq), and BPSK (0°/180° phase flip)',
-            'Show Bandwidth formulas next to each spectrum plot',
-            'QPSK block diagram: Serial-to-parallel 2/1 converter → I multiplier (0°) + Q multiplier (90° phase shift) → Summer (S)',
-          ],
-        },
-        {
-          id: 'fig-5-13-constellations',
-          figureCode: 'Figures 5.12, 5.13 & 5.14',
-          title: 'Constellation Diagrams: Concept, ASK (OOK), BPSK, QPSK, 4-QAM & 16-QAM',
-          marksHint: 'Common 6M Q',
-          examChecklist: [
-            'Label X (In-phase carrier) and Y (Quadrature carrier) axes, vector Length = amplitude, Angle = phase',
-            'ASK dots at (0,0) and (1,0); BPSK dots at (-1,0) and (1,0)',
-            'QPSK 4 quadrant dots (11, 01, 00, 10); 16-QAM symmetric 4×4 grid',
+          diagrams: [
+            {
+              id: 'fig-5-13-constellations',
+              figureCode: 'Figures 5.12, 5.13 & 5.14',
+              title: 'Constellation Diagrams: Concept, ASK (OOK), BPSK, QPSK, 4-QAM & 16-QAM',
+              marksHint: 'Common 6M Q',
+              examChecklist: [
+                'Label X (In-phase carrier) and Y (Quadrature carrier) axes, vector Length = amplitude, Angle = phase',
+                'ASK dots at (0,0) and (1,0); BPSK dots at (-1,0) and (1,0)',
+                'QPSK 4 quadrant dots (11, 01, 00, 10); 16-QAM symmetric 4×4 grid',
+              ],
+            },
           ],
         },
       ],

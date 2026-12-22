@@ -34,6 +34,17 @@ export const module4: ModuleMeta = {
             '**Multicast Address (1-to-Many)**: Local to the link; delivered to a group of hosts.',
             '**Broadcast Address (1-to-All)**: All 48 bits are `1`s: **`FF:FF:FF:FF:FF:FF`** (Example 9.3).',
           ],
+          diagrams: [
+            {
+              id: 'fig-9-5-link-addr',
+              figureCode: 'Figure 9.5',
+              title: 'Hop-to-Hop Link Addressing vs Unchanged End-to-End IP Addressing',
+              marksHint: 'Common 4M–6M Q',
+              examChecklist: [
+                'Show IP addresses (N1, N8) unchanged across all 3 links while Link addresses change (L1/L2 → L4/L5 → L7/L8)',
+              ],
+            },
+          ],
         },
         {
           heading: 'Address Resolution Protocol — ARP (Figures 9.7 & 9.8)',
@@ -43,18 +54,17 @@ export const module4: ModuleMeta = {
             '**Why Caching Makes ARP Efficient (Slide 20 Numerical Proof)**: With 20 hosts (A, B, and 18 others) and 10 datagrams/sec from A to B: *Without ARP* (broadcasting every datagram), 18 other hosts process & discard $18 \\times 10 = 180$ frames. *With ARP + Cache*, A sends ONLY 1 broadcast ARP request (18 discards), caches B’s MAC, and sends all 10 datagrams as unicast — **10× less broadcast overhead!**',
             '**ARP Packet Format (Figure 9.8)**: Encapsulated directly inside a Data-Link frame (`EtherType = 0x0806`). Key fields: **Hardware Type** (16b; Ethernet = `1`), **Protocol Type** (16b; IPv4 = `0x0800`), **Hardware Length** (8b; 6 bytes), **Protocol Length** (8b; 4 bytes), **Operation** (16b; `1` = Request, `2` = Reply), Source HW/Protocol Addr, Destination HW (empty in request)/Protocol Addr.',
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-9-arp-packet',
-          figureCode: 'Figures 9.5, 9.7 & 9.8',
-          title: 'Hop-to-Hop Link Addressing, ARP Request/Reply & ARP Packet Format',
-          marksHint: 'High-Yield 8M Q',
-          examChecklist: [
-            'Figure 9.5: Show IP addresses (N1, N8) unchanged across all 3 links while Link addresses change (L1/L2 → L4/L5 → L7/L8)',
-            'Figure 9.7: ARP Request = Broadcast (to all stations); ARP Reply = Unicast (directly back to A)',
-            'Figure 9.8: 32-bit wide ARP packet with Hardware Type (1), Protocol Type (0x0800), HLen, PLen, Operation (1/2), and 4 address fields',
+          diagrams: [
+            {
+              id: 'fig-9-7-arp',
+              figureCode: 'Figures 9.7 & 9.8',
+              title: 'ARP Broadcast Request / Unicast Reply & 32-Bit ARP Packet Format',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Figure 9.7: ARP Request = Broadcast (to all stations); ARP Reply = Unicast (directly back to A)',
+                'Figure 9.8: 32-bit wide ARP packet with Hardware Type (1), Protocol Type (0x0800), HLen, PLen, Operation (1/2), and 4 address fields',
+              ],
+            },
           ],
         },
       ],
@@ -75,6 +85,18 @@ export const module4: ModuleMeta = {
             '**Variable-Size — Character-Oriented (Byte-Oriented) Framing**: Data are 8-bit characters; an 8-bit **Flag** marks start & end. If the Flag byte appears inside non-text payload (audio/video/graphics), **Byte Stuffing (Character Stuffing)** inserts an extra **Escape (`ESC`)** byte before it. If `ESC` itself appears in data, another `ESC` is stuffed before it (`ESC → ESC ESC`). Receiver removes the stuffed `ESC` bytes.',
             '**Variable-Size — Bit-Oriented Framing**: Payload is an arbitrary sequence of bits delimited by the special 8-bit flag **`01111110`**. **Bit Stuffing Rule**: Whenever sender encounters a **`0` followed by five consecutive `1`s (`011111`)** in the payload, it **always stuffs an extra `0` bit** regardless of the next bit! Receiver deletes the `0` immediately after any `011111` (unstuffing).',
           ],
+          diagrams: [
+            {
+              id: 'fig-11-stuffing',
+              figureCode: 'Figures 11.2 & 11.4',
+              title: 'Byte (Character) Stuffing & Bit Stuffing Framing Diagrams',
+              marksHint: 'Common 6M Q',
+              examChecklist: [
+                'Byte Stuffing: Flag → ESC Flag; ESC → ESC ESC',
+                'Bit Stuffing: 0001111111001111101000 → stuff 0 after every 011111 → 000111110110011111001000',
+              ],
+            },
+          ],
         },
         {
           heading: 'Flow/Error Control & Connectionless vs Connection-Oriented DLC',
@@ -92,6 +114,18 @@ export const module4: ModuleMeta = {
             '**Sequence & ACK Numbers in Stop-and-Wait (Figure 11.13)**: Without numbering, a lost ACK causes a duplicate frame delivery! Adding 1-bit modulo-2 **Sequence Numbers (`0, 1`)** and **ACK Numbers** (`ACK 1` means *"Frame 0 received, expecting Frame 1"*) allows the receiver to recognize and discard duplicate frames while re-sending the ACK.',
             '**3. Piggybacking**: For bidirectional traffic, attaches the outgoing **ACK** inside a data frame traveling in the opposite direction to save bandwidth.',
           ],
+          diagrams: [
+            {
+              id: 'fig-11-stopwait',
+              figureCode: 'Figures 11.11 & 11.13',
+              title: 'Stop-and-Wait Sender FSM & Numbered Sequence Flow Diagram',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Stop-and-Wait FSM: Ready ↔ Blocking (Sender) with Timer start/stop/timeout; Receiver discards corrupted or sends ACK',
+                'Flow Diagram: Show Frame 0 → ACK 1, Frame 1 lost → Timeout → Frame 1 resent → ACK 0, duplicate Frame discarded',
+              ],
+            },
+          ],
         },
         {
           heading: 'Point-to-Point Protocol — PPP (Framing & Transition Phases ONLY per Syllabus!)',
@@ -100,29 +134,17 @@ export const module4: ModuleMeta = {
             '**PPP Byte Stuffing**: Uses escape byte **`01111101`** whenever the flag pattern appears in payload.',
             '**PPP Transition Phases (Figure 11.21 — 6 States)**: (1) **Dead**: Line inactive; carrier detected → Establish. (2) **Establish**: LCP negotiates link options; if auth needed → Authenticate, else → Network. (3) **Authenticate**: Verifies identity (PAP/CHAP); success → Network, fail → Terminate. (4) **Network**: NCP configures network layer (e.g., IPCP assigns IP) → Open. (5) **Open**: Actual **Data Transfer State** until carrier drops or user closes → Terminate. (6) **Terminate**: Tears down link → Dead.',
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-11-stuffing-fsm',
-          figureCode: 'Figures 11.2, 11.4, 11.11 & 11.13',
-          title: 'Byte & Bit Stuffing, Stop-and-Wait FSM & Numbered Flow Diagram',
-          marksHint: 'High-Yield 8M–10M Q',
-          examChecklist: [
-            'Byte Stuffing: Flag → ESC Flag; ESC → ESC ESC',
-            'Bit Stuffing: 0001111111001111101000 → stuff 0 after every 011111 → 000111110110011111001000',
-            'Stop-and-Wait FSM: Ready ↔ Blocking (Sender) with Timer start/stop/timeout; Receiver discards corrupted or sends ACK',
-            'Flow Diagram: Show Frame 0 → ACK 1, Frame 1 lost → Timeout → Frame 1 resent → ACK 0, Lost ACK 1 → duplicate Frame 0 discarded',
-          ],
-        },
-        {
-          id: 'fig-11-20-ppp',
-          figureCode: 'Figures 11.20 & 11.21',
-          title: 'PPP Frame Format & Six Transition Phases State Diagram',
-          marksHint: 'Explicitly Named in Syllabus!',
-          examChecklist: [
-            'PPP Frame: Flag(1B) | Address(1B, 11111111) | Control(1B, 00000011) | Protocol(1-2B) | Payload(Var) | FCS(2-4B) | Flag(1B)',
-            'Transition Phases: Dead → Establish → Authenticate → Network → Open (Data Transfer) → Terminate → Dead (with fail arrows back to Dead/Terminate)',
+          diagrams: [
+            {
+              id: 'fig-11-20-ppp',
+              figureCode: 'Figures 11.20 & 11.21',
+              title: 'PPP Frame Format & Six Transition Phases State Diagram',
+              marksHint: 'Explicitly Named in Syllabus!',
+              examChecklist: [
+                'PPP Frame: Flag(1B) | Address(1B, 11111111) | Control(1B, 00000011) | Protocol(1-2B) | Payload(Var) | FCS(2-4B) | Flag(1B)',
+                'Transition Phases: Dead → Establish → Authenticate → Network → Open (Data Transfer) → Terminate → Dead (with fail arrows back to Dead/Terminate)',
+              ],
+            },
           ],
         },
       ],
@@ -164,6 +186,18 @@ export const module4: ModuleMeta = {
             '**Three Channel Energy Levels**: **Zero** (idle), **Normal** (1 station transmitting), **Abnormal** (2× normal energy = collision!).',
             '**Throughput**: Much higher than ALOHA — **~50%** for 1-persistent ($G=1$) and up to **90%** for nonpersistent ($G$ between 3 and 8).',
           ],
+          diagrams: [
+            {
+              id: 'fig-12-13-csmacd',
+              figureCode: 'Figure 12.13',
+              title: 'CSMA/CD Procedure Flowchart (Collision Detection & Binary Exponential Backoff)',
+              marksHint: 'Guaranteed 8M Q',
+              examChecklist: [
+                'K=0 → Apply Persistence → Transmit & Monitor Continuously → Collision?',
+                'If Collision: Abort + Send Jamming Signal → K=K+1 → If K<15 pick R∈[0, 2ᴷ−1], Wait T_B → Retry',
+              ],
+            },
+          ],
         },
         {
           heading: '4. CSMA/CA — Collision Avoidance for Wireless LANs (Figures 12.15 & 12.17)',
@@ -172,22 +206,21 @@ export const module4: ModuleMeta = {
             '**Frame Exchange Timeline (Figure 12.17)**: Sense idle → wait **DIFS** → send **RTS (Request to Send)** (carries duration) → Dest waits **SIFS**, replies **CTS (Clear to Send)** → Source waits **SIFS**, sends **Data** → Dest waits **SIFS**, sends **ACK**.',
             '**NAV (Network Allocation Vector) & Hidden-Station Solution**: Other stations hearing RTS or CTS set their virtual carrier-sense timer (**NAV**) for the reserved duration and refrain from sensing/transmitting. Even if hidden Station C cannot hear B’s RTS, C DOES hear A’s CTS and sets its NAV — solving the Hidden-Station Problem!',
           ],
-        },
-      ],
-      labId: 'mac-ip-subnet',
-      diagrams: [
-        {
-          id: 'fig-12-mac-flows',
-          figureCode: 'Figures 12.6, 12.10, 12.13 & 12.17',
-          title: 'ALOHA Vulnerable Time, CSMA Persistence, CSMA/CD Flowchart & CSMA/CA RTS/CTS/NAV Timeline',
-          marksHint: 'Guaranteed 10M Q',
-          examChecklist: [
-            'CSMA Persistence: Show 1-persistent tight loop, Nonpersistent "Wait randomly", p-persistent R ≤ p decision',
-            'CSMA/CD Flowchart: K=0 → Persistence → Transmit & Receive loop → Collision? → Jamming Signal → K=K+1 → K<15? → Wait T_B',
-            'CSMA/CA Timeline: Source(A), Dest(B), Other(C,D): DIFS→RTS→SIFS→CTS→SIFS→Data→SIFS→ACK with NAV bar spanning C and D',
+          diagrams: [
+            {
+              id: 'fig-12-17-csmaca',
+              figureCode: 'Figure 12.17',
+              title: 'CSMA/CA Frame Exchange Timeline (DIFS / RTS / SIFS / CTS / DATA / ACK) & NAV',
+              marksHint: 'Guaranteed 8M Q',
+              examChecklist: [
+                'Draw lifelines for Source (A), Dest (B), Other/Hidden (C), Other (D)',
+                'Show DIFS → RTS → SIFS → CTS (reaches hidden C & D) → NAV bar → SIFS → DATA → SIFS → ACK',
+              ],
+            },
           ],
         },
       ],
+      labId: 'mac-ip-subnet',
       numericals: [
         {
           id: 'm4-num-1',
@@ -229,6 +262,19 @@ export const module4: ModuleMeta = {
             '**B. Polling (Figure 12.19)**: Primary/Secondary topology; **Primary** controls all exchanges. **Select (`SEL`)** is used when Primary wants to send to a Secondary (`Primary → SEL → ACK ← Data → ACK`). **Poll (`POLL`)** solicits data from Secondaries in turn (returns `NAK` if nothing to send, or `Data` followed by Primary `ACK`).',
             '**C. Token Passing (Figure 12.20)**: Stations form a **logical ring** (predecessor & successor); a special **Token** grants transmission rights. **Token Management** limits hold time, monitors lost tokens, and assigns priorities. Four physical layouts: (1) **Physical Ring** (no successor address needed, single break fails all); (2) **Dual Ring** (auxiliary reverse ring for emergencies — **FDDI / CDDI**); (3) **Bus Ring / Token Bus** (physical bus, token carries successor address — IEEE 802.4); (4) **Star Ring** (physical star with internal ring hub — bypasses failed links easily!).',
           ],
+          diagrams: [
+            {
+              id: 'fig-12-controlled',
+              figureCode: 'Figures 12.18, 12.19 & 12.20',
+              title: 'Controlled Access: Reservation Minislots, Polling (Select/Poll) & 4 Token Ring Topologies',
+              marksHint: 'Common 6M–8M Q',
+              examChecklist: [
+                'Reservation: 5-minislot reservation frames preceding Data frames for reserved stations',
+                'Polling: Primary↔A/B showing SEL→ACK→Data→ACK (Select) and Poll→NAK, Poll→Data→ACK (Poll)',
+                'Token Passing: Draw all 4 rings (Physical ring, Dual ring, Bus ring, Star ring with internal hub loop)',
+              ],
+            },
+          ],
         },
         {
           heading: '2. Channelization Protocols (Forouzan Ch. 12.3 — FDMA, TDMA, CDMA)',
@@ -241,19 +287,6 @@ export const module4: ModuleMeta = {
               ['CDMA (Code-Division Multiple Access)', 'All stations share the **entire bandwidth AND full time simultaneously** using unique **orthogonal chip codes**.', 'Data represented as `+1` (bit 1), `−1` (bit 0), `0` (silent). Chip sequences $c_i$ satisfy **$c_i \\cdot c_i = N$** and **$c_i \\cdot c_j = 0$ ($i \\neq j$)** (generated via **Walsh Tables**). Receiver computes inner product $(D \\cdot c_k)/N$ to extract station $k$’s exact bit!'],
             ],
           },
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-12-controlled',
-          figureCode: 'Figures 12.18, 12.19 & 12.20',
-          title: 'Controlled Access: Reservation Minislots, Polling (Select/Poll) & 4 Token Ring Topologies',
-          marksHint: 'Common 6M–8M Q',
-          examChecklist: [
-            'Reservation: 5-minislot reservation frames preceding Data frames for reserved stations',
-            'Polling: Primary↔A/B showing SEL→ACK→Data→ACK (Select) and Poll→NAK, Poll→Data→ACK (Poll)',
-            'Token Passing: Draw all 4 rings (Physical ring, Dual ring, Bus ring, Star ring with internal hub loop)',
-          ],
         },
       ],
       numericals: [
@@ -306,6 +339,18 @@ export const module4: ModuleMeta = {
             '**Subnetting (VLSM) Rule**: To guarantee divisibility, **ALWAYS assign the LARGEST subblock first** and work down to the smallest! **Address Aggregation (Route Summarization)** combines contiguous blocks into a larger parent block to shrink ISP routing tables.',
             '**Five Special IPv4 Blocks**: (1) **This-host**: `0.0.0.0/32` (unknown source during DHCP); (2) **Limited-broadcast**: `255.255.255.255/32` (blocked by routers, stays in local LAN); (3) **Loopback**: `127.0.0.0/8` (never leaves host; software testing); (4) **Private Addresses**: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`; (5) **Multicast**: `224.0.0.0/4`.',
           ],
+          diagrams: [
+            {
+              id: 'fig-18-23-cidr',
+              figureCode: 'Figure 18.23',
+              title: 'VLSM CIDR Subnetting Allocation Bar (Example 18.5: 14.24.74.0/24)',
+              marksHint: 'High-Yield 6M Diagram',
+              examChecklist: [
+                'Bar splitting 14.24.74.0/24 (256) into /25 (128), /26 (64), /28 (16), + 48 Unused',
+                'Note divisibility rule: allocate largest subblock first',
+              ],
+            },
+          ],
         },
         {
           heading: '3. Dynamic Host Configuration Protocol — DHCP (Figures 18.25 & 18.27)',
@@ -316,6 +361,18 @@ export const module4: ModuleMeta = {
             '**Why Two Well-Known Ports (`67` Server & `68` Client)?**: Because server replies are **broadcast**! If the client used a random ephemeral port (e.g., `56017`), another host running another client (e.g., DAYTIME) on `56017` would receive the broadcast and crash/get confused. Simultaneous DHCP clients are distinguished by their **Transaction ID**. Uses **UDP checksum + randomized retransmission timers** for error control, and can reference a boot filename fetched via FTP/TFTP.',
             '**DHCP Client State Machine (6 States)**: `INIT` → (Offer) → `SELECTING` → (Request) → `REQUESTING` → (ACK) → `BOUND` (active use) → at **50% lease expired** → `RENEWING` (ACK returns to `BOUND`) → at **75% lease expired** → `REBINDING` (ACK returns to `BOUND`, NACK/expiry resets to `INIT`).',
           ],
+          diagrams: [
+            {
+              id: 'fig-18-27-dhcp',
+              figureCode: 'Figures 18.25 & 18.27',
+              title: 'DHCP Four-Step DORA Exchange (UDP Ports 68 ↔ 67) & 6-State Client FSM',
+              marksHint: 'Guaranteed 8M Q',
+              examChecklist: [
+                'Show Src/Dst IPs (0.0.0.0 → 255.255.255.255) and UDP Ports (68→67, 67→68)',
+                'Include 6-state FSM: INIT → SELECTING → REQUESTING → BOUND → 50% RENEWING → 75% REBINDING',
+              ],
+            },
+          ],
         },
         {
           heading: '4. Network Address Translation — NAT (Figures 18.30, 18.31 & Table 18.1)',
@@ -324,18 +381,17 @@ export const module4: ModuleMeta = {
             '**Address Translation**: Outgoing packets have **Source IP** replaced with NAT Router’s Global IP; incoming replies have **Destination IP** replaced with the internal host’s Private IP using a **Translation Table**.',
             '**Three Levels of Translation Table**: (1) **One Global IP (2-column table: Private IP, External IP)** — restricts site so only ONE internal host can talk to a given external host at a time. (2) **Pool of Global IPs** (e.g., 4 global IPs `200.24.5.8–.11`) — allows 4 hosts to access same external host, still cannot multiplex ports cleanly. (3) **Both IP + Port Addresses (PAT / NAPT — 5-Column Table 18.1)**: `Private IP | Private Port | External IP | External Port | Transport Protocol (TCP/UDP)` — enables true **many-to-many** simultaneous connections (e.g., `172.18.3.1:1400` and `172.18.3.2:1401` both accessing HTTP port `80` on `25.8.3.2`)!',
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-18-cidr-dhcp-nat',
-          figureCode: 'Figures 18.23, 18.25, 18.27 & 18.31',
-          title: 'CIDR Subnetting (Ex 18.5), DHCP DORA & FSM, and NAT Address Translation',
-          marksHint: 'Guaranteed 10M Exam Q',
-          examChecklist: [
-            'CIDR Ex 18.5: Bar splitting 14.24.74.0/24 (256) into /25 (128), /26 (64), /28 (16), + 48 Unused',
-            'DHCP DORA: Show Src/Dst IPs (0.0.0.0 → 255.255.255.255) and UDP Ports (68→67, 67→68) + 6-state FSM (50% Renew, 75% Rebind)',
-            'NAT Figure 18.31: Show Outgoing Source IP swapped (172.18.3.1 → 200.24.5.8), Translation Table lookup, Incoming Dest IP swapped back',
+          diagrams: [
+            {
+              id: 'fig-18-31-nat',
+              figureCode: 'Figure 18.31 & Table 18.1',
+              title: 'NAT Router Address Translation & Five-Column PAT Translation Table',
+              marksHint: 'High-Yield 6M–8M Q',
+              examChecklist: [
+                'Show Outgoing Source IP swapped (172.18.3.1 → 200.24.5.8) and Incoming Dest IP swapped back',
+                'Draw 5-column Table 18.1: Private IP | Private Port | External IP | External Port | Protocol',
+              ],
+            },
           ],
         },
       ],

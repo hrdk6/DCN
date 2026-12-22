@@ -268,11 +268,22 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
                 <RichText text={block.callout.text} />
               </div>
             )}
+
+            {/* Inline Draw-in-Exam Diagrams directly inside this subtopic block */}
+            {block.diagrams && block.diagrams.length > 0 && (
+              <div className="pt-1">
+                {block.diagrams.map((diag) => (
+                  <ExamDiagram key={diag.id} meta={diag}>
+                    <DiagramGraphic id={diag.id} />
+                  </ExamDiagram>
+                ))}
+              </div>
+            )}
           </section>
         ))}
       </div>
 
-      {/* Draw-in-Exam Diagrams */}
+      {/* Fallback Topic-level Diagrams (if any remain unattached to a specific block) */}
       {topic.diagrams && topic.diagrams.length > 0 && (
         <div className="mt-7">
           {topic.diagrams.map((diag) => (

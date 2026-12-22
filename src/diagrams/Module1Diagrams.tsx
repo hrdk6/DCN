@@ -260,6 +260,78 @@ export const Fig1_4Topologies: React.FC = () => {
   );
 };
 
+export const Fig1_13ISPHierarchy: React.FC = () => (
+  <svg viewBox="0 0 560 250" className="w-full h-auto" role="img" aria-label="Figure 1.13 Hierarchical Organization of the Internet">
+    <text x="280" y="22" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0F172A">
+      Fig 1.13 Hierarchical Organization of the Internet &amp; ISPs
+    </text>
+    {[70, 195, 365, 490].map((x, i) => (
+      <g key={i}>
+        <ellipse cx={x} cy="62" rx="44" ry="15" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.6" />
+        <text x={x} y="66" textAnchor="middle" fontSize="10.5" fontWeight="700">Local ISP</text>
+        <line x1={x} y1="77" x2={i < 2 ? 155 : 405} y2="112" stroke="#475569" strokeWidth="1.6" />
+      </g>
+    ))}
+    {[155, 405].map((x, i) => (
+      <g key={i}>
+        <ellipse cx={x} cy="128" rx="68" ry="17" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.7" />
+        <text x={x} y="132" textAnchor="middle" fontSize="11" fontWeight="700">Regional ISP</text>
+        <line x1={x} y1="145" x2="280" y2="174" stroke="#0F172A" strokeWidth="1.8" />
+      </g>
+    ))}
+    <ellipse cx="280" cy="190" rx="86" ry="18" fill="#FEF3C7" stroke="#B45309" strokeWidth="2" />
+    <text x="280" y="194" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#92400E">National ISP</text>
+    <line x1="280" y1="208" x2="280" y2="220" stroke="#0F172A" strokeWidth="2" />
+    <rect x="170" y="220" width="220" height="24" rx="4" fill="#0F172A" />
+    <text x="280" y="236" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFF">
+      NAP (Network Access Point — Interconnects National ISPs)
+    </text>
+  </svg>
+);
+
+export const Fig1_16RFCOnly: React.FC = () => (
+  <svg viewBox="0 0 600 255" className="w-full h-auto" role="img" aria-label="Figure 1.16 Maturity Levels of an RFC">
+    <defs>
+      <marker id="arrRfc" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <text x="300" y="20" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0F172A">
+      Fig 1.16 Maturity Levels of an RFC
+    </text>
+    <rect x="218" y="34" width="164" height="28" rx="14" fill="#0052CC" />
+    <text x="300" y="52" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FFF">Internet Draft (6-month lifetime)</text>
+
+    <rect x="44" y="86" width="128" height="30" rx="4" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.6" />
+    <text x="108" y="105" textAnchor="middle" fontSize="11" fontWeight="700">Experimental</text>
+
+    <rect x="222" y="86" width="156" height="30" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
+    <text x="300" y="105" textAnchor="middle" fontSize="11" fontWeight="700">Proposed Standard</text>
+
+    <rect x="428" y="86" width="128" height="30" rx="4" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.6" />
+    <text x="492" y="105" textAnchor="middle" fontSize="11" fontWeight="700">Informational</text>
+
+    <rect x="222" y="138" width="156" height="30" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
+    <text x="300" y="157" textAnchor="middle" fontSize="11" fontWeight="700">Draft Standard</text>
+    <text x="388" y="132" fontSize="10" fill="#0052CC" fontWeight="600">Six months &amp; two tries</text>
+
+    <rect x="222" y="188" width="156" height="28" rx="4" fill="#CCFBF1" stroke="#0D9488" strokeWidth="2" />
+    <text x="300" y="206" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0F172A">Internet Standard</text>
+    <text x="388" y="182" fontSize="10" fill="#0052CC" fontWeight="600">Four months &amp; two tries</text>
+
+    <rect x="222" y="226" width="156" height="24" rx="4" fill="#E2E8F0" stroke="#475569" strokeWidth="1.5" />
+    <text x="300" y="242" textAnchor="middle" fontSize="11" fontWeight="700">Historic</text>
+
+    <line x1="300" y1="62" x2="300" y2="84" stroke="#0F172A" strokeWidth="1.7" markerEnd="url(#arrRfc)" />
+    <line x1="218" y1="48" x2="108" y2="84" stroke="#475569" strokeWidth="1.4" strokeDasharray="3 2" markerEnd="url(#arrRfc)" />
+    <line x1="382" y1="48" x2="492" y2="84" stroke="#475569" strokeWidth="1.4" strokeDasharray="3 2" markerEnd="url(#arrRfc)" />
+    <line x1="300" y1="116" x2="300" y2="136" stroke="#0F172A" strokeWidth="1.7" markerEnd="url(#arrRfc)" />
+    <line x1="300" y1="168" x2="300" y2="186" stroke="#0F172A" strokeWidth="1.7" markerEnd="url(#arrRfc)" />
+    <line x1="300" y1="216" x2="300" y2="224" stroke="#0F172A" strokeWidth="1.7" markerEnd="url(#arrRfc)" />
+    <polyline points="108,116 108,238 220,238" fill="none" stroke="#64748B" strokeWidth="1.3" strokeDasharray="3 2" markerEnd="url(#arrRfc)" />
+  </svg>
+);
+
 export const Fig1_16RFC: React.FC = () => (
   <svg viewBox="0 0 700 285" className="w-full h-auto" role="img" aria-label="ISP Hierarchy and RFC Maturity Levels">
     <defs>

@@ -39,12 +39,35 @@ export const module3: ModuleMeta = {
             '**Analog Carrier Hierarchy (Telephone Companies — Figure 6.9)**: **Group** = 12 voice channels (4 kHz each) → **48 kHz**; **Supergroup** = 5 groups (60 channels) → **240 kHz**; **Master Group** = 10 supergroups (600 channels) → **2.52 MHz** (2.40 MHz + guard bands); **Jumbo Group** = 6 master groups (3,600 channels) → **16.984 MHz** (15.12 MHz + guard bands).',
             '**Real-World Applications**: **AM Radio** (`530–1700 kHz`, `10 kHz`/station), **FM Radio** (`88–108 MHz`, `200 kHz`/station), **Broadcast TV** (`6 MHz`/channel), **1G Cellular AMPS** (each user gets two `30 kHz` FM channels = `60 kHz` duplex for `3 kHz` voice; 25 MHz band yields 832 channels − 42 control = **790 voice channels**).',
           ],
+          diagrams: [
+            {
+              id: 'fig-6-9-fdm',
+              figureCode: 'Figure 6.9',
+              title: 'FDM Analog Carrier System Hierarchy (Group → Supergroup → Master → Jumbo)',
+              marksHint: 'Common 6M Diagram',
+              examChecklist: [
+                '12 voice channels (4 kHz each) → Group (48 kHz) → 5 Groups = Supergroup (240 kHz)',
+                '10 Supergroups = Master (2.52 MHz) → 6 Masters = Jumbo (16.984 MHz, includes guard bands)',
+              ],
+            },
+          ],
         },
         {
           heading: '2. Wavelength-Division Multiplexing (WDM — Optical Analog Technique)',
           bullets: [
             'Conceptually identical to FDM, but designed for **optical signals (very high frequencies / narrow light wavelengths $\\lambda_1, \\lambda_2, \\lambda_3$)** over high-capacity **fiber-optic cables**.',
             '**Prism Mechanism (Figure 6.11)**: A glass **prism** acts as the multiplexer combining narrow bands of light into a single composite beam on the fiber, and another prism acts as the demultiplexer splitting them back out at the receiver.',
+          ],
+          diagrams: [
+            {
+              id: 'fig-6-11-wdm',
+              figureCode: 'Figure 6.11',
+              title: 'Optical Prisms in Wavelength-Division Multiplexing (WDM)',
+              marksHint: 'Common 4M Diagram',
+              examChecklist: [
+                'Draw λ₁, λ₂, λ₃ entering Multiplexer Prism → Fiber-optic cable (λ₁+λ₂+λ₃) → Demultiplexer Prism',
+              ],
+            },
           ],
         },
         {
@@ -76,22 +99,21 @@ export const module3: ModuleMeta = {
               ['Link Capacity', 'Must equal sum of all input rates ($n \\times R_{\\text{in}}$)', 'Less than sum of input capacities (sized by statistical average load)'],
             ],
           },
-        },
-      ],
-      labId: 'mux-switch',
-      diagrams: [
-        {
-          id: 'fig-6-mux-suite',
-          figureCode: 'Figures 6.1, 6.9, 6.11 & 6.26',
-          title: 'FDM Analog Hierarchy, WDM Optical Prism & Synchronous vs Statistical TDM',
-          marksHint: 'Guaranteed 8M–10M Q',
-          examChecklist: [
-            'FDM Analog Hierarchy: 12 ch (48 kHz Group) → 5 Groups (240 kHz Supergroup) → 10 Supergroups (2.52 MHz Master) → 6 Masters (16.984 MHz Jumbo)',
-            'WDM: λ₁, λ₂, λ₃ entering Multiplexer Prism → Fiber-optic cable (λ₁+λ₂+λ₃) → Demultiplexer Prism',
-            'Sync vs Stat TDM: Show empty slots + sync bits in Sync TDM vs compact [addr|data] slots with no sync bit in Stat TDM',
+          diagrams: [
+            {
+              id: 'fig-6-26-tdm',
+              figureCode: 'Figure 6.26',
+              title: 'Synchronous TDM (Empty Slots + Sync Bit) vs Statistical TDM (Address + Data)',
+              marksHint: 'High-Yield 6M Diagram',
+              examChecklist: [
+                'Sync TDM: Show fixed pre-assigned slots with wasted empty slots and framing/sync bit',
+                'Stat TDM: Show compact [addr|data] slots with zero empty slots and no framing bit',
+              ],
+            },
           ],
         },
       ],
+      labId: 'mux-switch',
       numericals: [
         {
           id: 'm3-num-1',
@@ -150,6 +172,18 @@ export const module3: ModuleMeta = {
             'The **Frequency Synthesizer** creates the selected carrier frequency and feeds a second modulator that shifts the signal onto that band.',
             '**Bandwidth Sharing**: Multiple FHSS stations can share the same $M$-channel band simultaneously if their hopping patterns avoid collisions (used in **Bluetooth** — 79 channels, 1600 hops/sec).',
           ],
+          diagrams: [
+            {
+              id: 'fig-6-fhss',
+              figureCode: 'Forouzan Ch. 6.2 (FHSS)',
+              title: 'Frequency Hopping Spread Spectrum (FHSS) Architecture',
+              marksHint: 'Common 4M–6M Diagram',
+              examChecklist: [
+                'Original signal → Modulator → Frequency Synthesizer driven by Frequency Table ← k-bit Pseudorandom Code Generator',
+                'Show time-vs-frequency hopping staircase plot across 2ᵏ frequencies',
+              ],
+            },
+          ],
         },
         {
           heading: '2. Direct Sequence Spread Spectrum (DSSS)',
@@ -158,17 +192,17 @@ export const module3: ModuleMeta = {
             'Example (**IEEE 802.11 Wi-Fi Barker Sequence**, $n = 11$ chips: `10110111000`): Data bit `1` (polar `+1`) multiplies with the 11-chip code; bit `0` (`−1`) sends the inverted 11-chip code.',
             'If original signal needs bandwidth $B$, the DSSS signal requires **$B_{ss} = n \\times B$** (11× wider). At receiver, multiplying again by the identical chip code collapses the desired signal back to $B$ while spreading narrowband jamming noise out.',
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-6-ss-fhss-dsss',
-          figureCode: 'Forouzan Ch. 6.2',
-          title: 'FHSS (Frequency Hopping) & DSSS (Direct Sequence Chip Spreading) Architectures',
-          marksHint: 'Common 6M–8M Q',
-          examChecklist: [
-            'FHSS: Original signal → Modulator → Frequency Synthesizer driven by Frequency Table ← k-bit Pseudorandom Code Generator; show time-vs-frequency hop staircase',
-            'DSSS: Data bit (+1/−1) × Chipping code (e.g. 11-bit Barker sequence) → Spread signal of n× bandwidth',
+          diagrams: [
+            {
+              id: 'fig-6-dsss',
+              figureCode: 'Forouzan Ch. 6.2 (DSSS)',
+              title: 'Direct Sequence Spread Spectrum (DSSS — Chip Spreading)',
+              marksHint: 'Common 4M–6M Diagram',
+              examChecklist: [
+                'Data bit (+1 / −1) multiplied by n-chip spreading code (e.g., 11-bit IEEE 802.11 Barker sequence)',
+                'Show expanded spread waveform with bandwidth B_ss = n × B',
+              ],
+            },
           ],
         },
       ],
@@ -188,6 +222,18 @@ export const module3: ModuleMeta = {
             '**Three Mandatory Phases**: (1) **Circuit Establishment (Setup)** — request signal reserves links & receives ACK (~10 s in old telephony); (2) **Data Transfer** — continuous stream at fixed bandwidth with zero routing overhead; (3) **Circuit Disconnect (Teardown)** — releases dedicated resources.',
             '**Advantages**: Dedicated channel, fixed guaranteed bandwidth, minimal delay once path is established (ideal for constant-rate voice).',
             '**Disadvantages**: Long setup time; expensive; **inefficient** (reserved capacity is completely wasted during silence/idle periods; no other user can share the free link).',
+          ],
+          diagrams: [
+            {
+              id: 'fig-8-circuit',
+              figureCode: 'Slide 1.44 & Ch. 8.1',
+              title: 'Circuit Switching — Dedicated End-to-End Physical Path',
+              marksHint: 'Common 4M–6M Q',
+              examChecklist: [
+                'Highlight 1 continuous dedicated path A→S1→S2→S4→S6→B across intermediate switches',
+                'List all 3 mandatory phases: Setup → Data Transfer → Disconnect',
+              ],
+            },
           ],
         },
         {
@@ -217,18 +263,17 @@ export const module3: ModuleMeta = {
               ['Bandwidth Efficiency', 'Low (wasted when idle)', 'High (statistical link sharing)', 'High (resources allocated on demand or setup)'],
             ],
           },
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-8-switching',
-          figureCode: 'Slides 1.44, 1.50 & Ch. 8.3',
-          title: 'Circuit Switching vs Packet Switching (Datagram & Virtual-Circuit VCI Swapping)',
-          marksHint: 'High-Yield 8M–10M Q',
-          examChecklist: [
-            'Circuit Switching: Highlight 1 continuous dedicated path A→S1→S2→S4→S6→B and list 3 phases',
-            'Datagram Packet Switching: Show packets 1, 2, 3, 4 splitting across different paths S1..S6 and arriving out-of-order [2,4,3,1] at B for reassembly',
-            'Virtual Circuit: Show Switch table mapping (In Port, In VCI) → (Out Port, Out VCI)',
+          diagrams: [
+            {
+              id: 'fig-8-packet',
+              figureCode: 'Slide 1.50 & Ch. 8.3',
+              title: 'Packet Switching: Datagram Multi-Path Routing & Virtual-Circuit VCI Swapping Table',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Datagram: Show packets 1, 2, 3, 4 splitting across different paths S1..S6 and reassembling at B',
+                'Virtual Circuit: Show Switch table mapping (In Port, In VCI) → (Out Port, Out VCI) with in-order delivery',
+              ],
+            },
           ],
         },
       ],
@@ -273,6 +318,19 @@ export const module3: ModuleMeta = {
             '**Polynomial Representation**: Bit pattern `1011` represents $x^3 + x + 1$. A good generator polynomial $G(x)$ must have at least two terms and coefficient of $x^0$ equal to `1`. Standard CRCs: **CRC-8**, **CRC-12**, **CRC-16**, **CRC-CCITT**, **CRC-32** (Ethernet IEEE 802.3).',
             '**Error-Detection Power of CRC**: Detects (1) ALL single-bit errors, (2) ALL double-bit errors (if $G(x)$ has proper factors), (3) ALL odd-number bit errors (if $(x+1)$ divides $G(x)$), and (4) ALL burst errors of length $\\le$ degree of $G(x)$!',
           ],
+          diagrams: [
+            {
+              id: 'fig-10-crc',
+              figureCode: 'Forouzan Ch. 10.3',
+              title: 'CRC (Cyclic Redundancy Check) Encoder & Decoder Architecture',
+              marksHint: 'Guaranteed 8M–10M Q',
+              examChecklist: [
+                'Sender: Dataword + (n−k) zeros → Mod-2 Divisor → Remainder appended to form Codeword',
+                'Receiver: Mod-2 Divisor → Syndrome = 000 (Accept) vs Syndrome ≠ 000 (Discard)',
+                'Note Hamming bounds: Detect s errors (d_min ≥ s+1), Correct t errors (d_min ≥ 2t+1)',
+              ],
+            },
+          ],
         },
         {
           heading: '4. Checksum (Ch. 10.4 — Used in IP, TCP, UDP)',
@@ -283,22 +341,21 @@ export const module3: ModuleMeta = {
             '**Receiver Side**: Add all received sections **including the Checksum** using 1’s-complement arithmetic (wrapping carries).',
             'Complement the final wrapped sum. If the result is **all 0s (zero)**, accept the packet; otherwise discard as corrupted!',
           ],
-        },
-      ],
-      labId: 'error-control',
-      diagrams: [
-        {
-          id: 'fig-10-crc-checksum',
-          figureCode: 'Forouzan Ch. 10.2–10.4',
-          title: 'Block Coding Encoder/Decoder, CRC Modulo-2 Division & Checksum Architecture',
-          marksHint: 'Guaranteed 10M Exam Q',
-          examChecklist: [
-            'Block Coding: Dataword (k bits) → Generator → Codeword (n bits) → Unreliable channel → Checker → Syndrome (0 accept / ≠0 discard)',
-            'CRC Sender/Receiver: Show appending (n−k) zeros → Mod-2 Divisor → Remainder appended; Receiver Mod-2 Divisor → Syndrome = 000 check',
-            'Checksum: Show wrapping carry bits + 1’s complement at Sender and Receiver checking result == 0',
+          diagrams: [
+            {
+              id: 'fig-10-checksum',
+              figureCode: 'Forouzan Ch. 10.4',
+              title: '1’s-Complement Checksum Flow (Sender Wrap + Complement → Receiver Zero Check)',
+              marksHint: 'Common 6M Diagram',
+              examChecklist: [
+                'Show summing data words → wrapping carry bits → 1’s complement = Checksum',
+                'Receiver adds data + checksum → wraps carry → 1’s complement == 0000₂ (Accept)',
+              ],
+            },
           ],
         },
       ],
+      labId: 'error-control',
       numericals: [
         {
           id: 'm3-num-4',

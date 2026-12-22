@@ -26,6 +26,18 @@ export const module5: ModuleMeta = {
             '**Layers (Figure 16.3)**: Data-Link splits into **Service Specific Convergence**, **MAC**, and **Security** sublayers; Physical splits into **Transmission Convergence** and **Physical Medium Dependent** sublayers.',
             '**Access Method & Frames (Figures 16.4 & 16.5)**: Uses **Reservation (scheduling)** — both BS and subscribers reserve slots before transmitting. Two MAC frame types (both start with a **6-byte generic header**): **Generic Frame** (payload up to 2038 bytes + 4-byte CRC) and **Control Frame** (connection setup only). Physical layer splits into **Downstream Subframe** (`DR, UR, D1..Dn`) and **Upstream Subframe** (`C, CR, U1..Un`).',
           ],
+          diagrams: [
+            {
+              id: 'fig-16-4-wimax',
+              figureCode: 'Figures 16.4 & 16.5',
+              title: 'WiMAX (IEEE 802.16) MAC Generic/Control Frame & Physical Downstream/Upstream Subframes',
+              marksHint: 'Common 4M–6M Q',
+              examChecklist: [
+                'WiMAX Generic Frame: 6-byte generic header (3B flags+len, 2B CID, 1B HCS) + Payload (up to 2038B) + 4B CRC',
+                'Physical Layer: Downstream Subframe (DR, UR, D1..Dn) and Upstream Subframe (C, CR, U1..Un)',
+              ],
+            },
+          ],
         },
         {
           heading: '2. Cellular Telephony (Figures 16.2 & 16.6)',
@@ -35,6 +47,18 @@ export const module5: ModuleMeta = {
             '**Transmitting (Outgoing Call)**: Caller dials 7/10 digits → MS scans strongest **setup channel** → sends number to BS → MSC → Central Office → if available, MSC assigns an unused **voice channel** → MS auto-tunes and call starts.',
             '**Receiving (Incoming Call)**: Central Office sends number to MSC → MSC locates MS by broadcasting query signals to every cell (**Paging**) → sends ringing signal → when answered, assigns voice channel.',
             '**Handoff & Roaming**: MSC monitors signal strength every few seconds; when MS crosses cell boundary, MSC transfers call to a stronger cell. **Hard Handoff** (*break-before-make*): early systems break old BS connection before connecting to new BS (rough transition). **Soft Handoff** (*make-before-break*): MS communicates with **two BSs simultaneously** before releasing the old one. **Roaming** extends coverage across neighboring providers via roaming agreements.',
+          ],
+          diagrams: [
+            {
+              id: 'fig-16-2-cellular',
+              figureCode: 'Figures 16.2 & 16.6',
+              title: 'Cellular Telephony Architecture (MS / BS / MSC / PSTN) & Frequency Reuse (N=4, N=7)',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Cellular System: MSs inside hexagonal Cell → BS → MSC ↔ PSTN (Telephone Central Office)',
+                'Reuse Patterns: Draw hexagonal cluster for N=4 (1 separating cell) and N=7 (2 separating cells)',
+              ],
+            },
           ],
         },
         {
@@ -60,33 +84,22 @@ export const module5: ModuleMeta = {
               ['Ka', '20.0', '30.0', '3500'],
             ],
           },
+          diagrams: [
+            {
+              id: 'fig-16-satellites',
+              figureCode: 'Figures 16.15, 16.16, 16.18 & 16.19',
+              title: 'Satellite Altitudes (Van Allen Belts), 3-Sat GEO Coverage, Trilateration & LEO Links (ISL/UML/GWL)',
+              marksHint: 'High-Yield 8M–10M Q',
+              examChecklist: [
+                'Altitude Chart: Earth → LEO (500–2000 km) → Lower Van Allen → MEO (5000–15000 km) → Upper Van Allen → GEO (35,786 km)',
+                'GEO: North-pole top view with 3 satellites 120° apart covering entire globe',
+                'LEO: Two satellites connected via ISL, reaching mobile phones via UML and ground gateways via GWL',
+              ],
+            },
+          ],
         },
       ],
       labId: 'wireless-satellite',
-      diagrams: [
-        {
-          id: 'fig-16-wimax-cellular',
-          figureCode: 'Figures 16.2, 16.4, 16.5 & 16.6',
-          title: 'WiMAX MAC/PHY Frames, Cellular Architecture (MS/BS/MSC) & Frequency Reuse (N=4, N=7)',
-          marksHint: 'High-Yield 8M Q',
-          examChecklist: [
-            'WiMAX Generic Frame: 6-byte generic header (3B flags+len, 2B CID, 1B HCS) + Payload (up to 2038B) + 4B CRC',
-            'Cellular System: MSs inside Cell → BS → MSC ↔ PSTN (Stationary phone)',
-            'Reuse Patterns: Draw hexagonal cluster for N=4 (1 separating cell) and N=7 (2 separating cells)',
-          ],
-        },
-        {
-          id: 'fig-16-satellites',
-          figureCode: 'Figures 16.15, 16.16, 16.18 & 16.19',
-          title: 'Satellite Altitudes (Van Allen Belts), 3-Sat GEO Coverage, Trilateration & LEO Links (ISL/UML/GWL)',
-          marksHint: 'High-Yield 8M–10M Q',
-          examChecklist: [
-            'Altitude Chart: Earth → LEO (500–2000 km) → Lower Van Allen → MEO (5000–15000 km) → Upper Van Allen → GEO (35,786 km)',
-            'GEO: North-pole top view with 3 satellites 120° apart covering entire globe',
-            'LEO: Two satellites connected via ISL, reaching mobile phones via UML and ground gateways via GWL',
-          ],
-        },
-      ],
       numericals: [
         {
           id: 'm5-num-1',
@@ -116,6 +129,18 @@ export const module5: ModuleMeta = {
             '**IPv4 Options (max 40 bytes)**: **2 Single-Byte Options**: `No Operation` (1B filler between options) and `End of Option` (1B padding at end). **4 Multiple-Byte Options**: `Record Route` (records up to **9 router IPs**), `Strict Source Route` (sender dictates exact router sequence), `Loose Source Route` (must visit listed routers, may visit others), `Timestamp` (records router processing time in ms from midnight).',
             '**IPv4 Security Threats & IPSec**: (1) **Packet Sniffing** (passive copy → stopped by **Packet Encryption**); (2) **Packet Modification** (active tampering → stopped by **Data Integrity**); (3) **IP Spoofing** (forged source IP → stopped by **Origin Authentication**). **IPSec** adds a connection-oriented security layer with agreed **Algorithms & Keys**, Encryption, Data Integrity, and Origin Authentication.',
           ],
+          diagrams: [
+            {
+              id: 'fig-19-2-ipv4',
+              figureCode: 'Figures 19.2 & 19.6',
+              title: 'IPv4 20–60 Byte Datagram Header & Fragmentation Offset Example',
+              marksHint: 'Guaranteed 10M Exam Q',
+              examChecklist: [
+                'IPv4 Header: 5 rows of 32 bits (20B base) + Options (0–40B): VER(4)|HLEN(4)|Service(8)|TotalLen(16), ID(16)|Flags(3: 0,D,M)|Offset(13), TTL(8)|Proto(8)|Checksum(16), SrcIP(32), DstIP(32)',
+                'Fragmentation Example: 4000B payload split into 0–1399 (Offset=0), 1400–2799 (Offset=175), 2800–3999 (Offset=350)',
+              ],
+            },
+          ],
         },
         {
           heading: '2. ICMPv4 — Error Reporting, Queries, Ping & Traceroute (Figure 19.8)',
@@ -126,6 +151,18 @@ export const module5: ModuleMeta = {
             '**Query Messages (Pairs)**: **Echo Request (`Type 8`) & Echo Reply (`Type 0`)** (tests liveliness); **Timestamp Request (`Type 13`) & Timestamp Reply (`Type 14`)** (32-bit send/receive/reply universal timestamps to compute one-way delay, RTT, and clock sync).',
             '**Debugging Tools**: **Ping** uses ICMP Echo Request/Reply with incrementing sequence numbers and embedded departure timestamps to compute **RTT**. **Traceroute / Tracert** (client-only app, max 30 hops) sends **UDP packets to an intentionally unavailable port** with TTL = `1, 2, ..., n+1`; the $n$ routers drop packets and return **Time Exceeded**, and the destination returns **Destination Unreachable (port unreachable)**, revealing every hop along the path!',
           ],
+          diagrams: [
+            {
+              id: 'fig-19-8-icmpv4',
+              figureCode: 'Figure 19.8',
+              title: 'ICMPv4 General Message Format, Error Types (3, 4, 5, 11, 12) & Queries',
+              marksHint: 'Common 6M Diagram',
+              examChecklist: [
+                'Header: 8-bit Type | 8-bit Code | 16-bit Checksum | Rest of Header (or ID+Seq for Query) | Data',
+                'List 5 error types (3, 4, 5, 11, 12) and query pairs (Echo 8/0, Timestamp 13/14)',
+              ],
+            },
+          ],
         },
         {
           heading: '3. Mobile IP (Figures 19.14–19.19 & Table 19.1)',
@@ -135,29 +172,18 @@ export const module5: ModuleMeta = {
             '**Three Phases (Figure 19.14)**: (1) **Agent Discovery**: Mobile host receives **Agent Advertisement** (ICMP extension `Type = 16`, `Length`, `Seq No`, `Lifetime` [all 1s = infinite], `8-bit Code flags` — Table 19.1: Bit 0 Reg required, Bit 1 Busy, Bit 2 Home Agent, Bit 3 Foreign Agent, Bit 4 Minimal encap, Bit 5 GRE, Bit 6 Header comp, Bit 7 Unused) or sends **Agent Solicitation**. (2) **Registration**: Mobile host sends **Registration Request** (via FA to HA) and receives **Registration Reply** binding Care-of Address to Home Address. (3) **Data Transfer**: Remote Host → HA (using Home Addr) → **Tunneled** HA to FA (using Care-of Addr) → FA decapsulates & delivers to Mobile Host. Replies go directly Mobile Host → Remote Host!',
             '**Two Inefficiencies**: (1) **Double Crossing / 2X (Severe — Figure 19.19)**: Remote host is on the **same foreign network** as mobile host, yet packets from Remote → Mobile still cross the Internet twice (to Home Agent and right back!). (2) **Triangle / Dog-Leg Routing (Moderate)**: Remote host on a third network routes Remote → HA → FA → Mobile (two legs of triangle), while Mobile → Remote goes direct.',
           ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-19-ipv4-icmp',
-          figureCode: 'Figures 19.2, 19.6 & 19.8',
-          title: 'IPv4 20–60 Byte Datagram Header, Fragmentation Offsets & ICMPv4 Message Formats',
-          marksHint: 'Guaranteed 10M Exam Q',
-          examChecklist: [
-            'IPv4 Header: 5 rows of 32 bits (20B base) + Options (0–40B): VER(4)|HLEN(4)|Service(8)|TotalLen(16), ID(16)|Flags(3: 0,D,M)|Offset(13), TTL(8)|Proto(8)|Checksum(16), SrcIP(32), DstIP(32)',
-            'Fragmentation Example: 4000B payload split into 0–1399 (Offset=0), 1400–2799 (Offset=175), 2800–3999 (Offset=350)',
-            'ICMPv4: 8-bit Type | 8-bit Code | 16-bit Checksum | Rest of Header (or ID+Seq for Query) | Data',
-          ],
-        },
-        {
-          id: 'fig-19-mobileip',
-          figureCode: 'Figures 19.14 & 19.19',
-          title: 'Mobile IP Three Phases (Discovery, Registration, Data Transfer) & Double Crossing',
-          marksHint: 'High-Yield 8M Q',
-          examChecklist: [
-            'Draw 5 vertical lifelines: MH at Home, Home Agent, Foreign Agent, MH after Move, Remote Host',
-            'Show Phase 1 (Solicitation/Advertisement), Phase 2 (Reg Request/Reply), Phase 3 (Data Transfer via HA→FA tunnel)',
-            'Double Crossing: Remote Host & Mobile Host in same Foreign Network yet packet goes Foreign → Home Agent → Foreign!',
+          diagrams: [
+            {
+              id: 'fig-19-mobileip',
+              figureCode: 'Figures 19.14 & 19.19',
+              title: 'Mobile IP Three Phases (Discovery, Registration, Data Transfer) & Double Crossing',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Draw 5 vertical lifelines: MH at Home, Home Agent, Foreign Agent, MH after Move, Remote Host',
+                'Show Phase 1 (Solicitation/Advertisement), Phase 2 (Reg Request/Reply), Phase 3 (Data Transfer via HA→FA tunnel)',
+                'Double Crossing: Remote Host & Mobile Host in same Foreign Network yet packet goes Foreign → Home Agent → Foreign!',
+              ],
+            },
           ],
         },
       ],
@@ -212,6 +238,18 @@ export const module5: ModuleMeta = {
             '**Base Header Fields (40 bytes fixed)**: `Version` (4b = 6), `Traffic Class` (8b), `Flow Label` (20b), `Payload Length` (16b, up to 65,535B), `Next Header` (8b: `00` Hop-by-Hop, `02/58` ICMPv6, `06` TCP, `17` UDP, `43` Source Routing, `44` Fragmentation, `50` ESP, `51` AH, `59` Null, `60` Destination), `Hop Limit` (8b, replaces TTL), `Source Address` (128b / 16B), `Destination Address` (128b / 16B). *Notice: NO Header Checksum and NO Fragmentation fields in base header!*',
             '**IPv4 Options vs IPv6 Extension Headers (Slide 16.81 — 7 Exact Differences)**: (1) NOP & End-of-Option → `Pad1` & `PadN`; (2) Record Route → removed; (3) Timestamp → removed; (4) Source Route → `Source Routing` extension header; (5) Fragmentation fields → moved to `Fragmentation` extension header; (6) `Authentication (AH)` is new; (7) `Encrypted Security Payload (ESP)` is new.',
           ],
+          diagrams: [
+            {
+              id: 'fig-22-6-ipv6',
+              figureCode: 'Figures 22.6 & 22.7',
+              title: 'IPv6 Fixed 40-Byte Base Header & Chained Extension Headers',
+              marksHint: 'Guaranteed 10M Exam Q',
+              examChecklist: [
+                'IPv6 Base Header (40B): Version(4)|Traffic Class(8)|Flow Label(20), Payload Len(16)|Next Header(8)|Hop Limit(8), Source IPv6(128b), Dest IPv6(128b)',
+                'Extension Chaining: Base Header Next Header → Ext Header 1 → Ext Header 2 → Upper-layer Data',
+              ],
+            },
+          ],
         },
         {
           heading: '3. The ICMPv6 Protocol (Figure 22.10)',
@@ -221,6 +259,17 @@ export const module5: ModuleMeta = {
             '**2. Informational**: **Echo Request** and **Echo Reply** (same concept as ICMPv4).',
             '**3. Neighbor Discovery (ND & IND Protocols)**: Replaces ARP! Includes **Router Solicitation / Advertisement** (find forwarding routers), **Neighbor Solicitation / Advertisement** (find neighbor’s link-layer MAC), **Redirection**, and **Inverse Neighbor Solicitation / Advertisement** (IND: find neighbor’s IPv6 from its MAC!).',
             '**4. Group Membership (MLD Protocol)**: Replaces IGMP for multicast group management.',
+          ],
+          diagrams: [
+            {
+              id: 'fig-22-10-icmpv6',
+              figureCode: 'Figure 22.10',
+              title: 'ICMPv6 Four Message Categories (Unifying ICMPv4 + ARP + IGMP)',
+              marksHint: 'Common 6M Diagram',
+              examChecklist: [
+                'Show 4 branches: Error-Reporting (incl. Packet-Too-Big), Informational (Echo), Neighbor Discovery (replaces ARP), Group Membership MLD (replaces IGMP)',
+              ],
+            },
           ],
         },
         {
@@ -234,19 +283,17 @@ export const module5: ModuleMeta = {
               ['3. Header Translation (Figure 22.13)', 'Majority of Internet is IPv6, sender is IPv6, but receiver ONLY understands **IPv4** (tunneling won’t work)', 'Gateway router translates the entire **IPv6 header format directly into an IPv4 header** (mapping addresses, dropping flow label, converting hop limit → TTL, computing checksum).'],
             ],
           },
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-22-ipv6-suite',
-          figureCode: 'Figures 22.1, 22.6, 22.7 & 22.12–22.13',
-          title: 'IPv6 40-Byte Base Header, Extension Header Chain, ICMPv6 Categories & Transition Strategies',
-          marksHint: 'Guaranteed 10M Exam Q',
-          examChecklist: [
-            'IPv6 Base Header (40B): Version(4)|Traffic Class(8)|Flow Label(20), Payload Len(16)|Next Header(8)|Hop Limit(8), Source IPv6(128b), Dest IPv6(128b)',
-            'Extension Chaining: Base Header Next Header → Ext Header 1 → Ext Header 2 → Upper-layer Data',
-            'Tunneling: IPv6 Host → [IPv6|Payload] → Tunnel Router wraps [IPv4 (Proto=41)|IPv6|Payload] through IPv4 region → Unwraps',
-            'Header Translation: IPv6 Host → [IPv6|Payload] → Translator swaps to [IPv4|Payload] → IPv4 Host',
+          diagrams: [
+            {
+              id: 'fig-22-12-transition',
+              figureCode: 'Figures 22.12 & 22.13',
+              title: 'IPv4 to IPv6 Transition Strategies: Dual Stack, Tunneling (Proto=41) & Header Translation',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Tunneling: IPv6 Host → [IPv6|Payload] → Tunnel Router wraps [IPv4 (Proto=41)|IPv6|Payload] through IPv4 region → Unwraps',
+                'Header Translation: IPv6 Host → [IPv6|Payload] → Translator swaps to [IPv4|Payload] → IPv4 Host',
+              ],
+            },
           ],
         },
       ],

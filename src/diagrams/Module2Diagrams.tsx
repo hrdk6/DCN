@@ -109,6 +109,92 @@ export const FigLineCodingMaster: React.FC = () => {
   );
 };
 
+export const Fig4_21PCMEncoderSampling: React.FC = () => (
+  <svg viewBox="0 0 700 205" className="w-full h-auto" role="img" aria-label="PCM Encoder and Three Sampling Methods">
+    <defs>
+      <marker id="arPE" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <rect x="14" y="10" width="672" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="26" y="28" fontSize="11.5" fontWeight="700" fill="#0052CC">Fig 4.21 PCM Encoder</text>
+    <rect x="26" y="38" width="90" height="38" rx="4" fill="#FFF" stroke="#0052CC" strokeWidth="1.5" />
+    <path d="M36,57 Q52,38 70,57 T106,57" fill="none" stroke="#0052CC" strokeWidth="2" />
+    <text x="71" y="88" textAnchor="middle" fontSize="9.5" fontWeight="600">Analog Signal</text>
+    {[
+      { x: 152, lbl: '1. Sampling', sub: '(PAM, f_s ≥ 2f_max)', fill: '#E6F0FF', st: '#0052CC' },
+      { x: 300, lbl: '2. Quantizing', sub: '(L zones, height Δ)', fill: '#CCFBF1', st: '#0D9488' },
+      { x: 448, lbl: '3. Encoding', sub: '(n_b = log₂L bits)', fill: '#FEF3C7', st: '#B45309' },
+    ].map((b, i) => (
+      <g key={b.lbl}>
+        <line x1={i === 0 ? 116 : b.x - 38} y1="57" x2={b.x - 2} y2="57" stroke="#0F172A" strokeWidth="1.8" markerEnd="url(#arPE)" />
+        <rect x={b.x} y="36" width="110" height="42" rx="4" fill={b.fill} stroke={b.st} strokeWidth="1.7" />
+        <text x={b.x + 55} y="54" textAnchor="middle" fontSize="11" fontWeight="700">{b.lbl}</text>
+        <text x={b.x + 55} y="70" textAnchor="middle" fontSize="9" fill="#334155">{b.sub}</text>
+      </g>
+    ))}
+    <line x1="558" y1="57" x2="588" y2="57" stroke="#0F172A" strokeWidth="1.8" markerEnd="url(#arPE)" />
+    <rect x="590" y="42" width="84" height="30" rx="4" fill="#0F172A" />
+    <text x="632" y="61" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#2DD4BF">110...010</text>
+    <text x="632" y="88" textAnchor="middle" fontSize="9.5" fontWeight="600">Digital Data</text>
+
+    {[
+      { title: 'a. Ideal Sampling (Impulses)', x: 14, type: 'ideal' },
+      { title: 'b. Natural Sampling (Curved Tops)', x: 242, type: 'natural' },
+      { title: 'c. Flat-Top (Sample & Hold)', x: 470, type: 'flat' },
+    ].map((s) => (
+      <g key={s.type}>
+        <rect x={s.x} y="102" width="216" height="92" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+        <line x1={s.x + 18} y1="168" x2={s.x + 200} y2="168" stroke="#64748B" strokeWidth="1.3" />
+        <path d={`M${s.x + 22},168 Q${s.x + 70},110 ${s.x + 114},168 T${s.x + 196},168`} fill="none" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 2" />
+        {[38, 62, 86, 110, 134, 158, 182].map((dx, i) => {
+          const h = Math.sin((i / 6) * Math.PI * 1.45 + 0.35) * 38;
+          const x0 = s.x + dx;
+          const yTop = 168 - h;
+          if (s.type === 'ideal') {
+            return (
+              <g key={i}>
+                <line x1={x0} y1="168" x2={x0} y2={yTop} stroke="#0052CC" strokeWidth="2.2" />
+                <circle cx={x0} cy={yTop} r="2.5" fill="#0052CC" />
+              </g>
+            );
+          }
+          if (s.type === 'natural') {
+            return <polygon key={i} points={`${x0 - 4},168 ${x0 - 4},${yTop} ${x0 + 4},${yTop - 3} ${x0 + 4},168`} fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.5" />;
+          }
+          return <rect key={i} x={x0 - 4} y={Math.min(168, yTop)} width="8" height={Math.abs(h)} fill="#FEF3C7" stroke="#B45309" strokeWidth="1.5" />;
+        })}
+        <text x={s.x + 108} y="186" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F172A">{s.title}</text>
+      </g>
+    ))}
+  </svg>
+);
+
+export const Fig4_27PCMDecoder: React.FC = () => (
+  <svg viewBox="0 0 700 100" className="w-full h-auto" role="img" aria-label="Figure 4.27 PCM Decoder">
+    <defs>
+      <marker id="arPD" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <rect x="14" y="10" width="672" height="80" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="26" y="28" fontSize="11.5" fontWeight="700" fill="#0D9488">Fig 4.27 PCM Decoder (Original Signal Recovery)</text>
+    <rect x="26" y="42" width="90" height="32" rx="4" fill="#0F172A" />
+    <text x="71" y="62" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fill="#2DD4BF">110...010</text>
+    <line x1="116" y1="58" x2="162" y2="58" stroke="#0F172A" strokeWidth="1.8" markerEnd="url(#arPD)" />
+    <rect x="164" y="38" width="160" height="40" rx="4" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.6" />
+    <text x="244" y="55" textAnchor="middle" fontSize="10.5" fontWeight="700">Hold / Staircase Circuit</text>
+    <text x="244" y="70" textAnchor="middle" fontSize="9" fill="#475569">Converts codewords → staircase</text>
+    <line x1="324" y1="58" x2="378" y2="58" stroke="#0F172A" strokeWidth="1.8" markerEnd="url(#arPD)" />
+    <rect x="380" y="38" width="144" height="40" rx="4" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.6" />
+    <text x="452" y="55" textAnchor="middle" fontSize="10.5" fontWeight="700">Low-Pass Filter (LPF)</text>
+    <text x="452" y="70" textAnchor="middle" fontSize="9" fill="#475569">Smooths staircase to analog</text>
+    <line x1="524" y1="58" x2="574" y2="58" stroke="#0F172A" strokeWidth="1.8" markerEnd="url(#arPD)" />
+    <rect x="576" y="38" width="96" height="40" rx="4" fill="#FFF" stroke="#0D9488" strokeWidth="1.5" />
+    <path d="M586,58 Q604,38 624,58 T662,58" fill="none" stroke="#0D9488" strokeWidth="2.2" />
+  </svg>
+);
+
 export const Fig4_21PCM: React.FC = () => (
   <svg viewBox="0 0 700 285" className="w-full h-auto" role="img" aria-label="PCM Encoder, Sampling Methods, and PCM Decoder">
     <defs>
@@ -314,6 +400,136 @@ export const Fig4_35TxModes: React.FC = () => (
     <text x="462" y="214" textAnchor="middle" fontSize="9.5" fill="#475569">No start/stop bits or gaps between bytes (Isochronous removes inter-frame gaps too)</text>
   </svg>
 );
+
+const MOD_BITS = [1, 0, 1, 1, 0];
+
+const makeModSine = (startX: number, bw: number, yCenter: number, cycles: number, amp: number, phase = 0) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 32; i++) {
+    const u = i / 32;
+    const x = startX + u * bw;
+    const y = yCenter - Math.sin(u * Math.PI * 2 * cycles + phase) * amp;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+
+export const Fig5_3ASK: React.FC = () => {
+  const x0 = 132;
+  const bw = 82;
+  return (
+    <svg viewBox="0 0 580 118" className="w-full h-auto" role="img" aria-label="Figure 5.3 Binary ASK (OOK) waveform">
+      <text x="290" y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0052CC">
+        Fig 5.3 Binary ASK (On-Off Keying) Waveform — Bit 1 = Carrier, Bit 0 = 0 V
+      </text>
+      {MOD_BITS.map((b, i) => (
+        <g key={i}>
+          <text x={x0 + i * bw + bw / 2} y="38" textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="monospace" fill="#0F172A">
+            {b}
+          </text>
+          <line x1={x0 + i * bw} y1="42" x2={x0 + i * bw} y2="104" stroke="#CBD5E1" strokeDasharray="3 3" />
+        </g>
+      ))}
+      <line x1={x0 + 5 * bw} y1="42" x2={x0 + 5 * bw} y2="104" stroke="#CBD5E1" strokeDasharray="3 3" />
+      <text x="16" y="72" fontSize="11.5" fontWeight="700" fill="#0052CC">Binary ASK</text>
+      <text x="16" y="88" fontSize="9.5" fill="#475569">B = (1 + d)S</text>
+      <line x1={x0} y1="74" x2={x0 + 5 * bw} y2="74" stroke="#94A3B8" />
+      {MOD_BITS.map((b, i) => (
+        <polyline key={i} points={makeModSine(x0 + i * bw, bw, 74, 2, b ? 22 : 0)} fill="none" stroke="#0052CC" strokeWidth="2.2" />
+      ))}
+    </svg>
+  );
+};
+
+export const Fig5_6BFSK: React.FC = () => {
+  const x0 = 132;
+  const bw = 82;
+  return (
+    <svg viewBox="0 0 580 118" className="w-full h-auto" role="img" aria-label="Figure 5.6 Binary FSK waveform">
+      <text x="290" y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0D9488">
+        Fig 5.6 Binary FSK (BFSK) Waveform — Bit 1 = High Freq (f₂), Bit 0 = Low Freq (f₁)
+      </text>
+      {MOD_BITS.map((b, i) => (
+        <g key={i}>
+          <text x={x0 + i * bw + bw / 2} y="38" textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="monospace" fill="#0F172A">
+            {b}
+          </text>
+          <line x1={x0 + i * bw} y1="42" x2={x0 + i * bw} y2="104" stroke="#CBD5E1" strokeDasharray="3 3" />
+        </g>
+      ))}
+      <line x1={x0 + 5 * bw} y1="42" x2={x0 + 5 * bw} y2="104" stroke="#CBD5E1" strokeDasharray="3 3" />
+      <text x="16" y="72" fontSize="11.5" fontWeight="700" fill="#0D9488">Binary FSK</text>
+      <text x="16" y="88" fontSize="9.5" fill="#475569">B = (1 + d)S + 2Δf</text>
+      <line x1={x0} y1="74" x2={x0 + 5 * bw} y2="74" stroke="#94A3B8" />
+      {MOD_BITS.map((b, i) => (
+        <polyline key={i} points={makeModSine(x0 + i * bw, bw, 74, b ? 3.5 : 1.5, 22)} fill="none" stroke="#0D9488" strokeWidth="2.2" />
+      ))}
+    </svg>
+  );
+};
+
+export const Fig5_9PSK_QPSK: React.FC = () => {
+  const x0 = 98;
+  const bw = 72;
+  return (
+    <svg viewBox="0 0 700 248" className="w-full h-auto" role="img" aria-label="Figures 5.9 and 5.11 BPSK waveform and QPSK modulator">
+      {/* Left panel: BPSK */}
+      <rect x="10" y="10" width="456" height="228" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+      <text x="238" y="30" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#7C3AED">
+        Fig 5.9 Binary PSK (BPSK) — 0° for Bit 1, 180° Phase Shift for Bit 0
+      </text>
+      {MOD_BITS.map((b, i) => (
+        <g key={i}>
+          <text x={x0 + i * bw + bw / 2} y="60" textAnchor="middle" fontSize="13" fontWeight="700" fontFamily="monospace" fill="#0F172A">
+            {b}
+          </text>
+          <line x1={x0 + i * bw} y1="68" x2={x0 + i * bw} y2="188" stroke="#CBD5E1" strokeDasharray="3 3" />
+          <text x={x0 + i * bw + bw / 2} y="198" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#7C3AED">
+            {b ? '0° (+1)' : '180° (−1)'}
+          </text>
+        </g>
+      ))}
+      <line x1={x0 + 5 * bw} y1="68" x2={x0 + 5 * bw} y2="188" stroke="#CBD5E1" strokeDasharray="3 3" />
+      <text x="20" y="124" fontSize="11.5" fontWeight="700" fill="#7C3AED">BPSK</text>
+      <text x="20" y="139" fontSize="9.5" fill="#475569">B = (1+d)S</text>
+      <line x1={x0} y1="128" x2={x0 + 5 * bw} y2="128" stroke="#94A3B8" />
+      {MOD_BITS.map((b, i) => (
+        <polyline key={i} points={makeModSine(x0 + i * bw, bw, 128, 2, 26, b ? 0 : Math.PI)} fill="none" stroke="#7C3AED" strokeWidth="2.3" />
+      ))}
+      <text x="238" y="224" textAnchor="middle" fontSize="9.5" fill="#475569">
+        Implemented by multiplying Polar NRZ (+1V / −1V) × Carrier Oscillator
+      </text>
+
+      {/* Right panel: QPSK Block Diagram (Fig 5.11) */}
+      <rect x="478" y="10" width="212" height="228" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+      <text x="584" y="30" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">Fig 5.11 QPSK Modulator</text>
+      <rect x="492" y="100" width="54" height="44" rx="4" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.5" />
+      <text x="519" y="119" textAnchor="middle" fontSize="9.5" fontWeight="700">2-to-1</text>
+      <text x="519" y="133" textAnchor="middle" fontSize="8.5">S/P Conv</text>
+
+      <circle cx="592" cy="72" r="14" fill="#FFF" stroke="#0F172A" strokeWidth="1.6" />
+      <text x="592" y="76" textAnchor="middle" fontSize="12" fontWeight="700">×</text>
+      <circle cx="592" cy="172" r="14" fill="#FFF" stroke="#0F172A" strokeWidth="1.6" />
+      <text x="592" y="176" textAnchor="middle" fontSize="12" fontWeight="700">×</text>
+      <rect x="562" y="108" width="60" height="24" rx="3" fill="#CCFBF1" stroke="#0D9488" />
+      <text x="592" y="124" textAnchor="middle" fontSize="9.5" fontWeight="700">Oscillator</text>
+      <circle cx="592" cy="146" r="9" fill="#FEF3C7" stroke="#B45309" />
+      <text x="592" y="149" textAnchor="middle" fontSize="8" fontWeight="700">90°</text>
+      <circle cx="654" cy="122" r="15" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="1.8" />
+      <text x="654" y="126" textAnchor="middle" fontSize="11" fontWeight="700">Σ</text>
+
+      <polyline points="519,100 519,72 578,72" fill="none" stroke="#0F172A" strokeWidth="1.4" />
+      <polyline points="519,144 519,172 578,172" fill="none" stroke="#0F172A" strokeWidth="1.4" />
+      <line x1="592" y1="108" x2="592" y2="86" stroke="#0D9488" strokeWidth="1.4" />
+      <line x1="592" y1="132" x2="592" y2="137" stroke="#0D9488" strokeWidth="1.4" />
+      <line x1="592" y1="155" x2="592" y2="158" stroke="#0D9488" strokeWidth="1.4" />
+      <polyline points="606,72 654,72 654,107" fill="none" stroke="#7C3AED" strokeWidth="1.5" />
+      <polyline points="606,172 654,172 654,137" fill="none" stroke="#7C3AED" strokeWidth="1.5" />
+      <text x="584" y="210" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#0F172A">r = 2 bits/symbol (L = 4)</text>
+      <text x="584" y="226" textAnchor="middle" fontSize="9" fill="#475569">Phases: 45°, 135°, −135°, −45°</text>
+    </svg>
+  );
+};
 
 export const Fig5ModWaves: React.FC = () => {
   const bits = [1, 0, 1, 1, 0];

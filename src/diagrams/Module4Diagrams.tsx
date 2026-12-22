@@ -1,5 +1,81 @@
 import React from 'react';
 
+export const Fig9_5LinkAddressing: React.FC = () => (
+  <svg viewBox="0 0 700 100" className="w-full h-auto" role="img" aria-label="Figure 9.5 Hop-to-Hop Link Addressing">
+    <text x="350" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">
+      Fig 9.5 Hop-to-Hop Link Addresses Change (L1→L2, L4→L5, L7→L8) While IP Stays (N1, N8)
+    </text>
+    {[
+      { x: 24, lbl: 'Alice', sub: 'N1 / L1', w: 72 },
+      { x: 222, lbl: 'Router R1', sub: 'L2 | L4', w: 78 },
+      { x: 422, lbl: 'Router R2', sub: 'L5 | L7', w: 78 },
+      { x: 604, lbl: 'Bob', sub: 'N8 / L8', w: 72 },
+    ].map((n) => (
+      <g key={n.lbl}>
+        <rect x={n.x} y="38" width={n.w} height="42" rx="4" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.6" />
+        <text x={n.x + n.w / 2} y="55" textAnchor="middle" fontSize="10.5" fontWeight="700">{n.lbl}</text>
+        <text x={n.x + n.w / 2} y="71" textAnchor="middle" fontSize="9" fontFamily="monospace" fill="#475569">{n.sub}</text>
+      </g>
+    ))}
+    {[
+      { x: 98, w: 122, txt: 'L2|L1 | N1|N8 | Data' },
+      { x: 302, w: 118, txt: 'L5|L4 | N1|N8 | Data' },
+      { x: 502, w: 100, txt: 'L8|L7 | N1|N8' },
+    ].map((f, i) => (
+      <g key={i}>
+        <rect x={f.x + 3} y="47" width={f.w - 6} height="24" rx="3" fill="#FEF3C7" stroke="#B45309" />
+        <text x={f.x + f.w / 2} y="62" textAnchor="middle" fontSize="8.8" fontFamily="monospace" fontWeight="700" fill="#92400E">{f.txt}</text>
+      </g>
+    ))}
+  </svg>
+);
+
+export const Fig9_7ARPOperation: React.FC = () => (
+  <svg viewBox="0 0 700 185" className="w-full h-auto" role="img" aria-label="Figures 9.7 and 9.8 ARP Operation and Packet Format">
+    <defs>
+      <marker id="arM4A" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0052CC" />
+      </marker>
+    </defs>
+    <rect x="12" y="10" width="318" height="168" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="171" y="28" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0052CC">Fig 9.7 ARP Operation</text>
+    <rect x="26" y="46" width="66" height="30" rx="3" fill="#FFF" stroke="#0F172A" />
+    <text x="59" y="65" textAnchor="middle" fontSize="10" fontWeight="700">Host A (N1)</text>
+    <rect x="244" y="46" width="72" height="30" rx="3" fill="#CCFBF1" stroke="#0D9488" />
+    <text x="280" y="65" textAnchor="middle" fontSize="10" fontWeight="700">Host B (N2)</text>
+    <line x1="92" y1="55" x2="240" y2="55" stroke="#B45309" strokeWidth="2" markerEnd="url(#arM4A)" />
+    <text x="168" y="50" textAnchor="middle" fontSize="9" fontWeight="700" fill="#B45309">1. ARP Request (Broadcast FF:FF...)</text>
+    <line x1="244" y1="70" x2="96" y2="70" stroke="#0D9488" strokeWidth="2" markerEnd="url(#arM4A)" />
+    <text x="168" y="84" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0D9488">2. ARP Reply (Unicast: MAC = L2)</text>
+    <text x="171" y="118" textAnchor="middle" fontSize="9.5" fill="#334155">Other hosts (C, D) receive Broadcast Request</text>
+    <text x="171" y="133" textAnchor="middle" fontSize="9.5" fill="#334155">and silently discard because IP ≠ N2.</text>
+    <text x="171" y="156" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0052CC">Caching cuts 180 discards down to 18!</text>
+
+    <rect x="342" y="10" width="346" height="168" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="515" y="27" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">Fig 9.8 ARP Packet Format (32 bits wide)</text>
+    <g transform="translate(358, 36)" fontSize="9.2" fontWeight="600">
+      <rect x="0" y="0" width="156" height="22" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="78" y="15" textAnchor="middle">Hardware Type (16b: Eth=1)</text>
+      <rect x="156" y="0" width="158" height="22" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="235" y="15" textAnchor="middle">Protocol Type (16b: 0x0800)</text>
+      <rect x="0" y="22" width="78" height="22" fill="#FFF" stroke="#0F172A" />
+      <text x="39" y="37" textAnchor="middle">HLen (8b)</text>
+      <rect x="78" y="22" width="78" height="22" fill="#FFF" stroke="#0F172A" />
+      <text x="117" y="37" textAnchor="middle">PLen (8b)</text>
+      <rect x="156" y="22" width="158" height="22" fill="#FEF3C7" stroke="#0F172A" />
+      <text x="235" y="37" textAnchor="middle">Operation (Req=1, Reply=2)</text>
+      <rect x="0" y="44" width="314" height="22" fill="#FFF" stroke="#0F172A" />
+      <text x="157" y="59" textAnchor="middle">Source Hardware Address (MAC)</text>
+      <rect x="0" y="66" width="314" height="22" fill="#FFF" stroke="#0F172A" />
+      <text x="157" y="81" textAnchor="middle">Source Protocol Address (IPv4)</text>
+      <rect x="0" y="88" width="314" height="22" fill="#CCFBF1" stroke="#0F172A" />
+      <text x="157" y="103" textAnchor="middle">Destination Hardware Address (Empty in Request)</text>
+      <rect x="0" y="110" width="314" height="22" fill="#FFF" stroke="#0F172A" />
+      <text x="157" y="125" textAnchor="middle">Destination Protocol Address (IPv4)</text>
+    </g>
+  </svg>
+);
+
 export const Fig9ARPPacket: React.FC = () => (
   <svg viewBox="0 0 700 280" className="w-full h-auto" role="img" aria-label="Hop-to-hop addressing, ARP request/reply, and ARP packet format">
     <defs>
@@ -75,6 +151,78 @@ export const Fig9ARPPacket: React.FC = () => (
       <rect x="0" y="110" width="314" height="22" fill="#FFF" stroke="#0F172A" />
       <text x="157" y="125" textAnchor="middle">Destination Protocol Address (IPv4)</text>
     </g>
+  </svg>
+);
+
+export const Fig11StuffingOnly: React.FC = () => (
+  <svg viewBox="0 0 700 112" className="w-full h-auto" role="img" aria-label="Figures 11.2 and 11.4 Byte and Bit Stuffing">
+    <rect x="12" y="10" width="334" height="94" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="179" y="27" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0052CC">Fig 11.2 Byte Stuffing (ESC before Flag/ESC)</text>
+    <text x="24" y="49" fontSize="9.5" fontWeight="600">Data:</text>
+    <rect x="64" y="36" width="60" height="20" fill="#FFF" stroke="#0F172A" />
+    <text x="94" y="50" textAnchor="middle" fontSize="9">... Flag ...</text>
+    <rect x="124" y="36" width="60" height="20" fill="#FFF" stroke="#0F172A" />
+    <text x="154" y="50" textAnchor="middle" fontSize="9">... ESC ...</text>
+    <text x="24" y="84" fontSize="9.5" fontWeight="700" fill="#0D9488">Sent:</text>
+    {['Flag', 'Hdr', 'ESC', 'Flag', 'ESC', 'ESC', 'Trl', 'Flag'].map((b, i) => (
+      <g key={i}>
+        <rect x={64 + i * 34} y="68" width="34" height="22" fill={b === 'ESC' && (i === 2 || i === 4) ? '#FEF3C7' : b === 'Flag' && (i === 0 || i === 7) ? '#0F172A' : '#E6F0FF'} stroke="#0F172A" />
+        <text x={81 + i * 34} y="83" textAnchor="middle" fontSize="8.5" fontWeight="700" fill={b === 'Flag' && (i === 0 || i === 7) ? '#FFF' : '#0F172A'}>{b}</text>
+      </g>
+    ))}
+
+    <rect x="358" y="10" width="330" height="94" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="523" y="27" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0D9488">Fig 11.4 Bit Stuffing (Stuff 0 after every 011111)</text>
+    <text x="370" y="52" fontSize="9.5" fontWeight="600">Input Data:</text>
+    <text x="444" y="52" fontSize="10" fontFamily="monospace" fontWeight="700">0001111111001111101000</text>
+    <text x="370" y="76" fontSize="9.5" fontWeight="700" fill="#B45309">Stuffed:</text>
+    <text x="444" y="76" fontSize="10" fontFamily="monospace" fontWeight="700" fill="#0052CC">
+      00011111<tspan fill="#DC2626" textDecoration="underline">0</tspan>110011111<tspan fill="#DC2626" textDecoration="underline">0</tspan>01000
+    </text>
+    <text x="523" y="95" textAnchor="middle" fontSize="9" fill="#475569">Flag = 01111110 · Receiver strips stuffed 0 after 011111</text>
+  </svg>
+);
+
+export const Fig11StopAndWaitOnly: React.FC = () => (
+  <svg viewBox="0 0 700 198" className="w-full h-auto" role="img" aria-label="Figures 11.11 and 11.13 Stop-and-Wait FSM and Sequence Flow">
+    <defs>
+      <marker id="arSW" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <rect x="12" y="10" width="356" height="178" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="190" y="28" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">Fig 11.11 Stop-and-Wait Sender FSM</text>
+    <rect x="36" y="88" width="76" height="34" rx="17" fill="#E6F0FF" stroke="#0052CC" strokeWidth="2" />
+    <text x="74" y="109" textAnchor="middle" fontSize="11" fontWeight="700">Ready</text>
+    <rect x="240" y="88" width="84" height="34" rx="17" fill="#FEF3C7" stroke="#B45309" strokeWidth="2" />
+    <text x="282" y="109" textAnchor="middle" fontSize="11" fontWeight="700">Blocking</text>
+    <path d="M104,90 Q176,40 248,90" fill="none" stroke="#0052CC" strokeWidth="1.8" markerEnd="url(#arSW)" />
+    <text x="176" y="50" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#0052CC">Packet from NL / Make frame, Save,</text>
+    <text x="176" y="62" textAnchor="middle" fontSize="8.8" fill="#0052CC">Send frame, Start timer</text>
+    <path d="M248,120 Q176,170 104,120" fill="none" stroke="#0D9488" strokeWidth="1.8" markerEnd="url(#arSW)" />
+    <text x="176" y="162" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#0D9488">Error-free ACK arrived /</text>
+    <text x="176" y="174" textAnchor="middle" fontSize="8.8" fill="#0D9488">Stop timer, Discard saved copy</text>
+    <path d="M324,96 C358,74 358,136 324,114" fill="none" stroke="#DC2626" strokeWidth="1.6" markerEnd="url(#arSW)" />
+    <text x="304" y="76" fontSize="8.2" fontWeight="700" fill="#DC2626">Timeout: Resend</text>
+    <text x="304" y="140" fontSize="8.2" fill="#475569">Corrupt ACK: Drop</text>
+
+    <rect x="380" y="10" width="308" height="178" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="534" y="28" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">Fig 11.13 Stop-and-Wait Sequence Flow</text>
+    <text x="436" y="44" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0052CC">Sender</text>
+    <text x="632" y="44" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0D9488">Receiver</text>
+    <line x1="436" y1="50" x2="436" y2="180" stroke="#0052CC" strokeWidth="2" />
+    <line x1="632" y1="50" x2="632" y2="180" stroke="#0D9488" strokeWidth="2" />
+    <line x1="436" y1="60" x2="628" y2="74" stroke="#0052CC" strokeWidth="1.6" markerEnd="url(#arSW)" />
+    <text x="534" y="63" textAnchor="middle" fontSize="9" fontWeight="700">Frame 0</text>
+    <line x1="632" y1="80" x2="440" y2="94" stroke="#0D9488" strokeWidth="1.6" markerEnd="url(#arSW)" />
+    <text x="534" y="87" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0D9488">ACK 1</text>
+    <line x1="436" y1="104" x2="546" y2="114" stroke="#DC2626" strokeWidth="1.6" strokeDasharray="4 2" />
+    <text x="556" y="118" fontSize="9" fontWeight="700" fill="#DC2626">✕ Frame 1 Lost</text>
+    <text x="406" y="134" fontSize="8.5" fontWeight="700" fill="#B45309">Timeout</text>
+    <line x1="436" y1="138" x2="628" y2="152" stroke="#B45309" strokeWidth="1.6" markerEnd="url(#arSW)" />
+    <text x="534" y="142" textAnchor="middle" fontSize="9" fontWeight="700" fill="#B45309">Frame 1 (Resent)</text>
+    <line x1="632" y1="158" x2="440" y2="172" stroke="#0D9488" strokeWidth="1.6" markerEnd="url(#arSW)" />
+    <text x="534" y="170" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0D9488">ACK 0</text>
   </svg>
 );
 
@@ -229,6 +377,86 @@ export const Fig11_20PPP: React.FC = () => (
 
     <path d="M97,174 L97,151 L240,151" fill="none" stroke="#0F172A" strokeWidth="1.6" markerEnd="url(#arPP)" />
     <text x="166" y="145" textAnchor="middle" fontSize="8.5" fill="#991B1B">Carrier dropped</text>
+  </svg>
+);
+
+export const Fig12_13CSMACD: React.FC = () => (
+  <svg viewBox="0 0 560 285" className="w-full h-auto" role="img" aria-label="Figure 12.13 CSMA/CD Procedure Flowchart">
+    <defs>
+      <marker id="arCD" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <text x="280" y="22" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0052CC">
+      Fig 12.13 CSMA/CD Procedure Flowchart (Wired LAN — Min Frame 512 bits / 64 B)
+    </text>
+    <rect x="218" y="34" width="124" height="24" rx="12" fill="#0F172A" />
+    <text x="280" y="50" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFF">Start (Attempts K = 0)</text>
+    <line x1="280" y1="58" x2="280" y2="74" stroke="#0F172A" strokeWidth="1.6" markerEnd="url(#arCD)" />
+
+    <rect x="176" y="76" width="208" height="26" rx="4" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.5" />
+    <text x="280" y="93" textAnchor="middle" fontSize="10.5" fontWeight="700">Apply Persistence (1 / Non / p-persistent)</text>
+    <line x1="280" y1="102" x2="280" y2="116" stroke="#0F172A" strokeWidth="1.6" markerEnd="url(#arCD)" />
+
+    <rect x="176" y="118" width="208" height="26" rx="4" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.5" />
+    <text x="280" y="135" textAnchor="middle" fontSize="10.5" fontWeight="700">Transmit &amp; Monitor Continuously</text>
+    <line x1="280" y1="144" x2="280" y2="158" stroke="#0F172A" strokeWidth="1.6" markerEnd="url(#arCD)" />
+
+    <polygon points="280,158 352,182 280,206 208,182" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.7" />
+    <text x="280" y="186" textAnchor="middle" fontSize="10.5" fontWeight="700">Collision?</text>
+
+    <line x1="352" y1="182" x2="418" y2="182" stroke="#059669" strokeWidth="1.8" markerEnd="url(#arCD)" />
+    <text x="382" y="175" fontSize="9.5" fontWeight="700" fill="#059669">No</text>
+    <rect x="420" y="168" width="90" height="28" rx="14" fill="#DCFCE7" stroke="#15803D" strokeWidth="1.6" />
+    <text x="465" y="186" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#15803D">Success</text>
+
+    <line x1="280" y1="206" x2="280" y2="222" stroke="#DC2626" strokeWidth="1.8" markerEnd="url(#arCD)" />
+    <text x="292" y="218" fontSize="9.5" fontWeight="700" fill="#DC2626">Yes (2× Abnormal Energy)</text>
+    <rect x="168" y="224" width="224" height="26" rx="4" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.5" />
+    <text x="280" y="241" textAnchor="middle" fontSize="10" fontWeight="700" fill="#991B1B">Abort + Send Jamming Signal; K = K + 1</text>
+
+    <rect x="40" y="258" width="480" height="22" rx="4" fill="#F8FAFC" stroke="#64748B" />
+    <text x="280" y="273" textAnchor="middle" fontSize="9.5" fontWeight="700">
+      If K ≥ 15 → Abort · Else pick random R ∈ [0, 2ᴷ−1], Wait Backoff T_B = R·T_fr → Retry Persistence
+    </text>
+  </svg>
+);
+
+export const Fig12_17CSMACA: React.FC = () => (
+  <svg viewBox="0 0 600 265" className="w-full h-auto" role="img" aria-label="Figure 12.17 CSMA/CA Frame Exchange and NAV">
+    <text x="300" y="20" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0D9488">
+      Fig 12.17 CSMA/CA Frame Exchange (DIFS / RTS / SIFS / CTS / DATA / ACK) &amp; NAV
+    </text>
+    {[{ x: 120, lbl: 'Source (A)' }, { x: 268, lbl: 'Destination (B)' }, { x: 400, lbl: 'Other / Hidden (C)' }, { x: 516, lbl: 'Other (D)' }].map((col) => (
+      <g key={col.lbl}>
+        <text x={col.x} y="40" textAnchor="middle" fontSize="10.5" fontWeight="700">{col.lbl}</text>
+        <line x1={col.x} y1="46" x2={col.x} y2="246" stroke="#64748B" strokeWidth="1.8" />
+      </g>
+    ))}
+    <rect x="74" y="52" width="40" height="22" fill="#FEF3C7" stroke="#B45309" />
+    <text x="94" y="67" textAnchor="middle" fontSize="9.5" fontWeight="700">DIFS</text>
+
+    <polygon points="120,76 268,86 268,98 120,88" fill="#0F172A" />
+    <text x="194" y="90" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFF">RTS (Duration)</text>
+
+    <text x="286" y="108" fontSize="9" fontWeight="700" fill="#B45309">SIFS</text>
+    <polygon points="268,112 120,122 120,134 268,124" fill="#0052CC" />
+    <text x="194" y="126" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFF">CTS</text>
+    <polygon points="268,112 516,124 516,134 268,124" fill="#0D9488" opacity="0.88" />
+    <text x="396" y="126" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FFF">CTS reaches hidden C &amp; D (sets NAV)</text>
+
+    <rect x="386" y="136" width="144" height="86" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" />
+    <text x="458" y="176" textAnchor="middle" fontSize="12" fontWeight="700" fill="#92400E">NAV Timer</text>
+    <text x="458" y="193" textAnchor="middle" fontSize="9.5" fill="#92400E">(Virtual Carrier Sense — Defer)</text>
+
+    <text x="98" y="146" fontSize="9" fontWeight="700" fill="#B45309">SIFS</text>
+    <rect x="120" y="150" width="148" height="54" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.8" />
+    <text x="194" y="182" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0052CC">DATA FRAME</text>
+
+    <text x="286" y="216" fontSize="9" fontWeight="700" fill="#B45309">SIFS</text>
+    <polygon points="268,220 120,230 120,242 268,232" fill="#059669" />
+    <text x="194" y="234" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFF">ACK</text>
+    <text x="300" y="260" textAnchor="middle" fontSize="9.5" fill="#475569">Hidden Station C misses A&apos;s RTS, but hears B&apos;s CTS and defers via NAV</text>
   </svg>
 );
 
@@ -402,6 +630,118 @@ export const Fig12Controlled: React.FC = () => (
         <text x={r.x + 48} y={r.y + 70} textAnchor="middle" fontSize="7.6" fill="#475569">{r.sub}</text>
       </g>
     ))}
+  </svg>
+);
+
+export const Fig18_23CIDRSubnets: React.FC = () => (
+  <svg viewBox="0 0 700 90" className="w-full h-auto" role="img" aria-label="Figure 18.23 VLSM CIDR Subnetting of 14.24.74.0/24">
+    <text x="350" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0052CC">
+      Fig 18.23 VLSM CIDR Subnetting of 14.24.74.0/24 (256 Addresses — Largest First)
+    </text>
+    <rect x="20" y="32" width="330" height="28" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.6" />
+    <text x="185" y="50" textAnchor="middle" fontSize="10" fontWeight="700">Subnet 1: 14.24.74.0/25 (128 addrs: .0–.127)</text>
+    <rect x="350" y="32" width="164" height="28" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.6" />
+    <text x="432" y="50" textAnchor="middle" fontSize="9.5" fontWeight="700">.128/26 (64: .128–.191)</text>
+    <rect x="514" y="32" width="68" height="28" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" />
+    <text x="548" y="50" textAnchor="middle" fontSize="9" fontWeight="700">.192/28</text>
+    <rect x="582" y="32" width="98" height="28" fill="#E2E8F0" stroke="#475569" strokeWidth="1.6" />
+    <text x="631" y="50" textAnchor="middle" fontSize="9" fontWeight="600">48 Unused</text>
+    <text x="350" y="78" textAnchor="middle" fontSize="9.5" fill="#475569">Every subnet size is a power of 2 (2ᵏ) and its starting address is divisible by 2ᵏ</text>
+  </svg>
+);
+
+export const Fig18_27DHCP: React.FC = () => (
+  <svg viewBox="0 0 600 205" className="w-full h-auto" role="img" aria-label="Figure 18.27 DHCP DORA Exchange and Client State Machine">
+    <defs>
+      <marker id="arDH" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <text x="300" y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0D9488">
+      Fig 18.27 DHCP Four-Step DORA Exchange (UDP Ports 68 ↔ 67) &amp; 6-State Client FSM
+    </text>
+    <text x="115" y="38" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0052CC">DHCP Client (UDP Port 68)</text>
+    <text x="485" y="38" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0D9488">DHCP Server (UDP Port 67)</text>
+    <line x1="115" y1="44" x2="115" y2="148" stroke="#0052CC" strokeWidth="2.2" />
+    <line x1="485" y1="44" x2="485" y2="148" stroke="#0D9488" strokeWidth="2.2" />
+
+    <line x1="115" y1="56" x2="480" y2="66" stroke="#0052CC" strokeWidth="1.7" markerEnd="url(#arDH)" />
+    <text x="300" y="57" textAnchor="middle" fontSize="9.5" fontWeight="700">1. DHCPDISCOVER (Src 0.0.0.0 → Broadcast 255.255.255.255)</text>
+
+    <line x1="485" y1="80" x2="120" y2="90" stroke="#0D9488" strokeWidth="1.7" markerEnd="url(#arDH)" />
+    <text x="300" y="82" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0D9488">2. DHCPOFFER (Broadcast + Offered IP + Lease Time)</text>
+
+    <line x1="115" y1="104" x2="480" y2="114" stroke="#0052CC" strokeWidth="1.7" markerEnd="url(#arDH)" />
+    <text x="300" y="106" textAnchor="middle" fontSize="9.5" fontWeight="700">3. DHCPREQUEST (Broadcast chosen server offer)</text>
+
+    <line x1="485" y1="128" x2="120" y2="138" stroke="#0D9488" strokeWidth="1.7" markerEnd="url(#arDH)" />
+    <text x="300" y="130" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0D9488">4. DHCPACK (Lease Confirmed · Magic Cookie 99.130.83.99)</text>
+
+    <rect x="28" y="156" width="544" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="300" y="173" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F172A">
+      Client FSM: INIT → SELECTING → REQUESTING → BOUND (Active IP Use)
+    </text>
+    <text x="300" y="189" textAnchor="middle" fontSize="9.5" fill="#B45309">
+      50% Lease → RENEWING (ACK→BOUND) · 75% Lease → REBINDING (ACK→BOUND, Expired→INIT)
+    </text>
+  </svg>
+);
+
+export const Fig18_31NAT: React.FC = () => (
+  <svg viewBox="0 0 600 198" className="w-full h-auto" role="img" aria-label="Figure 18.31 NAT Address Translation and 5-Column PAT Table">
+    <defs>
+      <marker id="arNT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#0F172A" />
+      </marker>
+    </defs>
+    <text x="300" y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="#B45309">
+      Fig 18.31 NAT Router Address Translation &amp; Table 18.1 Five-Column PAT Table
+    </text>
+    <rect x="30" y="34" width="152" height="46" rx="4" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.5" />
+    <text x="106" y="53" textAnchor="middle" fontSize="10" fontWeight="700">Private Host</text>
+    <text x="106" y="70" textAnchor="middle" fontSize="9.5" fontFamily="monospace">172.18.3.1:1400</text>
+
+    <rect x="234" y="34" width="132" height="46" rx="4" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.8" />
+    <text x="300" y="53" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#92400E">NAT Router</text>
+    <text x="300" y="70" textAnchor="middle" fontSize="9.5" fontFamily="monospace">Global 200.24.5.8</text>
+
+    <rect x="418" y="34" width="152" height="46" rx="4" fill="#CCFBF1" stroke="#0D9488" strokeWidth="1.5" />
+    <text x="494" y="53" textAnchor="middle" fontSize="10" fontWeight="700">External Server</text>
+    <text x="494" y="70" textAnchor="middle" fontSize="9.5" fontFamily="monospace">25.8.3.2:80</text>
+
+    <line x1="182" y1="48" x2="232" y2="48" stroke="#0052CC" strokeWidth="1.8" markerEnd="url(#arNT)" />
+    <line x1="366" y1="48" x2="416" y2="48" stroke="#B45309" strokeWidth="1.8" markerEnd="url(#arNT)" />
+    <line x1="418" y1="68" x2="368" y2="68" stroke="#0D9488" strokeWidth="1.8" markerEnd="url(#arNT)" />
+    <line x1="234" y1="68" x2="184" y2="68" stroke="#0D9488" strokeWidth="1.8" markerEnd="url(#arNT)" />
+
+    <text x="300" y="102" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#0F172A">
+      Table 18.1 Five-Column Translation Table (Many-to-Many via IP + Port)
+    </text>
+    <g transform="translate(50, 110)" fontSize="9.5" fontFamily="monospace">
+      <rect x="0" y="0" width="500" height="22" fill="#0F172A" />
+      <text x="70" y="15" textAnchor="middle" fill="#FFF" fontWeight="700">Private IP</text>
+      <text x="175" y="15" textAnchor="middle" fill="#FFF" fontWeight="700">Priv Port</text>
+      <text x="275" y="15" textAnchor="middle" fill="#FFF" fontWeight="700">External IP</text>
+      <text x="375" y="15" textAnchor="middle" fill="#FFF" fontWeight="700">Ext Port</text>
+      <text x="455" y="15" textAnchor="middle" fill="#FFF" fontWeight="700">Protocol</text>
+
+      <rect x="0" y="22" width="500" height="22" fill="#FFF" stroke="#CBD5E1" />
+      <text x="70" y="37" textAnchor="middle">172.18.3.1</text>
+      <text x="175" y="37" textAnchor="middle">1400</text>
+      <text x="275" y="37" textAnchor="middle">25.8.3.2</text>
+      <text x="375" y="37" textAnchor="middle">80</text>
+      <text x="455" y="37" textAnchor="middle">TCP</text>
+
+      <rect x="0" y="44" width="500" height="22" fill="#F8FAFC" stroke="#CBD5E1" />
+      <text x="70" y="59" textAnchor="middle">172.18.3.2</text>
+      <text x="175" y="59" textAnchor="middle">1401</text>
+      <text x="275" y="59" textAnchor="middle">25.8.3.2</text>
+      <text x="375" y="59" textAnchor="middle">80</text>
+      <text x="455" y="59" textAnchor="middle">TCP</text>
+    </g>
+    <text x="300" y="191" textAnchor="middle" fontSize="9" fill="#475569">
+      Outgoing: replace Src IP with Global IP · Incoming: lookup table &amp; restore Private Dst IP
+    </text>
   </svg>
 );
 

@@ -54,6 +54,19 @@ export const module1: ModuleMeta = {
             '**Transmission Medium**: The physical path by which a message travels from sender to receiver (twisted-pair wire, coaxial cable, fiber-optic cable, radio waves).',
             '**Protocol**: A set of rules (`Rule 1, Rule 2, ..., Rule n`) that govern data communications. It represents an agreement between communicating devices; without a protocol, two devices may be connected but cannot communicate.',
           ],
+          diagrams: [
+            {
+              id: 'fig-1-1-components',
+              figureCode: 'Figure 1.1',
+              title: 'Components of a Data Communication System',
+              marksHint: 'Frequently asked (4M)',
+              examChecklist: [
+                'Draw Sender and Receiver boxes connected by a Medium line',
+                'Show Message arrow moving from Sender to Receiver',
+                'Draw Protocol boxes (Rule 1, Rule 2, ..., Rule n) above BOTH Sender and Receiver',
+              ],
+            },
+          ],
         },
         {
           heading: 'Data Flow Modes (Figure 1.2)',
@@ -66,29 +79,18 @@ export const module1: ModuleMeta = {
               ['Full-Duplex (Duplex)', 'Bidirectional simultaneously (both stations transmit and receive at the same time)', 'Capacity shared (two separate paths or divided channel)', 'Telephone network, modern Ethernet'],
             ],
           },
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-1-1-components',
-          figureCode: 'Figure 1.1',
-          title: 'Components of a Data Communication System',
-          marksHint: 'Frequently asked (4M)',
-          examChecklist: [
-            'Draw Sender and Receiver boxes connected by a Medium line',
-            'Show Message arrow moving from Sender to Receiver',
-            'Draw Protocol boxes (Rule 1, Rule 2, ..., Rule n) above BOTH Sender and Receiver',
-          ],
-        },
-        {
-          id: 'fig-1-2-dataflow',
-          figureCode: 'Figure 1.2',
-          title: 'Data Flow: Simplex, Half-Duplex, and Full-Duplex',
-          marksHint: 'Common 4M–6M Q',
-          examChecklist: [
-            'Simplex: single arrow from Mainframe to Monitor',
-            'Half-duplex: top arrow "Direction of data at time 1", bottom arrow "Direction of data at time 2"',
-            'Full-duplex: double-headed arrow "Direction of data all the time"',
+          diagrams: [
+            {
+              id: 'fig-1-2-dataflow',
+              figureCode: 'Figure 1.2',
+              title: 'Data Flow: Simplex, Half-Duplex, and Full-Duplex',
+              marksHint: 'Common 4M–6M Q',
+              examChecklist: [
+                'Simplex: single arrow from Mainframe to Monitor',
+                'Half-duplex: top arrow "Direction of data at time 1", bottom arrow "Direction of data at time 2"',
+                'Full-duplex: double-headed arrow "Direction of data all the time"',
+              ],
+            },
           ],
         },
       ],
@@ -127,6 +129,19 @@ export const module1: ModuleMeta = {
             '**Multipoint (Multidrop) Connection**: More than two specific devices share a single communication link (spatial or temporal sharing).',
             '**Types of Transmission**: **Unicast** (one sender to one specific receiver, e.g., A → B), **Multicast** (one sender to a selected subset of receivers, e.g., A → B & C), **Broadcast** (one sender to all devices in the network, e.g., A → B, C & D).',
             '**Common Network Devices**: **Hub** (Physical layer multiport repeater), **Bridge** (Data-link layer segment connector), **Switch** (Multiport bridge forwarding by MAC), **Router** (Network layer packet forwarder across networks).',
+          ],
+          diagrams: [
+            {
+              id: 'fig-1-3-connections',
+              figureCode: 'Figure 1.3 & Transmission',
+              title: 'Point-to-Point vs Multipoint & Unicast / Multicast / Broadcast',
+              marksHint: '4M Diagram',
+              examChecklist: [
+                'Point-to-point: Station — Link — Station',
+                'Multipoint: Mainframe sharing one Link with 3 Stations',
+                'Show A→B (Unicast), A→B,C (Multicast), A→B,C,D (Broadcast)',
+              ],
+            },
           ],
         },
         {
@@ -167,6 +182,21 @@ export const module1: ModuleMeta = {
               ],
             ],
           },
+          diagrams: [
+            {
+              id: 'fig-1-4-topologies',
+              figureCode: 'Figures 1.4–1.9',
+              title: 'Topology Categories (Fig 1.4) & All Five Physical Topologies (Mesh, Star, Bus, Ring, Hybrid)',
+              marksHint: 'High-Yield 8M–10M Q',
+              examChecklist: [
+                'Mesh: 5 nodes with every pair connected (10 duplex links)',
+                'Star: Central Hub connected to 4 stations',
+                'Bus: Backbone cable with Terminators at both ends, Taps, and Drop-lines',
+                'Ring: 6 stations with directional arrows and Repeater boxes',
+                'Hybrid: Central Hub driving 3 separate Bus segments',
+              ],
+            },
+          ],
         },
         {
           heading: 'Categories of Networks: LAN, MAN, WAN & Intranet / Extranet / Internet',
@@ -197,32 +227,6 @@ export const module1: ModuleMeta = {
         },
       ],
       labId: 'topology-osi',
-      diagrams: [
-        {
-          id: 'fig-1-3-connections',
-          figureCode: 'Figure 1.3 & Transmission',
-          title: 'Point-to-Point vs Multipoint & Unicast / Multicast / Broadcast',
-          marksHint: '4M Diagram',
-          examChecklist: [
-            'Point-to-point: Station — Link — Station',
-            'Multipoint: Mainframe sharing one Link with 3 Stations',
-            'Show A→B (Unicast), A→B,C (Multicast), A→B,C,D (Broadcast)',
-          ],
-        },
-        {
-          id: 'fig-1-4-topologies',
-          figureCode: 'Figures 1.4–1.9',
-          title: 'Topology Categories (Fig 1.4) & All Five Physical Topologies (Mesh, Star, Bus, Ring, Hybrid)',
-          marksHint: 'High-Yield 8M–10M Q',
-          examChecklist: [
-            'Mesh: 5 nodes with every pair connected (10 duplex links)',
-            'Star: Central Hub connected to 4 stations',
-            'Bus: Backbone cable with Terminators at both ends, Taps, and Drop-lines',
-            'Ring: 6 stations with directional arrows and Repeater boxes',
-            'Hybrid: Central Hub driving 3 separate Bus segments',
-          ],
-        },
-      ],
       examQuestions: [
         'Explain the five physical topologies with neat diagrams, advantages, and disadvantages. (8–10 Marks)',
         'Differentiate between LAN and WAN on at least eight parameters. (6 Marks)',
@@ -244,6 +248,18 @@ export const module1: ModuleMeta = {
             '**Local / Regional ISP**: Provides Internet access to a specific geographic area with a smaller technical support team; connects upward to a National ISP.',
             '**National ISP**: Backbone provider covering cities and towns nationwide with high-speed infrastructure and large support teams.',
             '**NAP (Network Access Point)**: Complex switching stations that interconnect multiple National ISPs together.',
+          ],
+          diagrams: [
+            {
+              id: 'fig-1-13-isp',
+              figureCode: 'Figure 1.13',
+              title: 'Hierarchical Organization of the Internet & ISPs (NAP / National / Regional / Local)',
+              marksHint: 'Common 4M Q',
+              examChecklist: [
+                'Draw NAP (Network Access Point) at the top interconnecting National ISPs',
+                'Connect Regional ISPs under National ISPs and Local ISPs at the bottom',
+              ],
+            },
           ],
         },
         {
@@ -271,6 +287,18 @@ export const module1: ModuleMeta = {
             '**5. Experimental**: Describes experimental work that does not affect operational Internet; must NOT be implemented in production services.',
             '**6. Informational**: General, historical, or tutorial material, often written by non-Internet organizations or vendors.',
           ],
+          diagrams: [
+            {
+              id: 'fig-1-16-rfc-only',
+              figureCode: 'Figure 1.16',
+              title: 'Maturity Levels of an RFC (Internet Draft → Internet Standard)',
+              marksHint: 'Common 6M Q',
+              examChecklist: [
+                'RFC Flow: Internet draft → Proposed standard → (Six months and two tries) → Draft standard → (Four months and two tries) → Internet standard → Historic',
+                'Show Experimental (left) and Informational (right) connecting via dashed paths',
+              ],
+            },
+          ],
         },
         {
           heading: 'Five RFC Requirement Levels',
@@ -293,19 +321,6 @@ export const module1: ModuleMeta = {
             '**IAB (Internet Architecture Board)**: Technical advisor to ISOC. Oversees continuing development of TCP/IP suite, manages editorial publication of **RFCs**, acts as external liaison to other standards bodies, and operates via IETF & IRTF.',
             '**IETF (Internet Engineering Task Force)**: Forum of working groups managed by **IESG** (Internet Engineering Steering Group). Identifies operational problems, proposes solutions, and develops/reviews Internet standard specs across **9 defined areas** (applications, protocols, routing, network management, next generation/IPng, security, etc.).',
             '**IRTF (Internet Research Task Force)**: Forum of working groups managed by **IRSG** (Internet Research Steering Group). Focuses on **long-term research topics** related to protocols, applications, architecture, and technology.',
-          ],
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-1-16-rfc',
-          figureCode: 'Figure 1.13 & Figure 1.16',
-          title: 'ISP Hierarchy & Maturity Levels of an RFC',
-          marksHint: 'Common 6M Q',
-          examChecklist: [
-            'RFC Flow: Internet draft → Proposed standard → (Six months and two tries) → Draft standard → (Four months and two tries) → Internet standard → Historic',
-            'Show Experimental (left) and Informational (right) connecting via dashed paths',
-            'ISP Hierarchy: Local/Regional ISPs → National ISPs interconnected at NAP',
           ],
         },
       ],
@@ -351,6 +366,20 @@ export const module1: ModuleMeta = {
             title: 'Three Reasons for Lack of OSI Model’s Commercial Success (Slide 2.64 — Classic 4M Q!)',
             text: '1) OSI was completed AFTER TCP/IP was already widely deployed with huge investments; switching cost too much. 2) Some OSI layers (especially Session and Presentation) were never fully defined with complete protocols/software. 3) Early OSI implementations did not achieve high enough performance to justify replacing TCP/IP.',
           },
+          diagrams: [
+            {
+              id: 'fig-2-4-osi-encap',
+              figureCode: 'Figures 2.3, 2.4 & 2.15',
+              title: 'OSI 7-Layer Peer Interaction, Encapsulation (H7–H2+T2) & Summary',
+              marksHint: 'Guaranteed 8M–10M Q',
+              examChecklist: [
+                'Draw all 7 layers from Physical (1) bottom to Application (7) top on both Device A and Device B',
+                'Show Intermediate Nodes (Routers) having ONLY Layers 1, 2, 3',
+                'Show headers H7→H2 added on sender side, Trailer T2 ONLY at Layer 2 (Data Link)',
+                'Show raw binary bits 010101... crossing Transmission Medium',
+              ],
+            },
+          ],
         },
         {
           heading: 'TCP/IP Protocol Suite vs OSI Model (Figure 2.16)',
@@ -374,31 +403,19 @@ export const module1: ModuleMeta = {
               ['Specific Address', 'Application', 'Human-friendly addresses: e.g., `user@domain.com`, `www.site.com`', 'Application-specific; translated to IP/port by lower layers / DNS.'],
             ],
           },
-        },
-      ],
-      diagrams: [
-        {
-          id: 'fig-2-4-osi-encap',
-          figureCode: 'Figures 2.3, 2.4 & 2.15',
-          title: 'OSI 7-Layer Peer Interaction, Encapsulation (H7–H2+T2) & Summary',
-          marksHint: 'Guaranteed 8M–10M Q',
-          examChecklist: [
-            'Draw all 7 layers from Physical (1) bottom to Application (7) top on both Device A and Device B',
-            'Show Intermediate Nodes (Routers) having ONLY Layers 1, 2, 3',
-            'Show headers H7→H2 added on sender side, Trailer T2 ONLY at Layer 2 (Data Link)',
-            'Show raw binary bits 010101... crossing Transmission Medium',
-          ],
-        },
-        {
-          id: 'fig-2-16-tcpip-addr',
-          figureCode: 'Figures 2.16, 2.18 & 2.20',
-          title: 'TCP/IP vs OSI Mapping & Relationship of Layers to Four Addresses',
-          marksHint: 'High-Yield 6M–8M Q',
-          examChecklist: [
-            'Map OSI L5+L6+L7 → TCP/IP Application (HTTP, FTP, SMTP, DNS, TELNET)',
-            'Map L4 → Transport (TCP, UDP, SCTP) → Port Addresses',
-            'Map L3 → Network/Internet (IP, ICMP, IGMP, ARP, RARP) → Logical Addresses',
-            'Map L1+L2 → Host-to-Network → Physical Addresses (changes every hop)',
+          diagrams: [
+            {
+              id: 'fig-2-16-tcpip-addr',
+              figureCode: 'Figures 2.16, 2.18 & 2.20',
+              title: 'TCP/IP vs OSI Mapping & Relationship of Layers to Four Addresses',
+              marksHint: 'High-Yield 6M–8M Q',
+              examChecklist: [
+                'Map OSI L5+L6+L7 → TCP/IP Application (HTTP, FTP, SMTP, DNS, TELNET)',
+                'Map L4 → Transport (TCP, UDP, SCTP) → Port Addresses',
+                'Map L3 → Network/Internet (IP, ICMP, IGMP, ARP, RARP) → Logical Addresses',
+                'Map L1+L2 → Host-to-Network → Physical Addresses (changes every hop)',
+              ],
+            },
           ],
         },
       ],
@@ -437,6 +454,19 @@ export const module1: ModuleMeta = {
             { label: 'Decibel-milliwatt (Absolute Power)', latex: '\\text{dB}_m = 10 \\log_{10}(P_m)', where: '$P_m$ = power in milliwatts (mW)' },
             { label: 'Signal-to-Noise Ratio', latex: '\\text{SNR} = \\frac{\\text{Average Signal Power}}{\\text{Average Noise Power}}, \\qquad \\text{SNR}_{\\text{dB}} = 10 \\log_{10}(\\text{SNR})', where: 'High SNR = clean signal; Low SNR = noise corrupts signal' },
           ],
+          diagrams: [
+            {
+              id: 'fig-3-25-impairments',
+              figureCode: 'Figures 3.1 & 3.25',
+              title: 'Analog vs Digital Signals & Three Transmission Impairments (Attenuation, Distortion, Noise)',
+              marksHint: 'High-Yield 8M Q',
+              examChecklist: [
+                'Attenuation: Full sine wave → smaller attenuated wave → Amplifier triangle → restored wave',
+                'Distortion: Composite wave + 3 in-phase components at sender → out-of-phase components & deformed wave at receiver',
+                'Noise: Sent wave + noisy spikes → corrupted received wave; also show Large SNR vs Small SNR',
+              ],
+            },
+          ],
         },
         {
           heading: 'Data Rate Limits: Nyquist Bit Rate & Shannon Capacity',
@@ -469,33 +499,22 @@ export const module1: ModuleMeta = {
             { label: 'Propagation & Transmission Time', latex: 'T_{\\text{prop}} = \\frac{\\text{Distance}}{\\text{Propagation Speed}}, \\qquad T_{\\text{trans}} = \\frac{\\text{Message Size (bits)}}{\\text{Bandwidth (bps)}}' },
             { label: 'Bandwidth-Delay Product', latex: '\\text{BDP} = \\text{Bandwidth} \\times \\text{Delay}' },
           ],
+          diagrams: [
+            {
+              id: 'fig-3-bdp-pipe',
+              figureCode: 'Performance Pipe Diagram',
+              title: 'Bandwidth, Throughput, Latency & Bandwidth-Delay Product Pipe Model',
+              marksHint: 'Great 4M–6M Visual',
+              examChecklist: [
+                'Draw cylindrical pipe: Cross-section = Bandwidth, Length = Delay (Latency)',
+                'Volume inside pipe = Bandwidth × Delay (bits filling the link)',
+                'Show Throughput as actual stream width inside the pipe',
+              ],
+            },
+          ],
         },
       ],
       labId: 'impairment',
-      diagrams: [
-        {
-          id: 'fig-3-25-impairments',
-          figureCode: 'Figures 3.1 & 3.25',
-          title: 'Analog vs Digital Signals & Three Transmission Impairments (Attenuation, Distortion, Noise)',
-          marksHint: 'High-Yield 8M Q',
-          examChecklist: [
-            'Attenuation: Full sine wave → smaller attenuated wave → Amplifier triangle → restored wave',
-            'Distortion: Composite wave + 3 in-phase components at sender → out-of-phase components & deformed wave at receiver',
-            'Noise: Sent wave + noisy spikes → corrupted received wave; also show Large SNR vs Small SNR',
-          ],
-        },
-        {
-          id: 'fig-3-bdp-pipe',
-          figureCode: 'Performance Pipe Diagram',
-          title: 'Bandwidth, Throughput, Latency & Bandwidth-Delay Product Pipe Model',
-          marksHint: 'Great 4M–6M Visual',
-          examChecklist: [
-            'Draw cylindrical pipe: Cross-section = Bandwidth, Length = Delay (Latency)',
-            'Volume inside pipe = Bandwidth × Delay (bits filling the link)',
-            'Show Throughput as actual stream width inside the pipe',
-          ],
-        },
-      ],
       numericals: [
         {
           id: 'm1-num-1',

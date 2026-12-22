@@ -23,6 +23,72 @@ const HexCell: React.FC<{ cx: number; cy: number; r: number; label: string; fill
   );
 };
 
+export const Fig16_4WiMAX: React.FC = () => (
+  <svg viewBox="0 0 700 98" className="w-full h-auto" role="img" aria-label="Figures 16.4 and 16.5 WiMAX Generic MAC Frame and PHY Subframes">
+    <text x="350" y="20" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0052CC">
+      Figs 16.4 &amp; 16.5 WiMAX (IEEE 802.16) Generic MAC Frame (6-Byte Header) &amp; PHY Subframes
+    </text>
+    {[
+      { x: 18, w: 114, t: 'Flags + Length', s: '3 bytes', bg: '#E6F0FF' },
+      { x: 132, w: 74, t: 'CID', s: '2 bytes', bg: '#E6F0FF' },
+      { x: 206, w: 60, t: 'HCS', s: '1 byte', bg: '#CCFBF1' },
+      { x: 266, w: 122, t: 'Payload (≤2038B)', s: 'Variable', bg: '#FFFFFF' },
+      { x: 388, w: 58, t: 'CRC', s: '4 bytes', bg: '#0F172A', fg: '#FFF' },
+    ].map((f) => (
+      <g key={f.t}>
+        <rect x={f.x} y="32" width={f.w} height="34" fill={f.bg} stroke="#0F172A" />
+        <text x={f.x + f.w / 2} y="53" textAnchor="middle" fontSize="9.5" fontWeight="700" fill={f.fg || '#0F172A'}>{f.t}</text>
+        <text x={f.x + f.w / 2} y="82" textAnchor="middle" fontSize="9" fill="#475569">{f.s}</text>
+      </g>
+    ))}
+    <rect x="466" y="32" width="110" height="34" fill="#CCFBF1" stroke="#0D9488" />
+    <text x="521" y="47" textAnchor="middle" fontSize="9" fontWeight="700">Downstream</text>
+    <text x="521" y="60" textAnchor="middle" fontSize="8.5" fontFamily="monospace">DR|UR|D1..Dn</text>
+    <rect x="576" y="32" width="106" height="34" fill="#FEF3C7" stroke="#B45309" />
+    <text x="629" y="47" textAnchor="middle" fontSize="9" fontWeight="700">Upstream</text>
+    <text x="629" y="60" textAnchor="middle" fontSize="8.5" fontFamily="monospace">C|CR|U1..Un</text>
+    <text x="574" y="82" textAnchor="middle" fontSize="9" fill="#475569">Physical Layer Subframes</text>
+  </svg>
+);
+
+export const Fig16_2Cellular: React.FC = () => (
+  <svg viewBox="0 0 700 185" className="w-full h-auto" role="img" aria-label="Figures 16.2 and 16.6 Cellular Architecture and Frequency Reuse Patterns">
+    <rect x="12" y="10" width="290" height="166" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="157" y="28" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">Fig 16.6 Cellular Architecture</text>
+    <rect x="34" y="48" width="112" height="36" rx="4" fill="#0052CC" />
+    <text x="90" y="64" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#FFF">MSC (Mobile</text>
+    <text x="90" y="77" textAnchor="middle" fontSize="9" fill="#DBEAFE">Switching Center)</text>
+    <ellipse cx="90" cy="138" rx="56" ry="22" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.5" />
+    <text x="90" y="136" textAnchor="middle" fontSize="9.5" fontWeight="700">PSTN</text>
+    <text x="90" y="149" textAnchor="middle" fontSize="8.2" fill="#475569">Central Office</text>
+    <line x1="90" y1="84" x2="90" y2="116" stroke="#0F172A" strokeWidth="2" />
+    <HexCell cx={232} cy={102} r={46} label="" fill="#CCFBF1" />
+    <text x="232" y="88" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F172A">BS</text>
+    <text x="232" y="104" textAnchor="middle" fontSize="9" fill="#0F766E">Antenna</text>
+    <text x="232" y="122" textAnchor="middle" fontSize="8.5" fontWeight="600">MS · MS · MS</text>
+    <text x="232" y="162" textAnchor="middle" fontSize="9" fontWeight="700">Cell (1–12 mi)</text>
+    <line x1="146" y1="66" x2="212" y2="86" stroke="#0F172A" strokeWidth="1.8" />
+
+    <rect x="314" y="10" width="374" height="166" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="501" y="28" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0D9488">
+      Fig 16.2 Frequency Reuse Patterns (N = 4 &amp; N = 7)
+    </text>
+    <HexCell cx={376} cy={92} r={19} label="1" fill="#FEF08A" />
+    <HexCell cx={405} cy={75} r={19} label="2" fill="#BAE6FD" />
+    <HexCell cx={405} cy={109} r={19} label="3" fill="#BBF7D0" />
+    <HexCell cx={434} cy={92} r={19} label="4" fill="#FDE68A" />
+    <text x="405" y="158" textAnchor="middle" fontSize="10" fontWeight="700">a. N = 4 (1 sep. cell)</text>
+    <HexCell cx={586} cy={96} r={18} label="1" fill="#FEF08A" />
+    <HexCell cx={586} cy={64} r={18} label="2" fill="#BAE6FD" />
+    <HexCell cx={614} cy={80} r={18} label="3" fill="#BBF7D0" />
+    <HexCell cx={614} cy={112} r={18} label="4" fill="#FDE68A" />
+    <HexCell cx={586} cy={128} r={18} label="5" fill="#DDD6FE" />
+    <HexCell cx={558} cy={112} r={18} label="6" fill="#FED7AA" />
+    <HexCell cx={558} cy={80} r={18} label="7" fill="#FBCFE8" />
+    <text x="586" y="162" textAnchor="middle" fontSize="10" fontWeight="700">b. N = 7 (2 sep. cells)</text>
+  </svg>
+);
+
 export const Fig16WimaxCellular: React.FC = () => (
   <svg viewBox="0 0 700 280" className="w-full h-auto" role="img" aria-label="WiMAX MAC/PHY Frame, Cellular Architecture, and Frequency Reuse Patterns">
     {/* Top: WiMAX Generic MAC Frame (Fig 16.4) & PHY Frame (Fig 16.5) */}
@@ -169,6 +235,102 @@ export const Fig16Satellites: React.FC = () => (
     <text x="575" y="192" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#92400E">Gateways</text>
     <text x="658" y="192" textAnchor="middle" fontSize="8.5" fontWeight="700">Mobile</text>
     <text x="575" y="226" textAnchor="middle" fontSize="8.8" fill="#475569">Iridium: 66 sats (750 km) · Teledesic: 288</text>
+  </svg>
+);
+
+export const Fig19_2IPv4Header: React.FC = () => (
+  <svg viewBox="0 0 700 285" className="w-full h-auto" role="img" aria-label="Figures 19.2 and 19.6 IPv4 Header and Fragmentation">
+    <rect x="12" y="10" width="388" height="266" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="206" y="27" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0052CC">
+      Fig 19.2 IPv4 Header (20–60 Bytes, 32 Bits Wide)
+    </text>
+    <text x="30" y="42" fontSize="8.5" fontFamily="monospace" fill="#475569">0</text>
+    <text x="72" y="42" fontSize="8.5" fontFamily="monospace" fill="#475569">4</text>
+    <text x="116" y="42" fontSize="8.5" fontFamily="monospace" fill="#475569">8</text>
+    <text x="204" y="42" fontSize="8.5" fontFamily="monospace" fill="#475569">16</text>
+    <text x="374" y="42" fontSize="8.5" fontFamily="monospace" fill="#475569">31</text>
+    <g transform="translate(26, 48)" fontSize="9.2" fontWeight="600">
+      <rect x="0" y="0" width="46" height="32" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="23" y="15" textAnchor="middle">VER</text>
+      <text x="23" y="27" textAnchor="middle" fontSize="8">4b</text>
+      <rect x="46" y="0" width="46" height="32" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="69" y="15" textAnchor="middle">HLEN</text>
+      <text x="69" y="27" textAnchor="middle" fontSize="8">4b</text>
+      <rect x="92" y="0" width="88" height="32" fill="#FFF" stroke="#0F172A" />
+      <text x="136" y="15" textAnchor="middle">Service Type</text>
+      <text x="136" y="27" textAnchor="middle" fontSize="8">8 bits</text>
+      <rect x="180" y="0" width="180" height="32" fill="#CCFBF1" stroke="#0F172A" />
+      <text x="270" y="15" textAnchor="middle">Total Length (16 bits)</text>
+      <text x="270" y="27" textAnchor="middle" fontSize="8">Header + Data (≤ 65,535 B)</text>
+      <rect x="0" y="32" width="180" height="32" fill="#FFF" stroke="#0F172A" />
+      <text x="90" y="52" textAnchor="middle">Identification (16 bits)</text>
+      <rect x="180" y="32" width="48" height="32" fill="#FEF3C7" stroke="#0F172A" />
+      <text x="204" y="46" textAnchor="middle">Flags</text>
+      <text x="204" y="58" textAnchor="middle" fontSize="8">0|D|M</text>
+      <rect x="228" y="32" width="132" height="32" fill="#FEF3C7" stroke="#0F172A" />
+      <text x="294" y="46" textAnchor="middle">Frag. Offset (13b)</text>
+      <text x="294" y="58" textAnchor="middle" fontSize="8">Units of 8 bytes</text>
+      <rect x="0" y="64" width="90" height="32" fill="#FFF" stroke="#0F172A" />
+      <text x="45" y="84" textAnchor="middle">TTL (8 bits)</text>
+      <rect x="90" y="64" width="90" height="32" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="135" y="78" textAnchor="middle">Protocol (8b)</text>
+      <text x="135" y="90" textAnchor="middle" fontSize="7.5">1,2,6,17,89</text>
+      <rect x="180" y="64" width="180" height="32" fill="#FFF" stroke="#0F172A" />
+      <text x="270" y="84" textAnchor="middle">Header Checksum (16 bits)</text>
+      <rect x="0" y="96" width="360" height="30" fill="#DCFCE7" stroke="#0F172A" />
+      <text x="180" y="115" textAnchor="middle">Source IP Address (32 bits)</text>
+      <rect x="0" y="126" width="360" height="30" fill="#DCFCE7" stroke="#0F172A" />
+      <text x="180" y="145" textAnchor="middle">Destination IP Address (32 bits)</text>
+      <rect x="0" y="156" width="360" height="36" fill="#F1F5F9" stroke="#0F172A" strokeDasharray="4 2" />
+      <text x="180" y="172" textAnchor="middle">Options + Padding (0 to 40 bytes)</text>
+      <text x="180" y="185" textAnchor="middle" fontSize="8" fill="#475569">NOP, EOO, Record Route, Strict/Loose Src Route, Timestamp</text>
+    </g>
+    <text x="206" y="264" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#475569">
+      Base = 20B (HLEN=5) · Max = 60B (HLEN=15)
+    </text>
+
+    <rect x="412" y="10" width="276" height="266" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="550" y="34" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#B45309">Fig 19.6 Fragmentation (4000B ÷ 1400B)</text>
+    <rect x="426" y="54" width="248" height="30" fill="#E6F0FF" stroke="#0052CC" strokeWidth="1.5" />
+    <text x="550" y="73" textAnchor="middle" fontSize="9.5" fontWeight="700">Original Payload: Bytes 0000 – 3999</text>
+    {[
+      { y: 102, txt: 'Frag 1: 0–1399 (M=1, Offset = 0/8 = 0)' },
+      { y: 142, txt: 'Frag 2: 1400–2799 (M=1, Offset = 175)' },
+      { y: 182, txt: 'Frag 3: 2800–3999 (M=0, Offset = 350)' },
+    ].map((fr) => (
+      <g key={fr.y}>
+        <rect x="426" y={fr.y} width="248" height="28" rx="3" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.4" />
+        <text x="550" y={fr.y + 18} textAnchor="middle" fontSize="9.2" fontFamily="monospace" fontWeight="700">{fr.txt}</text>
+      </g>
+    ))}
+    <text x="550" y="236" textAnchor="middle" fontSize="9.2" fill="#334155">Fragmentation: Source or Any Router</text>
+    <text x="550" y="254" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#0052CC">Reassembly: Destination Host ONLY</text>
+  </svg>
+);
+
+export const Fig19_8ICMPv4: React.FC = () => (
+  <svg viewBox="0 0 600 148" className="w-full h-auto" role="img" aria-label="Figure 19.8 ICMPv4 General Message Format">
+    <text x="300" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0D9488">
+      Fig 19.8 ICMPv4 General Format (Encapsulated in IPv4 with Protocol = 1)
+    </text>
+    <g transform="translate(80, 32)" fontSize="10" fontWeight="700">
+      <rect x="0" y="0" width="110" height="26" fill="#CCFBF1" stroke="#0F172A" />
+      <text x="55" y="17" textAnchor="middle">Type (8 bits)</text>
+      <rect x="110" y="0" width="110" height="26" fill="#CCFBF1" stroke="#0F172A" />
+      <text x="165" y="17" textAnchor="middle">Code (8 bits)</text>
+      <rect x="220" y="0" width="220" height="26" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="330" y="17" textAnchor="middle">Checksum (16 bits)</text>
+      <rect x="0" y="26" width="440" height="26" fill="#FFF" stroke="#0F172A" />
+      <text x="220" y="43" textAnchor="middle" fontSize="9.5">Rest of Header (Unused / Pointer) — or Identifier + Sequence No. (Query)</text>
+      <rect x="0" y="52" width="440" height="26" fill="#F1F5F9" stroke="#0F172A" />
+      <text x="220" y="69" textAnchor="middle" fontSize="9.5">Data Section (Original IP Header + first 8 bytes of payload / Timestamps)</text>
+    </g>
+    <text x="300" y="126" textAnchor="middle" fontSize="9.5" fill="#334155">
+      Error Types: 3 (Dest Unreach), 4 (Source Quench), 5 (Redirect), 11 (Time Exceeded), 12 (Param Problem)
+    </text>
+    <text x="300" y="142" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0D9488">
+      Query Pairs: Type 8/0 (Echo Req/Reply — Ping) · Type 13/14 (Timestamp Req/Reply)
+    </text>
   </svg>
 );
 
@@ -345,6 +507,93 @@ export const Fig19MobileIP: React.FC = () => (
 
     <text x="550" y="218" textAnchor="middle" fontSize="8.8" fill="#334155">Triangle Routing: Remote (3rd net) → HA → FA → MH</text>
     <text x="550" y="232" textAnchor="middle" fontSize="8.5" fill="#059669" fontWeight="600">(MH → Remote goes direct in both cases)</text>
+  </svg>
+);
+
+export const Fig22_6IPv6Header: React.FC = () => (
+  <svg viewBox="0 0 700 190" className="w-full h-auto" role="img" aria-label="Figures 22.6 and 22.7 IPv6 Base Header and Extension Header Chain">
+    <rect x="12" y="10" width="388" height="172" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="206" y="27" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0052CC">
+      Fig 22.6 IPv6 Base Header (Fixed 40 Bytes)
+    </text>
+    <g transform="translate(26, 38)" fontSize="9.2" fontWeight="600">
+      <rect x="0" y="0" width="46" height="28" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="23" y="18" textAnchor="middle">Ver(4)</text>
+      <rect x="46" y="0" width="84" height="28" fill="#CCFBF1" stroke="#0F172A" />
+      <text x="88" y="18" textAnchor="middle">Traffic Class(8)</text>
+      <rect x="130" y="0" width="230" height="28" fill="#FEF3C7" stroke="#0F172A" />
+      <text x="245" y="18" textAnchor="middle">Flow Label (20 bits)</text>
+      <rect x="0" y="28" width="180" height="28" fill="#FFF" stroke="#0F172A" />
+      <text x="90" y="46" textAnchor="middle">Payload Length (16 bits)</text>
+      <rect x="180" y="28" width="90" height="28" fill="#E6F0FF" stroke="#0F172A" />
+      <text x="225" y="46" textAnchor="middle">Next Hdr(8)</text>
+      <rect x="270" y="28" width="90" height="28" fill="#FFF" stroke="#0F172A" />
+      <text x="315" y="46" textAnchor="middle">Hop Limit(8)</text>
+      <rect x="0" y="56" width="360" height="38" fill="#DCFCE7" stroke="#0F172A" />
+      <text x="180" y="79" textAnchor="middle">Source Address (128 bits = 16 bytes)</text>
+      <rect x="0" y="94" width="360" height="38" fill="#DCFCE7" stroke="#0F172A" />
+      <text x="180" y="117" textAnchor="middle">Destination Address (128 bits = 16 bytes)</text>
+    </g>
+
+    <rect x="412" y="10" width="276" height="172" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="550" y="29" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0D9488">
+      Figs 22.7 &amp; 22.8 Extension Header Chain
+    </text>
+    <rect x="426" y="44" width="248" height="28" rx="3" fill="#E6F0FF" stroke="#0052CC" />
+    <text x="550" y="62" textAnchor="middle" fontSize="9.5" fontWeight="700">Base Hdr (Next=43) → Src Routing Ext</text>
+    <rect x="426" y="82" width="248" height="28" rx="3" fill="#FEF3C7" stroke="#B45309" />
+    <text x="550" y="100" textAnchor="middle" fontSize="9.5" fontWeight="700">Ext Hdr (Next=06) → TCP Payload</text>
+    <text x="550" y="132" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#0F172A">6 Extension Header Types:</text>
+    <text x="550" y="149" textAnchor="middle" fontSize="9" fill="#334155">Hop-by-Hop · Destination · Source Routing</text>
+    <text x="550" y="165" textAnchor="middle" fontSize="9" fill="#334155">Fragmentation · Authentication (AH) · ESP</text>
+  </svg>
+);
+
+export const Fig22_10ICMPv6: React.FC = () => (
+  <svg viewBox="0 0 680 124" className="w-full h-auto" role="img" aria-label="Figure 22.10 Categories of ICMPv6 Messages">
+    <text x="340" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0D9488">
+      Fig 22.10 ICMPv6 Combines ICMPv4 + ARP + IGMP into Four Message Categories
+    </text>
+    <rect x="240" y="30" width="200" height="24" rx="4" fill="#0F172A" />
+    <text x="340" y="46" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFF">ICMPv6 Messages</text>
+    {[
+      { x: 14, w: 156, t: '1. Error-Reporting', s: 'Dest Unreach, Packet-Too-Big, Time Exc(3), Param', bg: '#FEE2E2', st: '#DC2626' },
+      { x: 180, w: 144, t: '2. Informational', s: 'Echo Request & Echo Reply (Ping6)', bg: '#E6F0FF', st: '#0052CC' },
+      { x: 334, w: 170, t: '3. Neighbor Discovery', s: 'ND & IND (Replaces ARP: RS/RA, NS/NA, Redirect)', bg: '#CCFBF1', st: '#0D9488' },
+      { x: 514, w: 152, t: '4. Group Membership', s: 'MLD Protocol (Replaces IGMP)', bg: '#FEF3C7', st: '#B45309' },
+    ].map((c) => (
+      <g key={c.t}>
+        <line x1="340" y1="54" x2={c.x + c.w / 2} y2="70" stroke="#64748B" strokeWidth="1.4" />
+        <rect x={c.x} y="70" width={c.w} height="44" rx="4" fill={c.bg} stroke={c.st} strokeWidth="1.5" />
+        <text x={c.x + c.w / 2} y="87" textAnchor="middle" fontSize="9.8" fontWeight="700">{c.t}</text>
+        <text x={c.x + c.w / 2} y="103" textAnchor="middle" fontSize="7.6" fill="#334155">{c.s}</text>
+      </g>
+    ))}
+  </svg>
+);
+
+export const Fig22_12Transition: React.FC = () => (
+  <svg viewBox="0 0 700 112" className="w-full h-auto" role="img" aria-label="Figures 22.12 and 22.13 IPv4 to IPv6 Transition Strategies">
+    <text x="350" y="18" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0F172A">
+      Figs 22.12 &amp; 22.13 IPv4 → IPv6 Transition: Tunneling (Proto=41) &amp; Header Translation
+    </text>
+    <rect x="16" y="30" width="326" height="72" rx="5" fill="#FFF" stroke="#0052CC" strokeWidth="1.5" />
+    <text x="179" y="47" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0052CC">Tunneling (IPv6 → IPv4 Region → IPv6)</text>
+    <rect x="28" y="58" width="64" height="28" fill="#CCFBF1" stroke="#0D9488" />
+    <text x="60" y="76" textAnchor="middle" fontSize="9" fontWeight="700">IPv6 | Data</text>
+    <rect x="108" y="56" width="142" height="32" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.6" />
+    <text x="179" y="76" textAnchor="middle" fontSize="9" fontWeight="700">IPv4(41) | IPv6 | Data</text>
+    <rect x="266" y="58" width="64" height="28" fill="#CCFBF1" stroke="#0D9488" />
+    <text x="298" y="76" textAnchor="middle" fontSize="9" fontWeight="700">IPv6 | Data</text>
+
+    <rect x="358" y="30" width="326" height="72" rx="5" fill="#FFF" stroke="#0D9488" strokeWidth="1.5" />
+    <text x="521" y="47" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0D9488">Header Translation (IPv6 Host → IPv4 Host)</text>
+    <rect x="374" y="58" width="84" height="28" fill="#CCFBF1" stroke="#0D9488" />
+    <text x="416" y="76" textAnchor="middle" fontSize="9.2" fontWeight="700">IPv6 | Data</text>
+    <rect x="478" y="56" width="86" height="32" rx="4" fill="#0F172A" />
+    <text x="521" y="76" textAnchor="middle" fontSize="9" fontWeight="700" fill="#2DD4BF">Translator</text>
+    <rect x="584" y="58" width="84" height="28" fill="#FEF3C7" stroke="#B45309" />
+    <text x="626" y="76" textAnchor="middle" fontSize="9.2" fontWeight="700">IPv4 | Data</text>
   </svg>
 );
 

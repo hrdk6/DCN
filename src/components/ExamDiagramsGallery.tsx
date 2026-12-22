@@ -7,16 +7,26 @@ import { DiagramGraphic } from '../diagrams/DiagramRegistry';
 export const ExamDiagramsGallery: React.FC = () => {
   const [filterMod, setFilterMod] = useState<number>(0);
 
-  const diagrams = ALL_MODULES.flatMap((m) =>
-    m.topics.flatMap((t) =>
-      (t.diagrams || []).map((d) => ({
+  const getAllTopicDiagrams = (m: (typeof ALL_MODULES)[number]) =>
+    m.topics.flatMap((t) => [
+      ...t.blocks.flatMap((b) =>
+        (b.diagrams || []).map((d) => ({
+          ...d,
+          moduleId: m.id,
+          moduleRoman: m.roman,
+          topicTitle: `${t.title} — ${b.heading}`,
+        }))
+      ),
+      ...(t.diagrams || []).map((d) => ({
         ...d,
         moduleId: m.id,
         moduleRoman: m.roman,
         topicTitle: t.title,
-      }))
-    )
-  ).filter((d) => filterMod === 0 || d.moduleId === filterMod);
+      })),
+    ]);
+
+  const allDiagrams = ALL_MODULES.flatMap(getAllTopicDiagrams);
+  const diagrams = allDiagrams.filter((d) => filterMod === 0 || d.moduleId === filterMod);
 
   return (
     <div className="space-y-6">
@@ -50,12 +60,7 @@ export const ExamDiagramsGallery: React.FC = () => {
               : 'border border-[#C6D4E6] bg-white text-[#334155] hover:border-[#0052CC] dark:border-[#2C446B] dark:bg-[#101B2E] dark:text-slate-300 dark:hover:border-[#5CA3FF]'
           }`}
         >
-          All Modules (
-          {ALL_MODULES.reduce(
-            (a, m) => a + m.topics.reduce((b, t) => b + (t.diagrams?.length || 0), 0),
-            0
-          )}{' '}
-          Plates)
+          All Modules ({allDiagrams.length} Plates)
         </button>
         {ALL_MODULES.map((m) => (
           <button
