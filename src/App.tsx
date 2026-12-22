@@ -167,7 +167,7 @@ export const App: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setView(item.id as AppView);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0 });
                   }}
                   className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
@@ -240,7 +240,10 @@ export const App: React.FC = () => {
             <button
               key={item.id}
               type="button"
-              onClick={() => setView(item.id as AppView)}
+              onClick={() => {
+                setView(item.id as AppView);
+                window.scrollTo({ top: 0 });
+              }}
               className={`shrink-0 rounded px-2.5 py-1 text-xs font-semibold ${
                 view === item.id
                   ? 'bg-[#0052CC] text-white'

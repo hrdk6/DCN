@@ -550,23 +550,24 @@ export const Fig22_6IPv6Header: React.FC = () => (
 );
 
 export const Fig22_10ICMPv6: React.FC = () => (
-  <svg viewBox="0 0 680 124" className="w-full h-auto" role="img" aria-label="Figure 22.10 Categories of ICMPv6 Messages">
+  <svg viewBox="0 0 680 138" className="w-full h-auto" role="img" aria-label="Figure 22.10 Categories of ICMPv6 Messages">
     <text x="340" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0D9488">
       Fig 22.10 ICMPv6 Combines ICMPv4 + ARP + IGMP into Four Message Categories
     </text>
     <rect x="240" y="30" width="200" height="24" rx="4" fill="#0F172A" />
     <text x="340" y="46" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFF">ICMPv6 Messages</text>
     {[
-      { x: 14, w: 156, t: '1. Error-Reporting', s: 'Dest Unreach, Packet-Too-Big, Time Exc(3), Param', bg: '#FEE2E2', st: '#DC2626' },
-      { x: 180, w: 144, t: '2. Informational', s: 'Echo Request & Echo Reply (Ping6)', bg: '#E6F0FF', st: '#0052CC' },
-      { x: 334, w: 170, t: '3. Neighbor Discovery', s: 'ND & IND (Replaces ARP: RS/RA, NS/NA, Redirect)', bg: '#CCFBF1', st: '#0D9488' },
-      { x: 514, w: 152, t: '4. Group Membership', s: 'MLD Protocol (Replaces IGMP)', bg: '#FEF3C7', st: '#B45309' },
+      { x: 14, w: 162, t: '1. Error-Reporting', s1: 'Dest Unreach, Packet-Too-Big', s2: 'Time Exceeded (3), Param Prob', bg: '#FEE2E2', st: '#DC2626' },
+      { x: 186, w: 138, t: '2. Informational', s1: 'Echo Request &', s2: 'Echo Reply (Ping6)', bg: '#E6F0FF', st: '#0052CC' },
+      { x: 334, w: 172, t: '3. Neighbor Discovery', s1: 'ND & IND (Replaces ARP)', s2: 'RS/RA, NS/NA, Redirect', bg: '#CCFBF1', st: '#0D9488' },
+      { x: 516, w: 150, t: '4. Group Membership', s1: 'MLD Protocol', s2: '(Replaces IGMP)', bg: '#FEF3C7', st: '#B45309' },
     ].map((c) => (
       <g key={c.t}>
         <line x1="340" y1="54" x2={c.x + c.w / 2} y2="70" stroke="#64748B" strokeWidth="1.4" />
-        <rect x={c.x} y="70" width={c.w} height="44" rx="4" fill={c.bg} stroke={c.st} strokeWidth="1.5" />
-        <text x={c.x + c.w / 2} y="87" textAnchor="middle" fontSize="9.8" fontWeight="700">{c.t}</text>
-        <text x={c.x + c.w / 2} y="103" textAnchor="middle" fontSize="7.6" fill="#334155">{c.s}</text>
+        <rect x={c.x} y="70" width={c.w} height="56" rx="4" fill={c.bg} stroke={c.st} strokeWidth="1.5" />
+        <text x={c.x + c.w / 2} y="88" textAnchor="middle" fontSize="10" fontWeight="700">{c.t}</text>
+        <text x={c.x + c.w / 2} y="103" textAnchor="middle" fontSize="8.4" fill="#334155">{c.s1}</text>
+        <text x={c.x + c.w / 2} y="116" textAnchor="middle" fontSize="8.4" fill="#334155">{c.s2}</text>
       </g>
     ))}
   </svg>
