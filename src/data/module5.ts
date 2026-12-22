@@ -279,27 +279,31 @@ export const module5: ModuleMeta = {
               badge: '1',
               title: 'Dual Stack',
               meta: 'Simultaneous IPv4 & IPv6 Stacks',
+              summary:
+                'Used during early migration before the Internet fully switches over, so a host can talk to both older IPv4 systems and newer IPv6 systems seamlessly.',
               points: [
-                '**When Used**: During early migration before complete transition, when hosts must communicate with both IPv4 and IPv6 nodes.',
-                '**How It Works**: Every dual-stack station runs **IPv4 and IPv6 protocol stacks simultaneously**. Before sending, it queries DNS: if DNS returns an **IPv4** address, it sends an IPv4 packet; if DNS returns an **IPv6** address, it sends an IPv6 packet.',
+                'Every dual-stack computer runs **both the IPv4 and IPv6 protocol stacks at the same time**. Before sending data, it queries DNS: if DNS returns an **IPv4** address, it sends an IPv4 packet; if DNS returns an **IPv6** address, it sends an IPv6 packet.',
               ],
             },
             {
               badge: '2',
               title: 'Tunneling (Figure 22.12)',
               meta: 'IPv6 Wrapped Inside IPv4 · Protocol = 41',
+              summary:
+                'Used when two **IPv6** computers want to communicate with each other, but the packet must cross an intermediate **IPv4-only** region in between.',
               points: [
-                '**When Used**: When two **IPv6** computers need to communicate across an intermediate **IPv4-only** network region.',
-                '**How It Works**: At the tunnel entry router, the entire **IPv6 packet is encapsulated as the payload inside an IPv4 packet** with IPv4 header field **`Protocol = 41`** (identifying IPv6 payload). Upon exiting the IPv4 region, the exit router decapsulates and forwards the original IPv6 packet.',
+                'At the router entering the IPv4 region, the entire **IPv6 packet is encapsulated as the data payload inside a regular IPv4 packet**—with the IPv4 header field set to **`Protocol = 41`** to mark that an IPv6 packet is hidden inside.',
+                'When that packet leaves the IPv4 region, the exit router strips off the outer IPv4 header and delivers the original untouched IPv6 packet to the destination.',
               ],
             },
             {
               badge: '3',
               title: 'Header Translation (Figure 22.13)',
               meta: 'Direct IPv6 → IPv4 Header Conversion',
+              summary:
+                'Used when most of the Internet has migrated to IPv6 and the sender uses IPv6, but the final receiver **only understands IPv4** (so tunneling will not work because the receiver cannot read IPv6).',
               points: [
-                '**When Used**: When the majority of the Internet has moved to IPv6, the sender uses IPv6, but the receiver **ONLY understands IPv4** (so tunneling cannot help because the destination cannot read IPv6).',
-                '**How It Works**: A gateway router directly **translates the IPv6 header into an IPv4 header** — mapping addresses, dropping the IPv6 Flow Label, converting Hop Limit to TTL, and computing an IPv4 header checksum.',
+                'A gateway router directly **rewrites the entire IPv6 header into an IPv4 header**—mapping the source/destination addresses, dropping the IPv6 Flow Label, converting Hop Limit into TTL, and computing an IPv4 header checksum.',
               ],
             },
           ],

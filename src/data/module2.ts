@@ -323,30 +323,32 @@ export const module2: ModuleMeta = {
               badge: '1',
               title: 'Asynchronous Serial Transmission',
               meta: 'Start Bit (0) + Stop Bit (1) · Variable Gaps',
+              summary:
+                'In asynchronous transmission, the exact timing between bytes does not matter; instead, sender and receiver agree on special bit markers that announce the beginning and end of every single byte.',
               points: [
-                '**Framing & Synchronization**: Timing of a signal is unimportant; sender and receiver rely on agreed byte patterns. Adds a **Start bit (`0`)** before each 8-bit byte and **1 or more Stop bits (`1`)** after it (≥10 bits per byte), with variable **idle gaps** allowed between bytes.',
-                '**Speed & Overhead**: Slower due to start/stop bits and idle gaps, but cheap and effective for low-speed bursty traffic.',
-                '**Best Application**: Keyboard to computer (a human types slowly with unpredictable gaps between characters).',
+                'Each 8-bit byte is wrapped with an extra **Start bit (`0`)** at the front and **one or more Stop bits (`1`)** at the end (sending at least 10 bits per byte), and variable idle gaps are allowed whenever there is nothing to send.',
+                'Adding start/stop bits and gaps makes it slower than synchronous transmission, yet it is cheap and ideal for low-speed bursty input—such as a **keyboard connected to a computer**, where a person types with unpredictable pauses between characters.',
               ],
             },
             {
               badge: '2',
               title: 'Synchronous Serial Transmission',
               meta: 'Unbroken Multi-Byte Frames',
+              summary:
+                'In synchronous transmission, the bit stream is combined into longer **frames** containing multiple bytes sent back-to-back with **no start/stop bits and no gaps** between bytes.',
               points: [
-                '**Framing & Synchronization**: Combines bits into longer **frames** containing multiple bytes with **no gaps and no start/stop bits** between individual bytes. Gaps between bursts are filled with a special idle bit pattern. The receiver counts bits strictly into 8-bit groups, while byte synchronization is handled at the Data-Link layer.',
-                '**Speed & Overhead**: Much faster than asynchronous (eliminates start/stop overhead per byte), though uneven gaps may still occur between separate frames.',
-                '**Best Application**: High-speed computer-to-computer data transfer.',
+                'The receiver simply counts arriving bits strictly in groups of 8 to separate bytes, while byte synchronization is handled by the Data-Link layer (any idle pauses between separate bursts are filled with a special idle pattern).',
+                'Because start/stop overhead is eliminated, synchronous transmission is much faster and is widely used for **high-speed computer-to-computer data transfer**, though uneven gaps can still occur between separate frames.',
               ],
             },
             {
               badge: '3',
               title: 'Isochronous Serial Transmission',
               meta: 'Fixed Rate · Zero Jitter',
+              summary:
+                'Isochronous transmission removes even the uneven delays between frames by synchronizing the **entire bit stream** so data arrives at a **guaranteed constant rate**.',
               points: [
-                '**Framing & Synchronization**: Eliminates uneven inter-frame delays completely by synchronizing the **entire bit stream** end-to-end so data arrives at a **guaranteed fixed rate**.',
-                '**Speed & Overhead**: Delivers constant fixed throughput with zero jitter.',
-                '**Best Application**: Real-time audio and video streams (e.g., broadcast TV strictly requiring 30 frames/second).',
+                'By guaranteeing steady delivery with zero jitter, it is essential for **real-time audio and video** streams—for example, broadcast TV that strictly requires 30 frames per second.',
               ],
             },
           ],

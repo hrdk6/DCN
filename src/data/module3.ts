@@ -88,10 +88,10 @@ export const module3: ModuleMeta = {
         {
           heading: '4. Statistical Time-Division Multiplexing (Figure 6.26)',
           bullets: [
-            '**Dynamic Slot Allocation**: Solves Synchronous TDM’s wasted empty-slot problem by allocating time slots **dynamically on demand** only to active input lines that currently have data to send.',
-            '**Slots per Frame & Link Capacity**: Each frame contains **fewer slots than input lines ($< n$)**, sized according to the **statistical average traffic** rather than the sum of all peak input rates — eliminating empty slots.',
-            '**Addressing Overhead**: Because slots are NOT pre-assigned to fixed positions, every slot must carry a **destination address** ($\\log_2 N$ bits for $N$ output lines) alongside its data.',
-            '**Slot Size & No Sync Bit**: Each slot carries a larger block of bytes (so address overhead remains small compared to payload), and **no frame-level synchronization bit** is required.',
+            'Statistical TDM solves Synchronous TDM’s wasted empty-slot problem by allocating time slots **dynamically on demand**—a slot is only given to an input line when it actually has data to send.',
+            'Because not all devices transmit at the same instant, each frame has **fewer slots than input lines ($< n$)** and link capacity is sized to the **statistical average traffic** rather than the sum of all peak input rates, eliminating empty slots.',
+            'Since slots are no longer tied to fixed positions, every slot must carry a short **destination address** ($\\log_2 N$ bits for $N$ output lines) right next to its data so the demultiplexer knows where to deliver it.',
+            'To keep that address overhead small compared to actual data, each slot carries a larger block of bytes, and **no frame-level synchronization bit** is required.',
           ],
           table: {
             title: 'Synchronous TDM vs Statistical TDM (Exam Favorite 6M Comparison)',

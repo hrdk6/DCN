@@ -283,29 +283,32 @@ export const module4: ModuleMeta = {
               badge: '1',
               title: 'FDMA — Frequency-Division Multiple Access',
               meta: 'Shared by Frequency Bands',
+              summary:
+                'In FDMA, the available channel bandwidth is split into **separate frequency bands**, and each station is assigned its own dedicated band permanently or dynamically.',
               points: [
-                '**How Bandwidth Is Shared**: Available channel bandwidth is divided into **distinct frequency bands**, each permanently or dynamically assigned to a station.',
-                '**Key Mechanism & Exam Points**: Every station transmits continuously on its dedicated frequency band; adjacent bands are separated by **guard bands** to prevent interference (e.g., **1G AMPS** cellular telephony).',
+                'Every station can transmit continuously on its assigned frequency without colliding with others, while small **guard bands** separate neighboring channels to prevent overlap (used in **1G AMPS** cellular telephony).',
               ],
             },
             {
               badge: '2',
               title: 'TDMA — Time-Division Multiple Access',
               meta: 'Shared by Time Slots',
+              summary:
+                'In TDMA, all stations share the **entire channel bandwidth**, taking turns in repeating **time slots** assigned to each station.',
               points: [
-                '**How Bandwidth Is Shared**: All stations share the **full channel bandwidth in time**, with each station allocated a specific repeating **time slot**.',
-                '**Key Mechanism & Exam Points**: Requires strict **time synchronization** (preamble and guard times) between stations so bursts do not overlap (e.g., **2G GSM** cellular networks).',
+                'Because bursts follow right after one another on the same frequency, stations require strict **time synchronization** using preambles and guard times so transmissions never overlap (used in **2G GSM** cellular networks).',
               ],
             },
             {
               badge: '3',
               title: 'CDMA — Code-Division Multiple Access',
               meta: 'Shared by Orthogonal Chip Codes',
+              summary:
+                'In CDMA, all stations transmit **simultaneously across the entire bandwidth and the entire time**—instead of separating users by frequency or time, each station is assigned a unique **orthogonal chip code**.',
               points: [
-                '**How Bandwidth Is Shared**: All stations transmit **simultaneously across the ENTIRE bandwidth and full time** using unique **orthogonal chip codes**.',
-                '**Data Representation**: Bit `1` is encoded as **`+1`**, bit `0` as **`−1`**, and a silent station sends **`0`**.',
-                '**Orthogonality & Walsh Tables**: Chip sequences $c_i$ (generated via **Walsh Tables**) satisfy two strict inner-product properties: **$c_i \\cdot c_i = N$** (self-product equals chip count $N$) and **$c_i \\cdot c_j = 0$ for $i \\neq j$** (mutual orthogonality).',
-                '**Decoding at Receiver**: The shared channel carries the sum $D = \\sum d_i c_i$. To extract station $k$’s exact bit, the receiver computes the inner product **$(D \\cdot c_k) / N$** — all other stations cancel out to `0`!',
+                'Data bits are represented numerically as **`+1`** for bit `1`, **`−1`** for bit `0`, and **`0`** when a station is silent.',
+                'Each station’s chip sequence $c_i$ is generated from **Walsh Tables** so it satisfies two orthogonality rules: multiplying a code by itself gives the chip length (**$c_i \\cdot c_i = N$**), while multiplying any two different codes gives zero (**$c_i \\cdot c_j = 0$ for $i \\neq j$**).',
+                'On the shared medium, all signals add together into one combined sequence $D = \\sum d_i c_i$. To recover station $k$’s exact bit, the receiver takes the inner product **$(D \\cdot c_k) / N$**—every other station cancels out to zero!',
               ],
             },
           ],
@@ -345,27 +348,30 @@ export const module4: ModuleMeta = {
               badge: 'Class A',
               title: 'Class A — Large Organizations',
               meta: 'Leading bit: 0 · Range: 0–127 · Prefix: /8',
+              summary:
+                'Class A addresses start with leading bit **`0`** (first octet `0–127`) and use an **8-bit network prefix (`/8`)**.',
               points: [
-                '**Network & Host Capacity**: $2^7 = 128$ networks, each having **$2^{24} = 16{,}777{,}216$** addresses.',
-                '**Depletion Problem**: Almost no single organization needs 16.7 million addresses, so the vast majority of Class A addresses were wasted.',
+                'This gives $2^7 = 128$ networks, each containing a massive **$2^{24} = 16{,}777{,}216$** addresses. Because almost no single organization needs 16.7 million IPs, the vast majority of Class A addresses went unused and wasted.',
               ],
             },
             {
               badge: 'Class B',
               title: 'Class B — Midsize Organizations',
               meta: 'Leading bits: 10 · Range: 128–191 · Prefix: /16',
+              summary:
+                'Class B addresses start with leading bits **`10`** (first octet `128–191`) and use a **16-bit network prefix (`/16`)**.',
               points: [
-                '**Network & Host Capacity**: $2^{14} = 16{,}384$ networks, each having **$2^{16} = 65{,}536$** addresses.',
-                '**Usage**: Designed for universities and medium-to-large enterprises; still wasted tens of thousands of addresses per allocation.',
+                'This provides $2^{14} = 16{,}384$ networks with **$2^{16} = 65{,}536$** addresses per network. Designed for universities and medium-to-large organizations, it still left tens of thousands of addresses unused in most allocations.',
               ],
             },
             {
               badge: 'Class C',
               title: 'Class C — Small Organizations',
               meta: 'Leading bits: 110 · Range: 192–223 · Prefix: /24',
+              summary:
+                'Class C addresses start with leading bits **`110`** (first octet `192–223`) and use a **24-bit network prefix (`/24`)**.',
               points: [
-                '**Network & Host Capacity**: $2^{21} = 2{,}097{,}152$ networks, each having **$2^8 = 256$** addresses.',
-                '**Limitation**: Too small for most growing companies, forcing them to request Class B blocks instead.',
+                'It creates $2^{21} = 2{,}097{,}152$ networks, but each network gets only **$2^8 = 256$** addresses—which proved too small for many growing enterprises, pushing them into taking oversized Class B blocks instead.',
               ],
             },
             {
@@ -373,7 +379,7 @@ export const module4: ModuleMeta = {
               title: 'Class D — Multicast Addresses',
               meta: 'Leading bits: 1110 · Range: 224–239',
               points: [
-                '**Purpose**: Not divided into network/host prefix; reserved exclusively for **multicast** group delivery.',
+                'Class D addresses begin with **`1110`** (first octet `224–239`) and are not split into network and host parts; the entire block is used for **multicast** group delivery.',
               ],
             },
             {
@@ -381,7 +387,7 @@ export const module4: ModuleMeta = {
               title: 'Class E — Reserved / Experimental',
               meta: 'Leading bits: 1111 · Range: 240–255',
               points: [
-                '**Purpose**: Reserved for future/experimental use — effectively wasted an entire 1/16th of the IPv4 address space.',
+                'Class E addresses begin with **`1111`** (first octet `240–255`) and were kept reserved for future or experimental use—effectively wasting an entire 1/16th of the IPv4 address space.',
               ],
             },
           ],
