@@ -25,7 +25,7 @@ export const ExamDiagram: React.FC<ExamDiagramProps> = ({ meta, children }) => {
 
   return (
     <>
-      <figure className="exam-break-avoid my-6 overflow-hidden rounded-lg border border-[#C6D4E6] bg-white dark:border-[#1F3250] dark:bg-[#101B2E]">
+      <figure className="exam-break-avoid my-3.5 overflow-hidden rounded-lg border border-[#C6D4E6] bg-white dark:border-[#1F3250] dark:bg-[#101B2E]">
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC] px-4 py-2.5 dark:bg-[#142238]">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded border border-[#0052CC]/25 bg-[#E6F0FF] px-2 py-0.5 font-mono-tech text-xs font-medium text-[#0052CC] dark:border-[#38BDF8]/30 dark:bg-[#0D2A4A] dark:text-[#7CC4FA]">

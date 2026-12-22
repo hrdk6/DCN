@@ -119,6 +119,17 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
       {/* Interactive 3D Lab */}
       {topic.labId && <div className="no-print my-6">{renderLab(topic.labId)}</div>}
 
+      {/* Fallback Topic-level Diagrams (if any remain unattached to a specific block) */}
+      {topic.diagrams && topic.diagrams.length > 0 && (
+        <div className="mb-6">
+          {topic.diagrams.map((diag) => (
+            <ExamDiagram key={diag.id} meta={diag}>
+              <DiagramGraphic id={diag.id} />
+            </ExamDiagram>
+          ))}
+        </div>
+      )}
+
       {/* Structured Exam-Ready Theory Blocks */}
       <div className="space-y-6">
         {topic.blocks.map((block, bIdx) => (
@@ -126,6 +137,17 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
             <h3 className="border-l-3 border-[#0052CC] pl-3 font-display text-lg font-bold text-[#0F172A] dark:border-[#5CA3FF] dark:text-slate-100">
               {block.heading}
             </h3>
+
+            {/* Inline Draw-in-Exam Diagrams at the start of this subtopic */}
+            {block.diagrams && block.diagrams.length > 0 && (
+              <div className="pb-1">
+                {block.diagrams.map((diag) => (
+                  <ExamDiagram key={diag.id} meta={diag}>
+                    <DiagramGraphic id={diag.id} />
+                  </ExamDiagram>
+                ))}
+              </div>
+            )}
 
             {block.paragraphs?.map((p, pIdx) => (
               <p
@@ -269,30 +291,9 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
               </div>
             )}
 
-            {/* Inline Draw-in-Exam Diagrams directly inside this subtopic block */}
-            {block.diagrams && block.diagrams.length > 0 && (
-              <div className="pt-1">
-                {block.diagrams.map((diag) => (
-                  <ExamDiagram key={diag.id} meta={diag}>
-                    <DiagramGraphic id={diag.id} />
-                  </ExamDiagram>
-                ))}
-              </div>
-            )}
           </section>
         ))}
       </div>
-
-      {/* Fallback Topic-level Diagrams (if any remain unattached to a specific block) */}
-      {topic.diagrams && topic.diagrams.length > 0 && (
-        <div className="mt-7">
-          {topic.diagrams.map((diag) => (
-            <ExamDiagram key={diag.id} meta={diag}>
-              <DiagramGraphic id={diag.id} />
-            </ExamDiagram>
-          ))}
-        </div>
-      )}
 
       {/* Solved Numericals from Notes */}
       {topic.numericals && topic.numericals.length > 0 && (
