@@ -46,6 +46,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             ...(b.paragraphs || []),
             ...(b.bullets || []),
             ...(b.orderedList || []),
+            ...(b.items?.flatMap((it) => [it.title, it.meta || '', it.summary || '', ...it.points]) || []),
             ...(b.diagrams?.map((d) => `${d.figureCode} ${d.title}`) || []),
           ]),
           ...(topic.diagrams?.map((d) => `${d.figureCode} ${d.title}`) || []),

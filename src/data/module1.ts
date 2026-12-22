@@ -70,15 +70,38 @@ export const module1: ModuleMeta = {
         },
         {
           heading: 'Data Flow Modes (Figure 1.2)',
-          table: {
-            title: 'Comparison of Simplex, Half-Duplex, and Full-Duplex Data Flow',
-            headers: ['Mode', 'Direction of Data', 'Channel Capacity Usage', 'Examples'],
-            rows: [
-              ['Simplex', 'Unidirectional (one-way only; one device transmits, other only receives)', 'Entire capacity used in one direction', 'Mainframe to Monitor, Keyboard, TV broadcast'],
-              ['Half-Duplex', 'Bidirectional, but NOT at the same time (Time 1: A→B, Time 2: B→A)', 'Entire capacity taken by whichever device is transmitting', 'Walkie-talkies, CB radio'],
-              ['Full-Duplex (Duplex)', 'Bidirectional simultaneously (both stations transmit and receive at the same time)', 'Capacity shared (two separate paths or divided channel)', 'Telephone network, modern Ethernet'],
-            ],
-          },
+          items: [
+            {
+              badge: '1',
+              title: 'Simplex Mode',
+              meta: 'Unidirectional (One-Way)',
+              points: [
+                '**Direction of Data**: Strictly one-way; only one of the two devices on a link can transmit, and the other can only receive.',
+                '**Channel Capacity**: The entire capacity of the channel is used to send data in one direction.',
+                '**Examples**: Mainframe to Monitor, Keyboard (input only), traditional TV broadcast.',
+              ],
+            },
+            {
+              badge: '2',
+              title: 'Half-Duplex Mode',
+              meta: 'Bidirectional (One at a Time)',
+              points: [
+                '**Direction of Data**: Both stations can transmit and receive, but **NOT at the same time** (Time 1: A → B; Time 2: B → A). When one device is sending, the other can only receive.',
+                '**Channel Capacity**: The entire capacity of the channel is taken over by whichever device is transmitting at that time.',
+                '**Examples**: Walkie-talkies, CB (citizens band) radio.',
+              ],
+            },
+            {
+              badge: '3',
+              title: 'Full-Duplex (Duplex) Mode',
+              meta: 'Bidirectional Simultaneously',
+              points: [
+                '**Direction of Data**: Both stations can transmit and receive **simultaneously** (direction of data flows both ways all the time).',
+                '**Channel Capacity**: Capacity of the link is shared between signals traveling in opposite directions — either via two physically separate transmission paths or by dividing channel capacity.',
+                '**Examples**: Telephone network, modern switched Ethernet.',
+              ],
+            },
+          ],
           diagrams: [
             {
               id: 'fig-1-2-dataflow',
@@ -146,42 +169,63 @@ export const module1: ModuleMeta = {
         },
         {
           heading: 'Five Physical Topologies (Exam-Exact Points)',
-          table: {
-            title: 'Master Comparison of Physical Topologies (Mesh, Star, Bus, Ring, Hybrid)',
-            headers: ['Topology', 'How It Works & Link Count', 'Advantages', 'Disadvantages'],
-            rows: [
-              [
-                'Mesh',
-                'Dedicated point-to-point link between every pair of devices. For $n$ nodes: $n(n-1)$ simplex physical links (or $n(n-1)/2$ full-duplex links). Each node needs $(n-1)$ I/O ports.',
-                '1. Congestion reduced (dedicated load). 2. Robust (one link failure does not affect whole system). 3. High security/privacy. 4. Easy fault identification & isolation.',
-                '1. Difficult installation & reconfiguration. 2. Bulk of wiring occupies excessive space. 3. Very expensive (redundant links & I/O ports). 4. Rarely used in general LANs.',
+          items: [
+            {
+              badge: '1',
+              title: 'Mesh Topology',
+              meta: 'n(n−1)/2 duplex links · (n−1) I/O ports',
+              summary:
+                'Every device has a **dedicated point-to-point link** to every other device. For $n$ nodes, a fully connected mesh requires **$n(n-1)$ simplex physical links** (or **$n(n-1)/2$ full-duplex links**), and each node requires **$(n-1)$ I/O ports**.',
+              points: [
+                '**Advantages**: (1) Dedicated links eliminate traffic congestion. (2) Highly robust — if one link fails, the rest of the system stays unaffected. (3) High privacy and security since messages travel along dedicated lines. (4) Easy fault identification and fault isolation.',
+                '**Disadvantages**: (1) Difficult installation and reconfiguration. (2) Sheer bulk of wiring occupies excessive physical space. (3) Very expensive due to massive cabling and I/O ports. (4) Rarely used for general-purpose LANs.',
               ],
-              [
-                'Star',
-                'Every device has a dedicated point-to-point link to a central controller (**Hub**). No direct device-to-device traffic; hub relays all data. Needs $n$ links (1 link & 1 I/O port per device).',
-                '1. Less expensive than mesh. 2. Easy installation & reconfiguration. 3. Robust (if one link fails, only that node is affected). 4. Easy fault detection. 5. Centralized management.',
-                '1. **Single point of failure** (if hub dies, whole network stops). 2. Requires more cable than bus/ring. 3. Node count limited by hub capacity.',
+            },
+            {
+              badge: '2',
+              title: 'Star Topology',
+              meta: 'n links · 1 I/O port per device',
+              summary:
+                'Every device has a dedicated point-to-point link ONLY to a central controller called a **Hub**. Devices are not directly linked to one another; the hub acts as an exchange relaying all traffic. Requires $n$ links (1 link and 1 I/O port per device).',
+              points: [
+                '**Advantages**: (1) Less expensive than mesh topology. (2) Easy to install and reconfigure. (3) Robust — if one link fails, only that node is affected. (4) Easy fault detection and centralized management.',
+                '**Disadvantages**: (1) **Single point of failure** — if the central hub goes down, the entire network stops. (2) Requires more cabling than bus or ring topologies. (3) Maximum number of nodes is limited by hub port capacity.',
               ],
-              [
-                'Bus',
-                'Multipoint topology: one long backbone cable (**bus**) connects all devices via **drop-lines** (cable from device to bus) and **taps** (connector linking to bus). Source broadcasts; intended receiver accepts by physical address.',
-                '1. Easy installation. 2. Least cable compared to mesh/star. 3. Redundancy eliminated. 4. Lower cost. 5. Good for small LANs.',
-                '1. Difficult fault detection & troubleshooting. 2. Signal reflection at taps degrades quality. 3. Fault/break in backbone cable stops ALL transmission. 4. Limit on cable length & number of nodes. 5. Very low security (all nodes see data).',
+            },
+            {
+              badge: '3',
+              title: 'Bus Topology',
+              meta: 'Multipoint Backbone · Drop-Lines & Taps',
+              summary:
+                'A **multipoint** topology where one long backbone cable (**bus**) links all devices in a network. Nodes connect to the bus via **drop-lines** (cable running between device and main cable) and **taps** (connector splicing into the main cable), with **terminators** at both ends. The source broadcasts and the intended receiver accepts using its physical address.',
+              points: [
+                '**Advantages**: (1) Easy installation. (2) Uses the least cabling compared to mesh and star topologies. (3) Redundancy is eliminated. (4) Lower cost — well suited for small LANs.',
+                '**Disadvantages**: (1) Difficult fault detection and troubleshooting. (2) Signal reflection at taps degrades signal quality. (3) A break or fault in the backbone cable stops ALL transmission. (4) Strict limits on cable length and number of nodes. (5) Very low security (all nodes hear every broadcast).',
               ],
-              [
-                'Ring',
-                'Each device connects point-to-point to exactly two neighbors, forming a closed loop. Signal travels in **one direction** using a **token**. Each device incorporates a **repeater** that receives, regenerates, and passes the signal.',
-                '1. Easy installation & reconfiguration (adding/deleting a node changes only 2 connections). 2. Simplified fault isolation (alarm issued if signal not received in time). 3. Reduced congestion (unidirectional flow).',
-                '1. Unidirectional traffic. 2. A break in the ring or one device disables the entire network (unless dual ring used). 3. Limit on cable length & node count. 4. Slower (data passes through all intermediate nodes).',
+            },
+            {
+              badge: '4',
+              title: 'Ring Topology',
+              meta: 'Unidirectional Closed Loop · Token & Repeaters',
+              summary:
+                'Each device has a dedicated point-to-point connection with ONLY the two devices on either side of it, forming a closed loop. Signals travel in **one direction** using a **token**. Each device incorporates a **repeater** that receives, regenerates, and forwards bits to the next node.',
+              points: [
+                '**Advantages**: (1) Easy installation and reconfiguration (adding or deleting a device requires changing only 2 connections). (2) Simplified fault isolation (an alarm sounds if a node does not receive a signal within a set period). (3) Reduced congestion due to orderly unidirectional token flow.',
+                '**Disadvantages**: (1) Unidirectional traffic flow. (2) A single break in the ring or one failed device disables the entire network (unless a dual ring is used). (3) Limits on cable length and maximum node count. (4) Slower because data passes through all intermediate nodes.',
               ],
-              [
-                'Hybrid',
-                'Combines two or more basic topologies (e.g., Figure 1.9: a **Star backbone** with three **Bus** networks).',
-                'Flexible scalability; inherits strengths of combined topologies for different campus/building segments.',
-                'Complex design and higher maintenance cost.',
+            },
+            {
+              badge: '5',
+              title: 'Hybrid Topology',
+              meta: 'Combination of 2+ Basic Topologies',
+              summary:
+                'Combines two or more basic physical topologies into a single network — for example, Figure 1.9 shows a **Star backbone** connecting three separate **Bus** networks.',
+              points: [
+                '**Advantages**: Flexible scalability; inherits the strengths of each topology tailored to different campus or building departments.',
+                '**Disadvantages**: More complex architecture design and higher maintenance cost.',
               ],
-            ],
-          },
+            },
+          ],
           diagrams: [
             {
               id: 'fig-1-4-topologies',
@@ -302,17 +346,48 @@ export const module1: ModuleMeta = {
         },
         {
           heading: 'Five RFC Requirement Levels',
-          table: {
-            title: 'RFC Requirement Classifications',
-            headers: ['Requirement Level', 'Meaning', 'Examples'],
-            rows: [
-              ['Required', 'Must be implemented by all Internet systems for minimum conformance', 'IP, ICMP'],
-              ['Recommended', 'Not required for minimum conformance, but recommended for usefulness', 'FTP, TELNET'],
-              ['Elective', 'Neither required nor recommended; system may use for its own benefit', 'Optional extensions'],
-              ['Limited Use', 'Used only in limited situations; most Experimental RFCs fall here', 'Experimental specs'],
-              ['Not Recommended', 'Inappropriate for general use; Historic/deprecated RFCs fall here', 'Deprecated protocols'],
-            ],
-          },
+          items: [
+            {
+              badge: '1',
+              title: 'Required',
+              meta: 'Examples: IP, ICMP',
+              points: [
+                'Must be implemented by **all Internet systems** to achieve minimum conformance.',
+              ],
+            },
+            {
+              badge: '2',
+              title: 'Recommended',
+              meta: 'Examples: FTP, TELNET',
+              points: [
+                'Not strictly required for minimum conformance, but strongly recommended because of its general usefulness across Internet hosts.',
+              ],
+            },
+            {
+              badge: '3',
+              title: 'Elective',
+              meta: 'Optional Extensions',
+              points: [
+                'Neither required nor recommended; a system may choose to implement it for its own benefit.',
+              ],
+            },
+            {
+              badge: '4',
+              title: 'Limited Use',
+              meta: 'Experimental Specs',
+              points: [
+                'Should be used ONLY in limited, specialized situations; most **Experimental RFCs** fall under this level.',
+              ],
+            },
+            {
+              badge: '5',
+              title: 'Not Recommended',
+              meta: 'Deprecated Protocols',
+              points: [
+                'Inappropriate for general Internet use; **Historic** and deprecated RFCs fall under this level.',
+              ],
+            },
+          ],
         },
         {
           heading: 'Internet Administration Bodies',
@@ -348,19 +423,75 @@ export const module1: ModuleMeta = {
           paragraphs: [
             'Introduced in the late 1970s by **ISO (International Organization for Standardization, established 1947)**. OSI stands for **Open Systems Interconnection** — an open, vendor-independent layered model (not a protocol itself). Layers 7–5 are the **Software (User Support) Layers**, Layer 4 is the **Heart of OSI (Network Independent Layer)**, and Layers 3–1 are the **Hardware (Network Support) Layers**.',
           ],
-          table: {
-            title: 'Complete 7-Layer OSI Summary (Memorize for Full Marks!)',
-            headers: ['Layer #', 'Layer Name', 'Data Unit (PDU)', 'Core Responsibility & Key Functions', 'Addressing / Devices'],
-            rows: [
-              ['7', 'Application', 'Message (`H7+D7`)', 'Provides interface between users/programs and network resources (file transfer, email, web browsing, virtual terminal). Protocols: HTTP, FTP, SMTP, DNS, TELNET, SNMP.', 'Specific addresses (URL, email)'],
-              ['6', 'Presentation', 'Data (`H6+D6`)', '**Translation** (e.g., ASCII ↔ EBCDIC), **Compression** (lossy/lossless), and **Encryption/Decryption** (SSL/TLS).', 'Format syntax'],
-              ['5', 'Session', 'Data (`H5+syn+D5`)', '**Dialog control** (half/full duplex), **Synchronization** (inserting `syn` checkpoints), authentication/authorization/session management (e.g., online banking login). Can be skipped if unneeded.', 'Session IDs'],
-              ['4', 'Transport', 'Segments (`H4+D4`)', '**Reliable process-to-process delivery** of entire message. Segmentation & reassembly, **service-point (port) addressing**, connection control (TCP connection-oriented vs UDP connectionless), flow & error control.', '16-bit Port Address (`0–65535`)'],
-              ['3', 'Network', 'Packets (`H3+D3`)', '**Source-to-destination (host-to-host) delivery** across multiple networks. **Logical addressing (IP)** and **Routing / Path determination** (OSPF, BGP, IS-IS).', '32-bit IP Address · Routers'],
-              ['2', 'Data Link', 'Frames (`H2+D2+T2`)', '**Hop-to-hop (node-to-node) delivery**. Framing, **Physical (MAC) addressing**, Flow control, Error control (CRC/FCS trailer `T2`), Media Access Control.', '48-bit MAC Address · Switches, Bridges, NICs'],
-              ['1', 'Physical', 'Individual Bits (`0101...`)', 'Movement of individual bits from one hop to next. Mechanical/electrical/functional specs of media, bit representation, data rate, synchronization, line config, topology.', 'Cables, Fiber, Wi-Fi, Repeaters, Hubs'],
-            ],
-          },
+          items: [
+            {
+              badge: 'Layer 7',
+              title: 'Application Layer',
+              meta: 'PDU: Message (H7 + D7)',
+              points: [
+                '**Core Responsibility**: Provides the direct interface between users/application software and network resources (file transfer, email, web browsing, virtual terminal).',
+                '**Protocols & Addressing**: `HTTP`, `FTP`, `SMTP`, `DNS`, `TELNET`, `SNMP` · Uses specific human-friendly addresses (URLs, email addresses).',
+              ],
+            },
+            {
+              badge: 'Layer 6',
+              title: 'Presentation Layer',
+              meta: 'PDU: Data (H6 + D6)',
+              points: [
+                '**Core Responsibility**: Concerned with syntax and semantics of information exchanged between two systems.',
+                '**Three Key Functions**: **Translation** (e.g., `ASCII` ↔ `EBCDIC`), **Compression** (lossy/lossless reduction of bits), and **Encryption / Decryption** (`SSL/TLS`) for privacy.',
+              ],
+            },
+            {
+              badge: 'Layer 5',
+              title: 'Session Layer',
+              meta: 'PDU: Data (H5 + syn + D5)',
+              points: [
+                '**Core Responsibility**: Establishes, maintains, synchronizes, and terminates sessions between communicating systems (can be skipped if unneeded).',
+                '**Key Functions**: **Dialog control** (half-duplex / full-duplex turns), **Synchronization** (inserting `syn` checkpoints for recovery), and authentication/authorization/session tracking (e.g., online banking login).',
+              ],
+            },
+            {
+              badge: 'Layer 4',
+              title: 'Transport Layer (Heart of OSI)',
+              meta: 'PDU: Segments (H4 + D4)',
+              points: [
+                '**Core Responsibility**: **Reliable process-to-process delivery** of an entire message from source process to destination process.',
+                '**Key Functions**: Segmentation and reassembly, **service-point (port) addressing**, connection control (`TCP` connection-oriented vs `UDP` connectionless), end-to-end flow control, and end-to-end error control.',
+                '**Addressing**: 16-bit Port Address (`0–65535`).',
+              ],
+            },
+            {
+              badge: 'Layer 3',
+              title: 'Network Layer',
+              meta: 'PDU: Packets (H3 + D3)',
+              points: [
+                '**Core Responsibility**: **Source-to-destination (host-to-host) delivery** of individual packets across multiple interconnected networks.',
+                '**Key Functions**: **Logical addressing (IP)** and **Routing / Path determination** (`OSPF`, `BGP`, `IS-IS`).',
+                '**Addressing & Devices**: 32-bit IPv4 / 128-bit IPv6 Address · **Routers**.',
+              ],
+            },
+            {
+              badge: 'Layer 2',
+              title: 'Data Link Layer',
+              meta: 'PDU: Frames (H2 + D2 + T2)',
+              points: [
+                '**Core Responsibility**: **Hop-to-hop (node-to-node) delivery** across a single physical link, transforming the raw physical layer into a reliable link.',
+                '**Key Functions**: Framing, **Physical (MAC) addressing**, Flow control, Error control (adds CRC/FCS trailer `T2` — the ONLY layer with a trailer), and Media Access Control (MAC).',
+                '**Addressing & Devices**: 48-bit MAC Address · **Switches, Bridges, NICs**.',
+              ],
+            },
+            {
+              badge: 'Layer 1',
+              title: 'Physical Layer',
+              meta: 'PDU: Individual Bits (0101...)',
+              points: [
+                '**Core Responsibility**: Coordinates the functions required to transmit raw **individual bits** across a physical transmission medium from one hop to the next.',
+                '**Key Functions**: Mechanical/electrical/functional specifications of media and interfaces, bit encoding (line coding), data rate, bit synchronization, line configuration, and physical topology.',
+                '**Media & Devices**: Cables, Optical Fiber, Wi-Fi radio waves · **Repeaters, Hubs**.',
+              ],
+            },
+          ],
           callout: {
             kind: 'exam',
             title: 'Three Reasons for Lack of OSI Model’s Commercial Success (Slide 2.64 — Classic 4M Q!)',
@@ -393,15 +524,48 @@ export const module1: ModuleMeta = {
         },
         {
           heading: 'Four Levels of Addressing in TCP/IP (Figures 2.17–2.21)',
-          table: {
-            title: 'TCP/IP Addressing Hierarchy (Critical Exam Rule: Physical Changes Hop-to-Hop; Logical & Port Stay End-to-End)',
-            headers: ['Address Level', 'Layer', 'Size & Format Example', 'Scope & Behavior During Transit'],
-            rows: [
-              ['Physical (Link / MAC)', 'Data Link', '48 bits (6 bytes) = 12 hex digits separated by colons: `07:01:02:01:2C:4B` (Ex 2.2)', 'Local to a single LAN/link. **Changes from hop to hop** as routers re-encapsulate frames (Ex 2.1, Fig 2.19 & 2.20).'],
-              ['Logical (IP)', 'Network', '32 bits (IPv4) or 128 bits (IPv6); unique across Internet', 'Universal end-to-end host identifier. **Remains the same** from source host to destination host (Ex 2.3, Fig 2.20). Each router interface has its own IP+MAC pair.'],
-              ['Port Address', 'Transport', '16-bit decimal integer (`0–65535`), e.g. `753` (Ex 2.5), HTTP `80`, HTTPS `443`', 'Identifies a specific running process on a host. **Remains the same** end-to-end (Ex 2.4, Fig 2.21).'],
-              ['Specific Address', 'Application', 'Human-friendly addresses: e.g., `user@domain.com`, `www.site.com`', 'Application-specific; translated to IP/port by lower layers / DNS.'],
-            ],
+          items: [
+            {
+              badge: '1',
+              title: 'Physical (Link / MAC) Address',
+              meta: 'Data Link Layer · 48 bits (6 bytes)',
+              points: [
+                '**Size & Format**: 48 bits (6 bytes) written as 12 hexadecimal digits separated by colons, e.g., `07:01:02:01:2C:4B` (Example 2.2). Defined by the underlying LAN or WAN.',
+                '**Scope & Behavior During Transit**: Local only to a single LAN/link. **Changes from hop to hop** as routers decapsulate and re-encapsulate frames across each link (Example 2.1, Figures 2.19 & 2.20).',
+              ],
+            },
+            {
+              badge: '2',
+              title: 'Logical (IP) Address',
+              meta: 'Network Layer · 32 bits (IPv4) / 128 bits (IPv6)',
+              points: [
+                '**Size & Format**: 32 bits in IPv4 (or 128 bits in IPv6), uniquely identifying a host connection universally across the entire Internet.',
+                '**Scope & Behavior During Transit**: Universal end-to-end host identifier. **Remains the same** from source host to destination host (Example 2.3, Figure 2.20). Each router interface has its own unique IP + MAC address pair.',
+              ],
+            },
+            {
+              badge: '3',
+              title: 'Port Address',
+              meta: 'Transport Layer · 16 bits (0–65535)',
+              points: [
+                '**Size & Format**: 16-bit decimal integer (`0–65535`), e.g., `753` (Example 2.5), HTTP `80`, HTTPS `443`.',
+                '**Scope & Behavior During Transit**: Identifies a specific running process/application on a host. **Remains the same** end-to-end from source process to destination process (Example 2.4, Figure 2.21).',
+              ],
+            },
+            {
+              badge: '4',
+              title: 'Specific Address',
+              meta: 'Application Layer',
+              points: [
+                '**Size & Format**: Human-friendly, user-oriented addresses designed for specific applications — e.g., email address `user@domain.com` or URL `www.site.com`.',
+                '**Scope & Behavior During Transit**: Application-specific; automatically translated into IP and port addresses by DNS and lower layers during transmission.',
+              ],
+            },
+          ],
+          callout: {
+            kind: 'exam',
+            title: 'Critical Exam Rule on Addressing During Transit',
+            text: 'As a packet travels from Source Host to Destination Host across routers: **Physical (MAC) addresses change at EVERY hop**, whereas **Logical (IP) addresses and Port addresses stay unchanged end-to-end**!',
           },
           diagrams: [
             {

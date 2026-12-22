@@ -19,6 +19,14 @@ export interface ComparisonTable {
   rows: string[][];
 }
 
+export interface StructuredNoteItem {
+  badge?: string;
+  title: string;
+  meta?: string;
+  summary?: string;
+  points: string[];
+}
+
 export interface SolvedNumerical {
   id: string;
   title: string;
@@ -48,6 +56,7 @@ export interface TopicSection {
     paragraphs?: string[];
     bullets?: string[];
     orderedList?: string[];
+    items?: StructuredNoteItem[];
     formulas?: FormulaItem[];
     table?: ComparisonTable;
     callout?: { kind: 'exam' | 'note' | 'warning'; title: string; text: string };

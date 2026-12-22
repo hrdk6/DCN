@@ -318,30 +318,38 @@ export const module2: ModuleMeta = {
         },
         {
           heading: 'Three Subclasses of Serial Transmission',
-          table: {
-            title: 'Comparison of Asynchronous, Synchronous, and Isochronous Serial Transmission',
-            headers: ['Subclass', 'Framing & Synchronization Mechanism', 'Speed & Overhead', 'Best Application'],
-            rows: [
-              [
-                'Asynchronous',
-                'Timing is unimportant; relies on agreed byte patterns. Adds a **Start bit (`0`)** before each 8-bit byte and **1 or more Stop bits (`1`)** after it (≥10 bits per byte), plus variable **idle gaps** between bytes.',
-                'Slower due to start/stop bits & gaps; cheap and effective for low-speed bursty traffic.',
-                'Keyboard to computer (human types slowly with unpredictable gaps between characters).',
+          items: [
+            {
+              badge: '1',
+              title: 'Asynchronous Serial Transmission',
+              meta: 'Start Bit (0) + Stop Bit (1) · Variable Gaps',
+              points: [
+                '**Framing & Synchronization**: Timing of a signal is unimportant; sender and receiver rely on agreed byte patterns. Adds a **Start bit (`0`)** before each 8-bit byte and **1 or more Stop bits (`1`)** after it (≥10 bits per byte), with variable **idle gaps** allowed between bytes.',
+                '**Speed & Overhead**: Slower due to start/stop bits and idle gaps, but cheap and effective for low-speed bursty traffic.',
+                '**Best Application**: Keyboard to computer (a human types slowly with unpredictable gaps between characters).',
               ],
-              [
-                'Synchronous',
-                'Combines bits into longer **frames** containing multiple bytes with **no gaps or start/stop bits** between bytes. Gaps between bursts filled with special idle bit pattern. Receiver counts bits strictly into 8-bit groups; byte sync handled at Data-Link layer.',
-                'Much faster (no start/stop overhead per byte), though uneven gaps may still occur between frames.',
-                'High-speed computer-to-computer data transfer.',
+            },
+            {
+              badge: '2',
+              title: 'Synchronous Serial Transmission',
+              meta: 'Unbroken Multi-Byte Frames',
+              points: [
+                '**Framing & Synchronization**: Combines bits into longer **frames** containing multiple bytes with **no gaps and no start/stop bits** between individual bytes. Gaps between bursts are filled with a special idle bit pattern. The receiver counts bits strictly into 8-bit groups, while byte synchronization is handled at the Data-Link layer.',
+                '**Speed & Overhead**: Much faster than asynchronous (eliminates start/stop overhead per byte), though uneven gaps may still occur between separate frames.',
+                '**Best Application**: High-speed computer-to-computer data transfer.',
               ],
-              [
-                'Isochronous',
-                'Eliminates uneven inter-frame delays completely; synchronizes the **entire bit stream** so data arrives at a **guaranteed fixed rate**.',
-                'Fixed constant throughput with zero jitter.',
-                'Real-time audio and video (e.g., broadcast TV at strictly 30 frames/second).',
+            },
+            {
+              badge: '3',
+              title: 'Isochronous Serial Transmission',
+              meta: 'Fixed Rate · Zero Jitter',
+              points: [
+                '**Framing & Synchronization**: Eliminates uneven inter-frame delays completely by synchronizing the **entire bit stream** end-to-end so data arrives at a **guaranteed fixed rate**.',
+                '**Speed & Overhead**: Delivers constant fixed throughput with zero jitter.',
+                '**Best Application**: Real-time audio and video streams (e.g., broadcast TV strictly requiring 30 frames/second).',
               ],
-            ],
-          },
+            },
+          ],
           diagrams: [
             {
               id: 'fig-4-35-tx-modes',

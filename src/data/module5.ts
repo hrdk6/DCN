@@ -274,15 +274,35 @@ export const module5: ModuleMeta = {
         },
         {
           heading: '4. Three Transition Strategies from IPv4 to IPv6 (Figures 22.12 & 22.13)',
-          table: {
-            title: 'IPv4 to IPv6 Transition Strategies',
-            headers: ['Strategy', 'When Used', 'How It Works'],
-            rows: [
-              ['1. Dual Stack', 'Before complete migration when hosts must communicate with both IPv4 & IPv6 nodes', 'Station runs **IPv4 and IPv6 protocol stacks simultaneously**. Queries DNS: if DNS returns IPv4 → sends IPv4 packet; if DNS returns IPv6 → sends IPv6 packet.'],
-              ['2. Tunneling (Figure 22.12)', 'Two **IPv6** computers must communicate across an intermediate **IPv4** region', 'IPv6 packet is **encapsulated inside an IPv4 packet** at tunnel entry (with IPv4 **`Protocol = 41`**!) and decapsulated upon exiting the IPv4 region.'],
-              ['3. Header Translation (Figure 22.13)', 'Majority of Internet is IPv6, sender is IPv6, but receiver ONLY understands **IPv4** (tunneling won’t work)', 'Gateway router translates the entire **IPv6 header format directly into an IPv4 header** (mapping addresses, dropping flow label, converting hop limit → TTL, computing checksum).'],
-            ],
-          },
+          items: [
+            {
+              badge: '1',
+              title: 'Dual Stack',
+              meta: 'Simultaneous IPv4 & IPv6 Stacks',
+              points: [
+                '**When Used**: During early migration before complete transition, when hosts must communicate with both IPv4 and IPv6 nodes.',
+                '**How It Works**: Every dual-stack station runs **IPv4 and IPv6 protocol stacks simultaneously**. Before sending, it queries DNS: if DNS returns an **IPv4** address, it sends an IPv4 packet; if DNS returns an **IPv6** address, it sends an IPv6 packet.',
+              ],
+            },
+            {
+              badge: '2',
+              title: 'Tunneling (Figure 22.12)',
+              meta: 'IPv6 Wrapped Inside IPv4 · Protocol = 41',
+              points: [
+                '**When Used**: When two **IPv6** computers need to communicate across an intermediate **IPv4-only** network region.',
+                '**How It Works**: At the tunnel entry router, the entire **IPv6 packet is encapsulated as the payload inside an IPv4 packet** with IPv4 header field **`Protocol = 41`** (identifying IPv6 payload). Upon exiting the IPv4 region, the exit router decapsulates and forwards the original IPv6 packet.',
+              ],
+            },
+            {
+              badge: '3',
+              title: 'Header Translation (Figure 22.13)',
+              meta: 'Direct IPv6 → IPv4 Header Conversion',
+              points: [
+                '**When Used**: When the majority of the Internet has moved to IPv6, the sender uses IPv6, but the receiver **ONLY understands IPv4** (so tunneling cannot help because the destination cannot read IPv6).',
+                '**How It Works**: A gateway router directly **translates the IPv6 header into an IPv4 header** — mapping addresses, dropping the IPv6 Flow Label, converting Hop Limit to TTL, and computing an IPv4 header checksum.',
+              ],
+            },
+          ],
           diagrams: [
             {
               id: 'fig-22-12-transition',

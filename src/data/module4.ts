@@ -278,15 +278,37 @@ export const module4: ModuleMeta = {
         },
         {
           heading: '2. Channelization Protocols (Forouzan Ch. 12.3 — FDMA, TDMA, CDMA)',
-          table: {
-            title: 'Comparison of FDMA, TDMA, and CDMA Channelization',
-            headers: ['Protocol', 'How Bandwidth Is Shared', 'Key Mechanism & Exam Points'],
-            rows: [
-              ['FDMA (Frequency-Division Multiple Access)', 'Available bandwidth divided into **distinct frequency bands** permanently/dynamically assigned per station.', 'All stations transmit continuously on their own frequency band separated by **guard bands** (e.g., 1G AMPS).'],
-              ['TDMA (Time-Division Multiple Access)', 'Stations share the **full bandwidth in time**; each gets an assigned **time slot**.', 'Requires strict **synchronization** (preamble/guard times) between stations (e.g., 2G GSM).'],
-              ['CDMA (Code-Division Multiple Access)', 'All stations share the **entire bandwidth AND full time simultaneously** using unique **orthogonal chip codes**.', 'Data represented as `+1` (bit 1), `−1` (bit 0), `0` (silent). Chip sequences $c_i$ satisfy **$c_i \\cdot c_i = N$** and **$c_i \\cdot c_j = 0$ ($i \\neq j$)** (generated via **Walsh Tables**). Receiver computes inner product $(D \\cdot c_k)/N$ to extract station $k$’s exact bit!'],
-            ],
-          },
+          items: [
+            {
+              badge: '1',
+              title: 'FDMA — Frequency-Division Multiple Access',
+              meta: 'Shared by Frequency Bands',
+              points: [
+                '**How Bandwidth Is Shared**: Available channel bandwidth is divided into **distinct frequency bands**, each permanently or dynamically assigned to a station.',
+                '**Key Mechanism & Exam Points**: Every station transmits continuously on its dedicated frequency band; adjacent bands are separated by **guard bands** to prevent interference (e.g., **1G AMPS** cellular telephony).',
+              ],
+            },
+            {
+              badge: '2',
+              title: 'TDMA — Time-Division Multiple Access',
+              meta: 'Shared by Time Slots',
+              points: [
+                '**How Bandwidth Is Shared**: All stations share the **full channel bandwidth in time**, with each station allocated a specific repeating **time slot**.',
+                '**Key Mechanism & Exam Points**: Requires strict **time synchronization** (preamble and guard times) between stations so bursts do not overlap (e.g., **2G GSM** cellular networks).',
+              ],
+            },
+            {
+              badge: '3',
+              title: 'CDMA — Code-Division Multiple Access',
+              meta: 'Shared by Orthogonal Chip Codes',
+              points: [
+                '**How Bandwidth Is Shared**: All stations transmit **simultaneously across the ENTIRE bandwidth and full time** using unique **orthogonal chip codes**.',
+                '**Data Representation**: Bit `1` is encoded as **`+1`**, bit `0` as **`−1`**, and a silent station sends **`0`**.',
+                '**Orthogonality & Walsh Tables**: Chip sequences $c_i$ (generated via **Walsh Tables**) satisfy two strict inner-product properties: **$c_i \\cdot c_i = N$** (self-product equals chip count $N$) and **$c_i \\cdot c_j = 0$ for $i \\neq j$** (mutual orthogonality).',
+                '**Decoding at Receiver**: The shared channel carries the sum $D = \\sum d_i c_i$. To extract station $k$’s exact bit, the receiver computes the inner product **$(D \\cdot c_k) / N$** — all other stations cancel out to `0`!',
+              ],
+            },
+          ],
         },
       ],
       numericals: [
@@ -316,19 +338,53 @@ export const module4: ModuleMeta = {
           bullets: [
             '32-bit unique & universal identifier of a **connection** (not the host) to the Internet. Address space = **$2^{32} = 4{,}294{,}967{,}296$** (~4.29 billion).',
             '**Three Notations (Figure 18.16)**: **Binary** (32 bits in 4 octets), **Dotted-Decimal** (`128.11.3.31`, each byte `0–255`), **Hexadecimal** (`80 0B 03 1F`, 8 hex digits).',
-            '**Two-Level Hierarchy (Figure 18.17)**: **Prefix ($n$ bits)** defines network; **Suffix ($32-n$ bits)** defines node.',
+            '**Two-Level Hierarchy (Figure 18.17)**: **Prefix ($n$ bits)** defines the network; **Suffix ($32-n$ bits)** defines the node. Classful addressing became obsolete because fixed class boundaries caused severe **address depletion**:',
           ],
-          table: {
-            title: 'Classful IPv4 Addressing Summary (Obsolete due to Address Depletion)',
-            headers: ['Class', 'Leading Bits', 'First Octet Range', 'Default Prefix (n)', 'Networks', 'Addresses / Network & Purpose'],
-            rows: [
-              ['Class A', '`0`', `0–127`, '8 bits (`/8`)', '$2^7 = 128$', '$2^{24} = 16{,}777{,}216$ (mostly wasted!)'],
-              ['Class B', '`10`', `128–191`, '16 bits (`/16`)', '$2^{14} = 16{,}384$', '$2^{16} = 65{,}536$ (midsize orgs)'],
-              ['Class C', '`110`', `192–223`, '24 bits (`/24`)', '$2^{21} = 2{,}097{,}152$', '$2^8 = 256$ (too small for enterprises)'],
-              ['Class D', '`1110`', `224–239`, 'N/A', 'N/A', 'Multicast addresses'],
-              ['Class E', '`1111`', `240–255`, 'N/A', 'N/A', 'Reserved (wasted entire class)'],
-            ],
-          },
+          items: [
+            {
+              badge: 'Class A',
+              title: 'Class A — Large Organizations',
+              meta: 'Leading bit: 0 · Range: 0–127 · Prefix: /8',
+              points: [
+                '**Network & Host Capacity**: $2^7 = 128$ networks, each having **$2^{24} = 16{,}777{,}216$** addresses.',
+                '**Depletion Problem**: Almost no single organization needs 16.7 million addresses, so the vast majority of Class A addresses were wasted.',
+              ],
+            },
+            {
+              badge: 'Class B',
+              title: 'Class B — Midsize Organizations',
+              meta: 'Leading bits: 10 · Range: 128–191 · Prefix: /16',
+              points: [
+                '**Network & Host Capacity**: $2^{14} = 16{,}384$ networks, each having **$2^{16} = 65{,}536$** addresses.',
+                '**Usage**: Designed for universities and medium-to-large enterprises; still wasted tens of thousands of addresses per allocation.',
+              ],
+            },
+            {
+              badge: 'Class C',
+              title: 'Class C — Small Organizations',
+              meta: 'Leading bits: 110 · Range: 192–223 · Prefix: /24',
+              points: [
+                '**Network & Host Capacity**: $2^{21} = 2{,}097{,}152$ networks, each having **$2^8 = 256$** addresses.',
+                '**Limitation**: Too small for most growing companies, forcing them to request Class B blocks instead.',
+              ],
+            },
+            {
+              badge: 'Class D',
+              title: 'Class D — Multicast Addresses',
+              meta: 'Leading bits: 1110 · Range: 224–239',
+              points: [
+                '**Purpose**: Not divided into network/host prefix; reserved exclusively for **multicast** group delivery.',
+              ],
+            },
+            {
+              badge: 'Class E',
+              title: 'Class E — Reserved / Experimental',
+              meta: 'Leading bits: 1111 · Range: 240–255',
+              points: [
+                '**Purpose**: Reserved for future/experimental use — effectively wasted an entire 1/16th of the IPv4 address space.',
+              ],
+            },
+          ],
         },
         {
           heading: '2. Classless Addressing (CIDR), Block Allocation, Subnetting & Special Blocks',

@@ -192,6 +192,54 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
               </ol>
             )}
 
+            {/* One-by-One Structured Explanations */}
+            {block.items && block.items.length > 0 && (
+              <div className="my-3 max-w-[78ch] space-y-3">
+                {block.items.map((item, iIdx) => (
+                  <div
+                    key={iIdx}
+                    className="exam-break-avoid rounded-lg border border-[#C6D4E6] bg-white p-4 dark:border-[#1F3250] dark:bg-[#101B2E]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] pb-2 dark:border-[#1C2D47]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex min-w-6 items-center justify-center rounded bg-[#E6F0FF] px-2 py-0.5 font-mono-tech text-xs font-bold text-[#0052CC] dark:bg-[#16325C] dark:text-[#7CC4FA]">
+                          {item.badge ?? iIdx + 1}
+                        </span>
+                        <h4 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
+                          {item.title}
+                        </h4>
+                      </div>
+                      {item.meta && (
+                        <span className="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#334155] dark:bg-[#162742] dark:text-slate-300">
+                          {item.meta}
+                        </span>
+                      )}
+                    </div>
+
+                    {item.summary && (
+                      <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[#1E293B] dark:text-slate-200">
+                        <RichText text={item.summary} />
+                      </p>
+                    )}
+
+                    <ul className="mt-2.5 space-y-1.5">
+                      {item.points.map((pt, ptIdx) => (
+                        <li
+                          key={ptIdx}
+                          className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[#1E293B] dark:text-slate-200"
+                        >
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
+                          <span>
+                            <RichText text={pt} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {/* Formulas Box */}
             {block.formulas && (
               <div className="my-4 grid gap-3 sm:grid-cols-2">
