@@ -334,7 +334,7 @@ export const Hero3DWorkbench: React.FC = () => {
       </div>
 
       <ThreeCanvas
-        height={320}
+        height={360}
         initialRadius={mode === 'orbital' ? 9.5 : 11.2}
         initialTheta={0.42}
         initialPhi={1.18}

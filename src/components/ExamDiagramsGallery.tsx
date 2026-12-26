@@ -31,7 +31,7 @@ export const ExamDiagramsGallery: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D5DFEC] pb-5 dark:border-[#1F3250]">
-        <div className="max-w-[70ch]">
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white sm:text-3xl">
             Complete Exam Diagram Master Sheet
           </h1>
@@ -78,16 +78,18 @@ export const ExamDiagramsGallery: React.FC = () => {
         ))}
       </div>
 
-      <div className="space-y-6">
+      <div className="grid gap-6 xl:grid-cols-2">
         {diagrams.map((d) => (
-          <div key={d.id}>
-            <div className="mb-1 flex items-center gap-2 text-xs text-[#475569] dark:text-slate-400">
-              <Pencil className="h-3.5 w-3.5 text-[#0052CC] dark:text-[#7CC4FA]" />
-              <span className="font-semibold text-[#0052CC] dark:text-[#7CC4FA]">
+          <div key={d.id} className="flex min-w-0 flex-col">
+            <div className="mb-1 flex min-w-0 items-center gap-2 text-xs text-[#475569] dark:text-slate-400">
+              <Pencil className="h-3.5 w-3.5 shrink-0 text-[#0052CC] dark:text-[#7CC4FA]" />
+              <span className="shrink-0 whitespace-nowrap font-semibold text-[#0052CC] dark:text-[#7CC4FA]">
                 {d.moduleRoman}
               </span>
-              <span>/</span>
-              <span>{d.topicTitle}</span>
+              <span className="shrink-0">/</span>
+              <span className="truncate" title={d.topicTitle}>
+                {d.topicTitle}
+              </span>
             </div>
             <ExamDiagram meta={d}>
               <DiagramGraphic id={d.id} />

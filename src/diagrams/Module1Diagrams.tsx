@@ -67,19 +67,19 @@ export const Fig1_2DataFlow: React.FC = () => (
     <text x="340" y="76" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">a. Simplex</text>
 
     {/* b. Half-Duplex */}
-    <rect x="24" y="96" width="632" height="76" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
-    <rect x="46" y="114" width="104" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
-    <text x="98" y="138" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">Station A</text>
-    <rect x="530" y="114" width="104" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
-    <text x="582" y="138" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">Station B</text>
-    <line x1="150" y1="125" x2="522" y2="125" stroke="#0052CC" strokeWidth="2" markerEnd="url(#arR)" />
-    <line x1="158" y1="141" x2="530" y2="141" stroke="#0D9488" strokeWidth="2" markerStart="url(#arL)" />
-    <text x="340" y="118" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0052CC">Direction of data at Time 1</text>
-    <text x="340" y="156" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0D9488">Direction of data at Time 2</text>
-    <text x="340" y="168" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">b. Half-Duplex</text>
+    <rect x="24" y="94" width="632" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
+    <rect x="46" y="112" width="104" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
+    <text x="98" y="136" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">Station A</text>
+    <rect x="530" y="112" width="104" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
+    <text x="582" y="136" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">Station B</text>
+    <line x1="150" y1="123" x2="522" y2="123" stroke="#0052CC" strokeWidth="2" markerEnd="url(#arR)" />
+    <line x1="158" y1="139" x2="530" y2="139" stroke="#0D9488" strokeWidth="2" markerStart="url(#arL)" />
+    <text x="340" y="115" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0052CC">Direction of data at Time 1</text>
+    <text x="340" y="153" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0D9488">Direction of data at Time 2</text>
+    <text x="340" y="170" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">b. Half-Duplex</text>
 
     {/* c. Full-Duplex */}
-    <rect x="24" y="184" width="632" height="70" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
+    <rect x="24" y="186" width="632" height="70" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
     <rect x="46" y="198" width="104" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />
     <text x="98" y="222" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F172A">Station A</text>
     <rect x="530" y="198" width="104" height="38" rx="4" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.8" />

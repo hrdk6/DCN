@@ -7,7 +7,7 @@ export const FormulaSheetView: React.FC = () => {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D5DFEC] pb-5 dark:border-[#1F3250]">
-        <div className="max-w-[70ch]">
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white sm:text-3xl">
             Master Formula &amp; Constants Sheet (Modules I–V)
           </h1>
@@ -46,39 +46,57 @@ export const FormulaSheetView: React.FC = () => {
               </h2>
             </div>
 
-            {formulas.length > 0 && (
-              <div className="grid gap-3 md:grid-cols-2">
-                {formulas.map((f, idx) => (
-                  <div
-                    key={idx}
-                    className={`exam-break-avoid rounded-lg border border-[#C6D4E6] bg-white p-4 dark:border-[#1F3250] dark:bg-[#101B2E] ${
-                      f.latex.length > 48 ? 'md:col-span-2' : ''
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-[#0052CC] dark:text-[#7CC4FA]">
-                      {f.label}
-                    </div>
-                    <MathFormula latex={f.latex} display />
-                    {f.where && (
-                      <div className="mt-1 border-t border-[#EDF1F7] pt-1.5 text-xs text-[#475569] dark:border-[#1F3250] dark:text-slate-400">
-                        <RichText text={f.where} />
+            {formulas.length > 0 && (() => {
+              const wideFlags = formulas.map((f) => f.latex.length > 165);
+              let col = 0;
+              for (let i = 0; i < formulas.length; i++) {
+                if (wideFlags[i]) {
+                  if (col === 1) wideFlags[i - 1] = true;
+                  col = 0;
+                } else {
+                  col = col === 0 ? 1 : 0;
+                }
+              }
+              if (col === 1) wideFlags[formulas.length - 1] = true;
+
+              return (
+                <div
+                  className={`grid gap-3.5 ${
+                    formulas.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
+                  }`}
+                >
+                  {formulas.map((f, idx) => (
+                    <div
+                      key={idx}
+                      className={`exam-break-avoid rounded-lg border border-[#C6D4E6] bg-white p-4 dark:border-[#1F3250] dark:bg-[#101B2E] ${
+                        wideFlags[idx] ? 'md:col-span-2' : ''
+                      }`}
+                    >
+                      <div className="text-xs font-bold text-[#0052CC] dark:text-[#7CC4FA]">
+                        {f.label}
                       </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+                      <MathFormula latex={f.latex} display />
+                      {f.where && (
+                        <div className="mt-1 border-t border-[#EDF1F7] pt-1.5 text-xs text-[#475569] dark:border-[#1F3250] dark:text-slate-400">
+                          <RichText text={f.where} />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
 
             {numericals.length > 0 && (
               <div className="rounded-lg border border-[#D5DFEC] bg-white p-4 dark:border-[#1F3250] dark:bg-[#101B2E]">
                 <div className="mb-2.5 font-display text-xs font-bold text-[#0F172A] dark:text-slate-100">
                   Quick Answers to Solved Class Numericals ({mod.roman})
                 </div>
-                <div className="divide-y divide-[#EDF1F7] dark:divide-[#1C2D47]">
+                <div className="grid gap-x-8 xl:grid-cols-2">
                   {numericals.map((n) => (
                     <div
                       key={n.id}
-                      className="flex flex-wrap items-baseline justify-between gap-2 py-2 text-xs"
+                      className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EDF1F7] py-2 text-xs last:border-b-0 dark:border-[#1C2D47]"
                     >
                       <span className="font-semibold text-[#1E293B] dark:text-slate-200">
                         {n.title}

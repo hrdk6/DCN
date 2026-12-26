@@ -13,6 +13,8 @@ import {
   ChevronRight,
   Sun,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { ALL_MODULES, ALL_TOPICS } from './data';
 import { Hero3DWorkbench } from './labs/Hero3DWorkbench';
@@ -33,6 +35,7 @@ export const App: React.FC = () => {
   const [activeModuleId, setActiveModuleId] = useState<number>(1);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem(THEME_KEY);
@@ -117,7 +120,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-[#F5F7FA] text-[#0F172A] transition-colors dark:bg-[#09111E] dark:text-[#E6EEF8]">
       {/* Fixed Top Navigation Bar */}
       <header className="no-print sticky top-0 z-40 border-b border-[#D5DFEC] bg-white/95 backdrop-blur-xs dark:border-[#1F3250] dark:bg-[#0D1728]/95">
-        <div className="mx-auto flex min-h-15 max-w-[1440px] items-center justify-between gap-2 px-4 py-2 lg:px-6">
+        <div className="flex min-h-15 w-full items-center justify-between gap-3 px-4 py-2 lg:px-6">
           <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
@@ -126,6 +129,20 @@ export const App: React.FC = () => {
               aria-label="Toggle syllabus menu"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((v) => !v)}
+              className="hidden rounded-lg border border-[#D5DFEC] p-2 text-[#334155] transition-colors hover:border-[#0052CC] hover:text-[#0052CC] dark:border-[#2C446B] dark:text-slate-300 dark:hover:border-[#5CA3FF] dark:hover:text-[#7CC4FA] lg:inline-flex"
+              title={sidebarOpen ? 'Collapse syllabus sidebar' : 'Expand syllabus sidebar'}
+              aria-label={sidebarOpen ? 'Collapse syllabus sidebar' : 'Expand syllabus sidebar'}
+            >
+              {sidebarOpen ? (
+                <PanelLeftClose className="h-4 w-4" />
+              ) : (
+                <PanelLeftOpen className="h-4 w-4" />
+              )}
             </button>
 
             <button
@@ -187,10 +204,12 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#C6D4E6] bg-[#F8FAFC] px-2.5 py-1.5 text-xs text-[#475569] transition-colors hover:border-[#0052CC] hover:text-[#0F172A] dark:border-[#2C446B] dark:bg-[#101B2E] dark:text-slate-300 dark:hover:border-[#5CA3FF] dark:hover:text-white"
+              className="inline-flex items-center justify-between gap-3 whitespace-nowrap rounded-lg border border-[#C6D4E6] bg-[#F8FAFC] px-3 py-1.5 text-xs text-[#475569] transition-colors hover:border-[#0052CC] hover:text-[#0F172A] dark:border-[#2C446B] dark:bg-[#101B2E] dark:text-slate-300 dark:hover:border-[#5CA3FF] dark:hover:text-white lg:min-w-[180px]"
             >
-              <Search className="h-3.5 w-3.5 text-[#0052CC] dark:text-[#7CC4FA]" />
-              <span className="hidden lg:inline">Search…</span>
+              <span className="inline-flex items-center gap-2">
+                <Search className="h-3.5 w-3.5 text-[#0052CC] dark:text-[#7CC4FA]" />
+                <span className="hidden lg:inline">Search topics…</span>
+              </span>
               <kbd className="hidden rounded border border-[#CBD5E1] bg-white px-1.5 py-0.5 font-mono-tech text-[10px] text-[#64748B] dark:border-[#2C446B] dark:bg-[#09111E] dark:text-slate-400 sm:inline">
                 Ctrl K
               </kbd>
@@ -256,11 +275,23 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1440px]">
+      <div className="flex w-full">
+        {/* Mobile Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="no-print fixed inset-0 z-20 bg-[#040914]/60 backdrop-blur-[1px] lg:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
+
         {/* Sticky Left Syllabus Rail */}
         <aside
-          className={`no-print fixed inset-y-15 left-0 z-30 w-72 shrink-0 overflow-y-auto border-r border-[#D5DFEC] bg-white px-3.5 py-5 transition-transform dark:border-[#1F3250] dark:bg-[#0C1627] lg:sticky lg:top-15 lg:h-[calc(100vh-3.75rem)] lg:translate-x-0 ${
+          className={`no-print fixed inset-y-15 left-0 z-30 w-72 shrink-0 overflow-y-auto border-r border-[#D5DFEC] bg-white px-4 py-5 transition-transform dark:border-[#1F3250] dark:bg-[#0C1627] xl:w-[304px] ${
             mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+          } ${
+            sidebarOpen
+              ? 'lg:sticky lg:top-15 lg:h-[calc(100vh-3.75rem)] lg:translate-x-0'
+              : 'lg:hidden'
           }`}
         >
           {/* Exam Readiness Progress */}
@@ -343,7 +374,7 @@ export const App: React.FC = () => {
         </aside>
 
         {/* Main Workspace */}
-        <main className="min-w-0 flex-1 px-5 py-7 lg:px-10 lg:py-9">
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 xl:px-10 xl:py-8">
           {view === 'overview' && (
             <div className="space-y-10">
               {/* Hero Section */}
@@ -355,7 +386,7 @@ export const App: React.FC = () => {
                   <h1 className="font-display text-3xl font-bold leading-tight text-[#0F172A] dark:text-white sm:text-4xl">
                     Data Communication and Networking Complete Exam Guide
                   </h1>
-                  <p className="max-w-[54ch] text-[15px] leading-relaxed text-[#475569] dark:text-slate-300">
+                  <p className="text-[15px] leading-relaxed text-[#475569] dark:text-slate-300">
                     Every definition, protocol flow, solved numerical, and textbook figure from your attached notes and Forouzan 5E syllabus — paired with interactive 3D engineering benches and pen-ready exam diagrams.
                   </p>
                   <div className="flex flex-wrap gap-2.5 pt-1">
@@ -402,13 +433,19 @@ export const App: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2">
-                  {ALL_MODULES.map((mod) => {
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+                  {ALL_MODULES.map((mod, idx) => {
                     const doneCount = mod.topics.filter((t) => masteredIds.includes(t.id)).length;
+                    const gridSpan =
+                      idx < 3
+                        ? 'xl:col-span-2'
+                        : idx === 4
+                        ? 'md:col-span-2 xl:col-span-3'
+                        : 'xl:col-span-3';
                     return (
                       <div
                         key={mod.id}
-                        className="flex flex-col justify-between rounded-xl border border-[#C6D4E6] bg-white p-5 transition-colors hover:border-[#0052CC] dark:border-[#1F3250] dark:bg-[#101B2E] dark:hover:border-[#5CA3FF]"
+                        className={`flex flex-col justify-between rounded-xl border border-[#C6D4E6] bg-white p-5 transition-colors hover:border-[#0052CC] dark:border-[#1F3250] dark:bg-[#101B2E] dark:hover:border-[#5CA3FF] ${gridSpan}`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
@@ -509,7 +546,7 @@ export const App: React.FC = () => {
                 <h1 className="mt-2.5 font-display text-2xl font-bold text-[#0F172A] dark:text-white sm:text-3xl">
                   {activeModule.title}
                 </h1>
-                <p className="mt-1.5 max-w-[72ch] text-sm text-[#475569] dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-[#475569] dark:text-slate-300">
                   {activeModule.subtitle}
                 </p>
 

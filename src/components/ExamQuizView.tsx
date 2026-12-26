@@ -25,7 +25,7 @@ export const ExamQuizView: React.FC = () => {
         <h1 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white sm:text-3xl">
           Exam Drill: Rapid Flashcards &amp; 10-Mark Mock Questions
         </h1>
-        <p className="mt-1.5 max-w-[70ch] text-sm text-[#475569] dark:text-slate-300">
+        <p className="mt-1.5 text-sm text-[#475569] dark:text-slate-300">
           Test your recall before entering the exam hall. Click any flashcard to flip, then verify your written answer outline against full-mark university checklists below.
         </p>
 
@@ -134,15 +134,16 @@ export const ExamQuizView: React.FC = () => {
           University Exam Long-Answer Questions (With Full-Mark Checklists)
         </h2>
 
-        {filteredQuestions.map((q, idx) => {
-          const shown = !!revealedQuestions[q.id];
-          return (
-            <div
-              key={q.id}
-              className="overflow-hidden rounded-lg border border-[#C6D4E6] bg-white dark:border-[#1F3250] dark:bg-[#101B2E]"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3 p-4">
-                <div className="max-w-[70ch]">
+        <div className="grid items-start gap-4 xl:grid-cols-2">
+          {filteredQuestions.map((q, idx) => {
+            const shown = !!revealedQuestions[q.id];
+            return (
+              <div
+                key={q.id}
+                className="overflow-hidden rounded-lg border border-[#C6D4E6] bg-white dark:border-[#1F3250] dark:bg-[#101B2E]"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3 p-4">
+                  <div className="min-w-0 flex-1">
                   <div className="mb-1.5 flex items-center gap-2 text-xs">
                     <span className="rounded bg-[#E6F0FF] px-2 py-0.5 font-mono-tech font-semibold text-[#0052CC] dark:bg-[#16325C] dark:text-[#7CC4FA]">
                       Module {['', 'I', 'II', 'III', 'IV', 'V'][q.moduleId]}
@@ -195,9 +196,10 @@ export const ExamQuizView: React.FC = () => {
                   </ul>
                 </div>
               )}
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </section>
     </div>
   );

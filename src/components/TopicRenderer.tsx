@@ -71,7 +71,7 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
     >
       {/* Topic Header */}
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-[74ch]">
+        <div className="min-w-0 flex-1">
           <div className="mb-1.5 font-mono-tech text-xs font-medium text-[#0052CC] dark:text-[#7CC4FA]">
             {topic.syllabusRef}
           </div>
@@ -99,7 +99,17 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
 
       {/* Key Definitions Strip */}
       {topic.keyDefinitions && topic.keyDefinitions.length > 0 && (
-        <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`mb-6 grid gap-3.5 ${
+            topic.keyDefinitions.length === 1
+              ? 'grid-cols-1'
+              : topic.keyDefinitions.length === 2
+              ? 'sm:grid-cols-2'
+              : topic.keyDefinitions.length === 4
+              ? 'sm:grid-cols-2 xl:grid-cols-4'
+              : 'sm:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
           {topic.keyDefinitions.map((def) => (
             <div
               key={def.term}
@@ -152,14 +162,14 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
             {block.paragraphs?.map((p, pIdx) => (
               <p
                 key={pIdx}
-                className="max-w-[74ch] text-[15px] leading-[1.7] text-[#1E293B] dark:text-slate-200"
+                className="text-[15px] leading-[1.72] text-[#1E293B] dark:text-slate-200"
               >
                 <RichText text={p} />
               </p>
             ))}
 
             {block.bullets && (
-              <ul className="max-w-[76ch] space-y-2 pl-1">
+              <ul className="space-y-2 pl-1">
                 {block.bullets.map((b, idx) => (
                   <li
                     key={idx}
@@ -175,7 +185,7 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
             )}
 
             {block.orderedList && (
-              <ol className="max-w-[76ch] space-y-2 pl-1">
+              <ol className="space-y-2 pl-1">
                 {block.orderedList.map((item, idx) => (
                   <li
                     key={idx}
@@ -194,75 +204,112 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
 
             {/* One-by-One Structured Explanations */}
             {block.items && block.items.length > 0 && (
-              <div className="my-3 max-w-[78ch] space-y-3">
-                {block.items.map((item, iIdx) => (
-                  <div
-                    key={iIdx}
-                    className="exam-break-avoid rounded-lg border border-[#C6D4E6] bg-white p-4 dark:border-[#1F3250] dark:bg-[#101B2E]"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] pb-2 dark:border-[#1C2D47]">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex min-w-6 items-center justify-center rounded bg-[#E6F0FF] px-2 py-0.5 font-mono-tech text-xs font-bold text-[#0052CC] dark:bg-[#16325C] dark:text-[#7CC4FA]">
-                          {item.badge ?? iIdx + 1}
-                        </span>
-                        <h4 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
-                          {item.title}
-                        </h4>
-                      </div>
-                      {item.meta && (
-                        <span className="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#334155] dark:bg-[#162742] dark:text-slate-300">
-                          {item.meta}
-                        </span>
-                      )}
-                    </div>
-
-                    {item.summary && (
-                      <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[#1E293B] dark:text-slate-200">
-                        <RichText text={item.summary} />
-                      </p>
-                    )}
-
-                    <ul className="mt-2.5 space-y-1.5">
-                      {item.points.map((pt, ptIdx) => (
-                        <li
-                          key={ptIdx}
-                          className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[#1E293B] dark:text-slate-200"
-                        >
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
-                          <span>
-                            <RichText text={pt} />
+              <div
+                className={`my-3 grid gap-3.5 ${
+                  block.items.length === 1
+                    ? 'grid-cols-1'
+                    : block.items.length === 2
+                    ? 'lg:grid-cols-2'
+                    : block.items.length === 3
+                    ? 'lg:grid-cols-3'
+                    : 'xl:grid-cols-2'
+                }`}
+              >
+                {block.items.map((item, iIdx) => {
+                  const isOddTrailing =
+                    block.items!.length >= 4 &&
+                    block.items!.length % 2 === 1 &&
+                    iIdx === block.items!.length - 1;
+                  return (
+                    <div
+                      key={iIdx}
+                      className={`exam-break-avoid flex flex-col rounded-lg border border-[#C6D4E6] bg-white p-4 dark:border-[#1F3250] dark:bg-[#101B2E] ${
+                        isOddTrailing ? 'xl:col-span-2' : ''
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] pb-2 dark:border-[#1C2D47]">
+                        <div className="flex items-center gap-2.5">
+                          <span className="inline-flex min-w-6 items-center justify-center rounded bg-[#E6F0FF] px-2 py-0.5 font-mono-tech text-xs font-bold text-[#0052CC] dark:bg-[#16325C] dark:text-[#7CC4FA]">
+                            {item.badge ?? iIdx + 1}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                          <h4 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
+                            {item.title}
+                          </h4>
+                        </div>
+                        {item.meta && (
+                          <span className="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#334155] dark:bg-[#162742] dark:text-slate-300">
+                            {item.meta}
+                          </span>
+                        )}
+                      </div>
+
+                      {item.summary && (
+                        <p className="mt-2.5 text-[14.5px] leading-[1.68] text-[#1E293B] dark:text-slate-200">
+                          <RichText text={item.summary} />
+                        </p>
+                      )}
+
+                      <ul className="mt-2.5 space-y-1.5">
+                        {item.points.map((pt, ptIdx) => (
+                          <li
+                            key={ptIdx}
+                            className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[#1E293B] dark:text-slate-200"
+                          >
+                            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
+                            <span>
+                              <RichText text={pt} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             )}
 
             {/* Formulas Box */}
-            {block.formulas && (
-              <div className="my-4 grid gap-3 sm:grid-cols-2">
-                {block.formulas.map((f, fIdx) => (
-                  <div
-                    key={fIdx}
-                    className={`exam-break-avoid rounded-lg border border-[#B8C7DC] bg-white p-4 dark:border-[#2C446B] dark:bg-[#101B2E] ${
-                      f.latex.length > 48 ? 'sm:col-span-2' : ''
-                    }`}
-                  >
-                    <div className="text-xs font-semibold text-[#0052CC] dark:text-[#7CC4FA]">
-                      {f.label}
-                    </div>
-                    <MathFormula latex={f.latex} display className="text-[#0F172A] dark:text-slate-100" />
-                    {f.where && (
-                      <div className="mt-1 border-t border-[#EDF1F7] pt-1.5 text-xs text-[#475569] dark:border-[#1F3250] dark:text-slate-400">
-                        <RichText text={f.where} />
+            {block.formulas && block.formulas.length > 0 && (() => {
+              const formulas = block.formulas;
+              const wideFlags = formulas.map((f) => f.latex.length > 165);
+              let col = 0;
+              for (let i = 0; i < formulas.length; i++) {
+                if (wideFlags[i]) {
+                  if (col === 1) wideFlags[i - 1] = true;
+                  col = 0;
+                } else {
+                  col = col === 0 ? 1 : 0;
+                }
+              }
+              if (col === 1) wideFlags[formulas.length - 1] = true;
+
+              return (
+                <div
+                  className={`my-4 grid gap-3.5 ${
+                    formulas.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2'
+                  }`}
+                >
+                  {formulas.map((f, fIdx) => (
+                    <div
+                      key={fIdx}
+                      className={`exam-break-avoid rounded-lg border border-[#B8C7DC] bg-white p-4 dark:border-[#2C446B] dark:bg-[#101B2E] ${
+                        wideFlags[fIdx] ? 'sm:col-span-2' : ''
+                      }`}
+                    >
+                      <div className="text-xs font-semibold text-[#0052CC] dark:text-[#7CC4FA]">
+                        {f.label}
                       </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+                      <MathFormula latex={f.latex} display className="text-[#0F172A] dark:text-slate-100" />
+                      {f.where && (
+                        <div className="mt-1 border-t border-[#EDF1F7] pt-1.5 text-xs text-[#475569] dark:border-[#1F3250] dark:text-slate-400">
+                          <RichText text={f.where} />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
 
             {/* Comparison Table */}
             {block.table && (
@@ -317,7 +364,7 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
             {/* Callouts */}
             {block.callout && (
               <div
-                className={`exam-break-avoid max-w-[74ch] rounded-lg border-l-4 p-4 text-sm leading-relaxed ${
+                className={`exam-break-avoid w-full rounded-lg border-l-4 p-4 text-sm leading-relaxed ${
                   block.callout.kind === 'warning'
                     ? 'border-[#D97706] bg-[#FEF3C7]/60 text-[#78350F] dark:border-amber-400 dark:bg-amber-500/12 dark:text-amber-200'
                     : block.callout.kind === 'exam'
@@ -426,7 +473,13 @@ export const TopicRenderer: React.FC<TopicRendererProps> = ({
             <BookOpen className="h-4 w-4 text-[#0052CC] dark:text-[#7CC4FA]" />
             <span>Likely University Exam Questions from This Section</span>
           </div>
-          <ul className="space-y-1.5">
+          <ul
+            className={
+              topic.examQuestions.length >= 4
+                ? 'grid gap-x-8 gap-y-2 xl:grid-cols-2'
+                : 'space-y-1.5'
+            }
+          >
             {topic.examQuestions.map((q, qi) => (
               <li key={qi} className="text-[13.5px] text-[#334155] dark:text-slate-300">
                 <span className="mr-2 font-mono-tech text-xs font-bold text-[#0052CC] dark:text-[#7CC4FA]">

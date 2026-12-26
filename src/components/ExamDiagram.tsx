@@ -13,11 +13,17 @@ export const ExamDiagram: React.FC<ExamDiagramProps> = ({ meta, children }) => {
 
   const renderCanvas = (isLarge = false) => (
     <div
-      className={`drafting-grid relative overflow-x-auto border-y border-[#D5DFEC] px-4 py-6 transition-colors dark:border-[#1F3250] ${
+      className={`drafting-grid relative flex items-center justify-center overflow-x-auto px-4 py-6 transition-colors sm:px-6 ${
         sketchMode ? 'exam-sketch-mode' : ''
-      } ${isLarge ? 'flex min-h-[420px] items-center justify-center' : ''}`}
+      } ${isLarge ? 'min-h-[460px] border-y border-[#D5DFEC] dark:border-[#1F3250]' : ''}`}
     >
-      <div className={isLarge ? 'mx-auto w-full max-w-4xl' : 'mx-auto w-full max-w-3xl'}>
+      <div
+        className={
+          isLarge
+            ? 'mx-auto w-full max-w-6xl [&_svg]:mx-auto [&_svg]:max-h-[70vh] [&_svg]:h-auto [&_svg]:w-full'
+            : 'mx-auto w-full max-w-4xl [&_svg]:mx-auto [&_svg]:max-h-[440px] [&_svg]:h-auto [&_svg]:w-full'
+        }
+      >
         {children}
       </div>
     </div>
@@ -25,8 +31,8 @@ export const ExamDiagram: React.FC<ExamDiagramProps> = ({ meta, children }) => {
 
   return (
     <>
-      <figure className="exam-break-avoid my-3.5 overflow-hidden rounded-lg border border-[#C6D4E6] bg-white dark:border-[#1F3250] dark:bg-[#101B2E]">
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC] px-4 py-2.5 dark:bg-[#142238]">
+      <figure className="@container exam-break-avoid my-3.5 overflow-hidden rounded-lg border border-[#C6D4E6] bg-white dark:border-[#1F3250] dark:bg-[#101B2E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5DFEC] bg-[#F8FAFC] px-4 py-2.5 dark:border-[#1F3250] dark:bg-[#142238]">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded border border-[#0052CC]/25 bg-[#E6F0FF] px-2 py-0.5 font-mono-tech text-xs font-medium text-[#0052CC] dark:border-[#38BDF8]/30 dark:bg-[#0D2A4A] dark:text-[#7CC4FA]">
               <Pencil className="h-3 w-3" />
@@ -71,21 +77,23 @@ export const ExamDiagram: React.FC<ExamDiagramProps> = ({ meta, children }) => {
           </div>
         </div>
 
-        {renderCanvas(false)}
+        <div className="grid @5xl:grid-cols-[minmax(0,1fr)_320px]">
+          {renderCanvas(false)}
 
-        <div className="bg-[#FAFBFD] px-4 py-3 dark:bg-[#0D1728]">
-          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#334155] dark:text-slate-200">
-            <CheckSquare className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
-            <span>Labels examiners look for when grading this diagram:</span>
+          <div className="border-t border-[#D5DFEC] bg-[#FAFBFD] px-4 py-3.5 dark:border-[#1F3250] dark:bg-[#0D1728] @5xl:flex @5xl:flex-col @5xl:justify-center @5xl:border-t-0 @5xl:border-l @5xl:px-5 @5xl:py-5">
+            <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#334155] dark:text-slate-200">
+              <CheckSquare className="h-3.5 w-3.5 shrink-0 text-[#0D9488] dark:text-[#2DD4BF]" />
+              <span>Labels examiners look for when grading this diagram:</span>
+            </div>
+            <ul className="grid gap-1.5 sm:grid-cols-2 @5xl:grid-cols-1 @5xl:gap-2.5">
+              {meta.examChecklist.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed text-[#475569] dark:text-slate-300">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid gap-1 sm:grid-cols-2">
-            {meta.examChecklist.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-xs text-[#475569] dark:text-slate-300">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </figure>
 
@@ -95,7 +103,7 @@ export const ExamDiagram: React.FC<ExamDiagramProps> = ({ meta, children }) => {
           onClick={() => setExpanded(false)}
         >
           <div
-            className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-xl border border-[#C6D4E6] bg-white shadow-2xl dark:border-[#2C446B] dark:bg-[#101B2E]"
+            className="max-h-[94vh] w-full max-w-[94vw] overflow-y-auto rounded-xl border border-[#C6D4E6] bg-white shadow-2xl dark:border-[#2C446B] dark:bg-[#101B2E] xl:max-w-7xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[#D5DFEC] px-5 py-3 dark:border-[#1F3250]">
@@ -126,8 +134,8 @@ export const ExamDiagram: React.FC<ExamDiagramProps> = ({ meta, children }) => {
               </div>
             </div>
             {renderCanvas(true)}
-            <div className="border-t border-[#D5DFEC] bg-[#FAFBFD] px-5 py-3 dark:border-[#1F3250] dark:bg-[#0D1728]">
-              <ul className="grid gap-1.5 sm:grid-cols-2">
+            <div className="bg-[#FAFBFD] px-5 py-3.5 dark:bg-[#0D1728]">
+              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {meta.examChecklist.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-xs text-[#334155] dark:text-slate-300">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
